@@ -140,6 +140,7 @@ body.th-isle #victory{background:linear-gradient(180deg,#6fb6e0 0%,#b9e0f2 50%,#
 .gift.on::after{background:var(--c);filter:brightness(1.15)}
 .gift.big{width:88px;height:74px;margin:24px auto 4px}
 .gift.big::after{top:-16px;height:18px;left:-7px;right:-7px}
+body.th-saveurs #victory{background:radial-gradient(120% 80% at 50% 20%,#7a4424 0%,#3b1f0e 55%,#140a04 100%)}
 body.th-halloween #victory{background:linear-gradient(180deg,#2a0f3d 0%,#120820 60%,#05030a 100%)}
 body.th-noel #victory{background:linear-gradient(180deg,#0f2a4a 0%,#1b4a6b 55%,#cfe3ef 100%)}
 #victory.photo{background:#000!important}
@@ -267,6 +268,13 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
   <rect x="58" y="70" width="14" height="12" fill="#e8203a"/><rect x="64" y="70" width="3" height="12" fill="#ffd77a"/>
   <rect x="26" y="72" width="12" height="10" fill="#2a6aff"/><rect x="31" y="72" width="3" height="10" fill="#ffd77a"/>
  </symbol>
+ <symbol id="i-saveurs" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="46" fill="#12324a" stroke="#e8b64c" stroke-width="5"/>
+  <ellipse cx="50" cy="70" rx="30" ry="7" fill="#f4f0e6"/>
+  <path d="M24 68 Q24 38 50 36 Q76 38 76 68Z" fill="#dfe3e8"/><path d="M30 60 Q32 44 46 41" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>
+  <circle cx="50" cy="33" r="4" fill="#dfe3e8"/>
+  <path d="M40 26 Q36 18 41 12 M50 24 Q46 16 51 10 M60 26 Q56 18 61 12" stroke="#ffd77a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ </symbol>
  <symbol id="i-phare" viewBox="0 0 100 100">
   <circle cx="50" cy="50" r="46" fill="#0f2442" stroke="#e8b64c" stroke-width="5"/>
   <path d="M50 30 L12 20 L12 38Z" fill="#ffd77a" opacity=".45"/>
@@ -305,7 +313,7 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
    <div id="hofModes" class="hofLevels"></div>
    <ol id="hofList"></ol>
   </section>
-  <p class="ver">Chasse au trésor du Chalet Brio · version 1.11</p>
+  <p class="ver">Chasse au trésor du Chalet Brio · version 1.12</p>
  </div>
 </div>
 
@@ -11858,6 +11866,215 @@ THEME_CAPITAINE.riddles={
  ])
 };
 
+/* =====================================================================
+   THÈME : LES SAVEURS DE L'ÎLE ET DE BAIE-SAINT-PAUL (gastronomie)
+   Faits vérifiés : Tourisme Charlevoix, Agri-Réseau, Laiterie Charlevoix,
+   CARTV / Gouvernement du Québec (IGP Agneau de Charlevoix), Grand Québec.
+   ===================================================================== */
+var FOOD_DRAW=[
+ function(x){ // 0 pâté croche
+  ell(x,50,58,30,20,0,'#c98a3a'); ell(x,50,54,28,17,0,'#e3a956');
+  x.strokeStyle='#a86a24'; x.lineWidth=2.2; x.beginPath(); for(var i=0;i<=10;i++){ var a=Math.PI+i/10*Math.PI; var px=50+Math.cos(a)*27, py=56+Math.sin(a)*15; if(i) x.lineTo(px,py); else x.moveTo(px,py); } x.stroke();
+  for(var k=0;k<3;k++){ x.strokeStyle='#8a5420'; x.lineWidth=2; line(x,42+k*8,48,45+k*8,53); }
+  ell(x,44,47,6,2.5,-0.2,'rgba(255,255,255,.35)');
+ },
+ function(x){ // 1 farine des Moulins
+  poly(x,[[34,40],[66,40],[70,80],[30,80]],'#f1e6cc'); poly(x,[[34,40],[66,40],[60,32],[40,32]],'#e0d2b0');
+  x.strokeStyle='#b8a273'; x.lineWidth=1.5; line(x,40,32,38,26); line(x,60,32,62,26); line(x,38,26,62,26);
+  x.fillStyle='#8a5426'; x.font='bold 11px Georgia'; x.textAlign='center'; x.fillText('FARINE',50,62);
+  x.strokeStyle='#d9a441'; x.lineWidth=2; line(x,72,78,80,40); for(var i=0;i<5;i++){ ell(x,77-i*1.4,46+i*6,3,1.8,-0.6,'#e8b64c'); ell(x,81-i*1.4,48+i*6,3,1.8,0.6,'#e8b64c'); }
+ },
+ function(x){ // 2 pommes Pedneault
+  circ(x,40,60,14,'#d8323a'); circ(x,52,60,14,'#d8323a'); circ(x,46,67,12,'#d8323a'); ell(x,38,55,3,6,-0.4,'rgba(255,255,255,.45)');
+  x.strokeStyle='#6b3d1a'; x.lineWidth=2.5; line(x,46,48,48,38); ell(x,55,40,7,3.5,-0.5,'#6fa84a');
+  poly(x,[[64,46],[74,46],[73,52],[76,80],[62,80],[65,52]],'rgba(255,220,140,.9)'); x.fillStyle='#c98a3a'; x.fillRect(64,42,10,4);
+ },
+ function(x){ // 3 le 1608 et la vache Canadienne
+  ell(x,50,66,26,8,0,'#e0a43a'); x.fillStyle='#f2c35a'; x.fillRect(24,52,52,14); ell(x,50,52,26,8,0,'#f7d27a');
+  x.fillStyle='#8a5420'; x.font='bold 10px Georgia'; x.textAlign='center'; x.fillText('1608',50,55);
+  ell(x,50,30,12,9,0,'#6b3d1a'); ell(x,50,35,7,5,0,'#c99a7a'); circ(x,45,27,1.8,'#111'); circ(x,55,27,1.8,'#111');
+  poly(x,[[38,24],[32,20],[39,28]],'#4a2a12'); poly(x,[[62,24],[68,20],[61,28]],'#4a2a12');
+ },
+ function(x){ // 4 fromage en grains « couic-couic »
+  ell(x,50,62,28,12,0,'#e8e2d4'); ell(x,50,58,26,9,0,'#f6f1e6');
+  [[38,54],[46,52],[54,53],[62,55],[42,58],[50,57],[58,58],[46,49],[55,49]].forEach(function(p){ ell(x,p[0],p[1],4.5,3.5,Math.random(),'#f4d77a'); ell(x,p[0]-1,p[1]-1,1.5,1,0,'rgba(255,255,255,.6)'); });
+  x.fillStyle='#ffd77a'; x.font='bold 9px sans-serif'; x.textAlign='center'; x.fillText('couic-couic !',50,34);
+ },
+ function(x){ // 5 Migneron et Ciel de Charlevoix (fromage bleu)
+  poly(x,[[26,66],[74,66],[74,52],[26,40]],'#f3ead2'); poly(x,[[26,40],[74,52],[74,48],[26,36]],'#e3c98a');
+  [[36,52],[48,56],[60,60],[42,60],[56,52],[66,62]].forEach(function(p){ ell(x,p[0],p[1],2.5,4,0.5,'#5f7f8a'); });
+  ell(x,50,74,24,4,0,'rgba(0,0,0,.18)');
+ },
+ function(x){ // 6 Agneau de Charlevoix
+  [[40,50],[48,44],[58,46],[64,54],[56,60],[44,60],[36,56]].forEach(function(p){ circ(x,p[0],p[1],8,'#f4f0e6'); });
+  ell(x,33,48,7,6,0,'#3a2a22'); circ(x,31,47,1.2,'#fff');
+  ell(x,30,43,4,2,-0.7,'#3a2a22');
+  x.fillStyle='#3a2a22'; x.fillRect(42,64,3,10); x.fillRect(56,64,3,10);
+  x.fillStyle='#ffd77a'; x.font='bold 9px sans-serif'; x.textAlign='center'; x.fillText('IGP',66,32);
+ },
+ function(x){ // 7 soupe aux gourganes
+  ell(x,50,58,30,8,0,'#e9e1cf'); x.fillStyle='#e9e1cf'; x.beginPath(); x.moveTo(20,58); x.quadraticCurveTo(50,92,80,58); x.fill();
+  ell(x,50,58,26,6,0,'#9c7a3a'); [[40,57],[48,59],[56,57],[62,59],[44,56]].forEach(function(p){ ell(x,p[0],p[1],3,2,0.3,'#6fa84a'); });
+  x.strokeStyle='rgba(255,255,255,.7)'; x.lineWidth=2; for(var k=0;k<3;k++){ x.beginPath(); x.moveTo(42+k*8,48); x.quadraticCurveTo(38+k*8,40,43+k*8,34); x.quadraticCurveTo(48+k*8,28,44+k*8,22); x.stroke(); }
+ },
+ function(x){ // 8 Route des Saveurs (panneau, fourchette et couteau)
+  x.fillStyle='#6b4226'; x.fillRect(48,46,4,34); poly(x,[[22,30],[70,30],[80,38],[70,46],[22,46]],'#2f8f5b');
+  x.fillStyle='#fff'; x.font='bold 8px sans-serif'; x.textAlign='center'; x.fillText('ROUTE DES',48,37); x.fillText('SAVEURS',48,44);
+  x.strokeStyle='#e8b64c'; x.lineWidth=2.5; line(x,30,56,30,80); for(var t=0;t<3;t++) line(x,27+t*3,52,27+t*3,60);
+  x.fillStyle='#e8b64c'; x.beginPath(); x.moveTo(70,52); x.quadraticCurveTo(76,62,71,68); x.lineTo(71,80); x.lineTo(68,80); x.lineTo(68,52); x.fill();
+ }
+];
+var foodCanvasCache={};
+function foodCanvas(i,size,dull){
+ var key=i+'_'+size+'_'+(dull?1:0); if(foodCanvasCache[key]) return foodCanvasCache[key];
+ var c=document.createElement('canvas'); c.width=c.height=size; var x=c.getContext('2d'); x.scale(size/100,size/100);
+ var g=x.createRadialGradient(50,45,5,50,50,55); g.addColorStop(0,'#fffaf0'); g.addColorStop(0.7,'#f4ead4'); g.addColorStop(1,'#d9c79e'); x.fillStyle=g; x.fillRect(0,0,100,100);
+ x.strokeStyle='#c9a24a'; x.lineWidth=3; x.beginPath(); x.arc(50,50,46,0,Math.PI*2); x.stroke();
+ x.strokeStyle='rgba(160,120,50,.35)'; x.lineWidth=1; x.beginPath(); x.arc(50,50,40,0,Math.PI*2); x.stroke();
+ FOOD_DRAW[i](x);
+ if(dull){ x.setTransform(1,0,0,1,0,0); x.fillStyle='rgba(30,20,10,.55)'; x.fillRect(0,0,size,size); }
+ foodCanvasCache[key]=c; return c;
+}
+function foodTexture(i){ var t=new THREE.CanvasTexture(foodCanvas(i,512,false)); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; }
+function buildPlate(i,withCloche){
+ var g=new THREE.Group();
+ var china=new THREE.MeshStandardMaterial({color:0xfbf8f2,roughness:.25,metalness:.05});
+ var plate=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.5,0.06,48),china); plate.position.y=0.03; g.add(plate);
+ var rim=new THREE.Mesh(new THREE.TorusGeometry(0.6,0.025,10,48),new THREE.MeshStandardMaterial({color:0xd9a441,metalness:1,roughness:.3})); rim.rotation.x=Math.PI/2; rim.position.y=0.065; g.add(rim);
+ var food=new THREE.Mesh(new THREE.CircleGeometry(0.5,48),new THREE.MeshStandardMaterial({map:foodTexture(i),roughness:.6,emissive:0xffffff,emissiveMap:foodTexture(i),emissiveIntensity:0}));
+ food.rotation.x=-Math.PI/2; food.position.y=0.068; g.add(food);
+ var out={group:g, food:food};
+ if(withCloche){
+  var silver=new THREE.MeshStandardMaterial({color:0xdfe3e8,metalness:1,roughness:.18,envMapIntensity:1.8,transparent:true});
+  var cl=new THREE.Group(); cl.position.y=0.07; g.add(cl);
+  var dome=new THREE.Mesh(new THREE.SphereGeometry(0.52,40,20,0,Math.PI*2,0,Math.PI/2),silver); dome.scale.y=0.85; cl.add(dome);
+  var lip=new THREE.Mesh(new THREE.TorusGeometry(0.52,0.02,8,48),silver); lip.rotation.x=Math.PI/2; cl.add(lip);
+  var knob=new THREE.Mesh(new THREE.SphereGeometry(0.06,16,12),silver); knob.position.y=0.47; cl.add(knob);
+  var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.04,0.05,12),silver); stem.position.y=0.43; cl.add(stem);
+  out.cloche=cl; out.silver=silver;
+ }
+ return out;
+}
+
+var THEME_SAVEURS = {
+ key:'saveurs', label:"Saveurs de l'île", icon:'i-saveurs', night:false,
+ title:"Les saveurs de l'île<br>et de Baie-Saint-Paul", shortTitle:"Les saveurs de l'île et de Baie-Saint-Paul",
+ lead:"Le chef du Chalet Brio a caché 9 assiettes sous des cloches d'argent. Sous chacune se trouve une spécialité de L'Isle-aux-Coudres ou de Baie-Saint-Paul : pâté croche, fromages, pommes, agneau… Trouve-les, réponds aux questions et découvre où les goûter pendant ton séjour !",
+ hero:{Hero:'Le chef', hero:'le chef', duHero:'du chef'},
+ items:['Assiette du pâté croche','Assiette de la farine des Moulins','Assiette des pommes Pedneault','Assiette du fromage 1608','Assiette du fromage en grains','Assiette du fromage bleu','Assiette de l\'agneau de Charlevoix','Assiette de la soupe aux gourganes','Assiette de la Route des Saveurs'],
+ short:['Pâté croche','Farine','Pommes','Le 1608','En grains','Fromage bleu','Agneau','Gourganes','Route des Saveurs'],
+ chartTitle:'Le menu du chef',
+ iconHtml:function(st,on,big){ return '<div class="medal'+(on?' on':'')+(big?' big':'')+'"><img alt="" src="'+foodCanvas(st.idx,big?220:120,false).toDataURL()+'"></div>'; },
+ hubEmpty:"Les assiettes du chef sont cachées partout dans le Chalet Brio. Ouvre l'œil… et l'appétit !",
+ hubProgress:function(n){ return n+' assiette'+(n>1?'s':'')+' sur 9 découverte'+(n>1?'s':'')+'. Il en reste '+(9-n)+' à trouver !'; },
+ hubDone:'Le menu est complet. Bon appétit !',
+ counter:'Assiettes', scanHint:'Vise un code QR caché dans le Chalet Brio', scanHintNext:'Vise un autre code QR caché dans le Chalet Brio',
+ revealHint:'Une cloche du chef ! Qu\'y a-t-il dessous ?', riddleBtn:'Répondre pour soulever la cloche',
+ already:function(name){ return 'Tu as déjà découvert l\''+lcFirst(name)+'. Cherche ailleurs !'; },
+ successTitle:function(name){ return name+' découverte !'; },
+ successText:function(n){ return n<9 ? 'Tu as découvert '+n+' assiette'+(n>1?'s':'')+' sur 9.' : 'C’était la dernière ! Le grand banquet du chef peut commencer…'; },
+ lastBtn:'Passer à table',
+ victoryTitle:'Bon appétit !',
+ victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 saveurs découvertes en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Il ne reste plus qu’à aller les goûter en vrai !'; },
+ say:function(n){ return 'Bravo ! Tu as découvert l\''+lcFirst(n)+' !'; },
+ mood:'saveurs', burstY:0.45, photoBg:['#6b3a1e','#1c0e06'],
+ fw:{colors:['#ffd77a','#ff9a5a','#fff3d6','#e8203a','#9be38a'],peak:6.5,rad:4.5},
+ facts:[
+  {fact:"Le pâté croche est la spécialité emblématique de L'Isle-aux-Coudres : un petit pâté à la viande, qui existe aussi en version végétarienne. Autrefois, les insulaires traversaient le fleuve en canot et leurs pâtés arrivaient écrasés. On a eu l'idée de les faire tout « croches », en portions qui tiennent dans le creux de la main.", todo:"Goûte-le à la Boulangerie Bouchard, sur le chemin des Coudriers, qui fait partie de la vie de l'île depuis plus de 80 ans."},
+  {fact:"Entièrement restaurés, le moulin à eau et le moulin à vent de L'Isle-aux-Coudres produisent encore de la farine, à partir de grains cultivés sur l'île.", todo:"Rapporte un sac de farine des Moulins pour faire ton pain ou tes crêpes au Chalet Brio."},
+  {fact:"Depuis 1918, la famille Pedneault cultive des vergers à L'Isle-aux-Coudres, qui profite d'un microclimat. Ses pommes deviennent jus, cidres et autres délices.", todo:"Arrête à la Cidrerie et Vergers Pedneault. De la fin de l'été à l'Action de grâce, tu peux cueillir tes propres pommes."},
+  {fact:"Le fromage 1608 de la Laiterie Charlevoix est fait uniquement avec le lait de la vache Canadienne, une race patrimoniale arrivée de France à partir de 1608. Il a été lancé en 2008 pour les 400 ans de la ville de Québec, fondée en 1608.", todo:"Visite la Laiterie Charlevoix – Économusée du fromage, sur la route 138 à Baie-Saint-Paul : équipement d'autrefois et dégustations."},
+  {fact:"Fondée en 1948 par Elmina Fortin et Stanislas Labbé, la Laiterie Charlevoix appartient toujours à la famille Labbé. Elle fabrique son cheddar de façon artisanale, et son fromage en grains frais du jour fait « couic-couic » sous la dent.", todo:"Achète du fromage en grains frais à la laiterie de Baie-Saint-Paul. S'il fait couic-couic, c'est qu'il est bien frais !"},
+  {fact:"Le Migneron de Charlevoix, un fromage à croûte lavée, et le Ciel de Charlevoix, un fromage bleu lancé en 2000, sont nés à la Maison d'affinage Maurice Dufour, aujourd'hui la Famille Migneron de Charlevoix, à Baie-Saint-Paul.", todo:"Arrête à la fromagerie de la Famille Migneron, sur le boulevard Mgr-De Laval à Baie-Saint-Paul."},
+  {fact:"Le 21 mars 2009, l'Agneau de Charlevoix est devenu la toute première indication géographique protégée (IGP) du Québec. Ces agneaux de bergerie naissent et grandissent dans Charlevoix.", todo:"Cherche « Agneau de Charlevoix » au menu des restaurants de la région."},
+  {fact:"La soupe aux gourganes est un grand classique de Charlevoix. La gourgane est une variété de grosse fève (la fève des marais).", todo:"Commande une soupe aux gourganes dans un restaurant de l'île ou de Baie-Saint-Paul."},
+  {fact:"La Route des Saveurs de Charlevoix relie des producteurs et des chefs, de Baie-Saint-Paul à La Malbaie. Ses restaurants s'engagent à cuisiner avec des produits de la région. À Baie-Saint-Paul, la Microbrasserie Charlevoix brasse ses bières depuis 1998.", todo:"Fais un bout de la Route des Saveurs : commence par les fromageries de Baie-Saint-Paul, puis suis le guide des producteurs."}
+ ],
+ riddles:{
+  debutant:RQ([
+   ["Le pâté croche de L'Isle-aux-Coudres est assez petit pour se manger…", ["Dans le creux de la main","Avec une paille","En une seule miette"], "Il a été inventé pour être facile à apporter en voyage."],
+   ["Avec quoi fabrique-t-on la farine ?", ["Des grains de céréales","Des cailloux","Des feuilles d'arbre"], "Les moulins les écrasent entre deux grosses pierres."],
+   ["Quel fruit pousse dans les vergers de l'île ?", ["La pomme","La banane","La noix de coco"], "Elle peut être rouge, verte ou jaune."],
+   ["Quel animal donne le lait pour faire le fromage ?", ["La vache","La poule","Le cochon"], "Elle fait « meuh »."],
+   ["Quel bruit fait le fromage en grains bien frais sous la dent ?", ["Couic-couic","Meuh-meuh","Cot-cot"], "C'est un petit bruit qui grince !"],
+   ["De quelle couleur sont les petites veines d'un fromage bleu ?", ["Bleu-vert","Rose","Orange"], "C'est dans son nom !"],
+   ["Comment s'appelle le bébé du mouton ?", ["L'agneau","Le veau","Le poulain"], "Il fait « bêê »."],
+   ["Avec quoi mange-t-on la soupe aux gourganes ?", ["Une cuillère","Une fourchette","Les doigts"], "C'est liquide !"],
+   ["Qui prépare les bons plats au restaurant ?", ["Le chef cuisinier","Le pompier","Le facteur"], "Il porte souvent une grande toque blanche."]
+  ]),
+  normal:RQ([
+   ["Pourquoi le pâté croche porte-t-il ce nom ?", ["On l'aplatissait pour qu'il voyage bien en canot","Il est cuit à l'envers","On le plie en forme d'étoile","Il contient des crochets"], "Autrefois, les pâtés ronds arrivaient écrasés de l'autre côté du fleuve."],
+   ["D'où viennent les grains moulus en farine aux Moulins de L'Isle-aux-Coudres ?", ["De champs de l'île","D'Europe","Du fond du fleuve","D'une usine de plastique"], "Tout se fait sur place, de la graine à la farine."],
+   ["Quelle boisson fait-on en pressant puis en fermentant des pommes ?", ["Le cidre","Le café","Le thé","Le lait"], "La cidrerie de l'île en porte le nom."],
+   ["Le fromage 1608 est fait avec le lait de quelle vache ?", ["La vache Canadienne","La vache Holstein","La vache Jersey","La vache violette"], "Elle porte le nom de notre pays."],
+   ["Au Québec, comment surnomme-t-on le fromage en grains bien frais ?", ["Le fromage couic-couic","Le fromage pouet-pouet","Le fromage clic-clac","Le fromage crac-crac"], "Écoute le bruit qu'il fait quand tu le croques."],
+   ["Le Ciel de Charlevoix est un fromage…", ["Bleu, à pâte persillée","En tranches fondantes","Au chocolat","Liquide"], "Son nom fait penser à la couleur du ciel."],
+   ["Combien de pattes ont 4 agneaux en tout ?", ["16","8","12","20"], "Un agneau a 4 pattes."],
+   ["La gourgane de la soupe de Charlevoix, c'est une sorte de…", ["Fève","Poisson","Champignon","Fromage"], "Elle pousse dans une grosse cosse verte."],
+   ["Le chef prépare 3 assiettes de 4 pâtés croches. Combien de pâtés en tout ?", ["12","7","10","16"], "3 fois 4."]
+  ]),
+  avance:RQ([
+   ["Quelle boulangerie de L'Isle-aux-Coudres, présente depuis plus de 80 ans, a rendu le pâté croche célèbre ?", ["La Boulangerie Bouchard","La Boulangerie du Phare","La Boulangerie des Moulins","La Boulangerie Saint-Laurent"], "Elle est sur le chemin des Coudriers et porte un nom de famille."],
+   ["Le chef a 2 kg de farine. Chaque fournée en utilise 250 g. Combien de fournées peut-il faire ?", ["8","4","6","10"], "2 kg, c'est 2 000 g."],
+   ["La famille Pedneault cultive ses vergers sur l'île depuis 1918. Depuis combien de temps environ ?", ["Plus de 100 ans","Environ 50 ans","Environ 20 ans","Plus de 300 ans"], "Nous sommes en 2026."],
+   ["Le fromage 1608 porte le nom d'une année importante. Laquelle ?", ["L'année de la fondation de Québec","L'année d'ouverture de la laiterie","L'année du premier fromage du monde","L'année de construction du moulin"], "Samuel de Champlain s'en souviendrait…"],
+   ["En quelle année la Laiterie Charlevoix a-t-elle été fondée à Baie-Saint-Paul ?", ["1948","1608","1998","2009"], "Juste après la Deuxième Guerre mondiale."],
+   ["Le chef a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « IURPDJH ». Quel est le mot ?", ["FROMAGE","FARINES","GOURMET","CRÊPES"], "I devient F, U devient R…"],
+   ["En 2009, l'Agneau de Charlevoix a été la toute première… du Québec.", ["Indication géographique protégée (IGP)","Ferme biologique","Médaille olympique","Recette de tourtière"], "C'est une appellation qui protège un produit lié à son coin de pays."],
+   ["La Laiterie Charlevoix transforme le petit-lait (lactosérum) qui reste après le fromage en…", ["Énergie","Crème glacée bleue","Peinture","Papier"], "Ça aide l'environnement."],
+   ["Que s'engagent à faire les restaurants de la Route des Saveurs de Charlevoix ?", ["Cuisiner avec des produits de la région","Servir seulement des desserts","Rester ouverts toute la nuit","Cuisiner sans sel"], "Le but est de faire connaître les producteurs d'ici."]
+  ])
+ },
+ buildItem:function(color,st){
+  var P=buildPlate(st.idx,true), root=new THREE.Group(); root.add(P.group); P.group.position.set(0,0.55,0.1);
+  var tilt=new THREE.Group(); tilt.rotation.x=0.95; root.remove(P.group); tilt.add(P.group); root.add(tilt); // l'assiette est présentée inclinée vers le joueur
+  var gl=glowSprite(0xffe7b0,1.4,0); gl.position.y=0.35; P.group.add(gl);
+  var light=new THREE.PointLight(0xffd9a0,0,4,2); light.position.y=0.5; P.group.add(light);
+  var steam=[]; for(var i=0;i<14;i++){ var s=glowSprite(0xffffff,0.22,0); s.userData={x:(Math.random()-.5)*0.6,z:(Math.random()-.5)*0.4,d:Math.random()}; P.group.add(s); steam.push(s); }
+  var sparks=makeSparks(P.group,14,0xffe7a0); sparks.forEach(function(s){ s.userData.y+=0.45; });
+  var item={group:root, revealDur:1.8, collectDur:2600};
+  item.reveal=function(t,dt){
+   if(item.lit) return;
+   P.group.scale.setScalar(0.001+0.999*easeOutBack(clamp01(t/0.6)));
+   P.group.rotation.y=Math.sin(t*0.8)*0.15;
+   P.cloche.rotation.z=t>0.8?Math.sin(t*16)*0.025*Math.max(0,Math.sin(t*2)):0; // la cloche frémit : ça sent bon !
+   updateSparks(sparks,t,0.25*clamp01((t-0.5)/0.5));
+  };
+  item.collect=function(c,dt,t){
+   item.lit=true; P.cloche.rotation.z=0;
+   var up=easeOutCubic(clamp01(c/0.4)); P.cloche.position.set(up*0.4,0.07+up*1.0,0); P.cloche.rotation.set(0,up*3,-up*0.9); P.silver.opacity=1-clamp01((c-0.3)/0.25);
+   var on=easeOutCubic(clamp01((c-0.15)/0.3)); P.food.material.emissiveIntensity=0.18*on; gl.material.opacity=0.85*on; light.intensity=4*on;
+   steam.forEach(function(s){ var u=s.userData, k=(t*0.5+u.d)%1; s.position.set(u.x+Math.sin(t*2+u.d*8)*0.06,0.15+k*1.1,u.z); s.material.opacity=on*(1-k)*0.45; s.scale.setScalar(0.18+k*0.35); });
+   updateSparks(sparks,t*1.4,on,1.3);
+   var out=easeInOut(clamp01((c-0.8)/0.2)); root.scale.setScalar(Math.max(0.001,1-out)); root.position.y=out*0.5;
+  };
+  return item;
+ },
+ buildVictory:function(scene){
+  var floor=new THREE.Mesh(new THREE.CircleGeometry(20,48),new THREE.MeshStandardMaterial({map:woodTexture('#7a4a22'),roughness:.8})); floor.rotation.x=-Math.PI/2; floor.material.map.repeat.set(6,6); scene.add(floor);
+  var cloth=new THREE.MeshStandardMaterial({color:0xfbf6ea,roughness:.9});
+  var top=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,0.06,64),cloth); top.position.y=0.9; scene.add(top);
+  var skirt=new THREE.Mesh(new THREE.CylinderGeometry(2.42,2.6,0.88,64,1,true),cloth); skirt.position.y=0.45; scene.add(skirt);
+  var runner=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,0.065,48),new THREE.MeshStandardMaterial({color:0xb3262e,roughness:.8})); runner.position.y=0.905; scene.add(runner);
+  // grand pâté croche au centre
+  var pie=new THREE.Group(); pie.position.y=0.95; scene.add(pie);
+  var crust=new THREE.MeshStandardMaterial({color:0xd99a48,roughness:.7});
+  var pb=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.5,0.18,32),crust); pb.position.y=0.09; pie.add(pb);
+  var pt=new THREE.Mesh(new THREE.SphereGeometry(0.55,32,12,0,Math.PI*2,0,Math.PI/2),crust); pt.scale.y=0.35; pt.position.y=0.18; pie.add(pt);
+  var plates=[]; for(var i=0;i<9;i++){ var P=buildPlate(i,false); var a=i/9*Math.PI*2; P.group.position.set(Math.cos(a)*1.75,0.93,Math.sin(a)*1.75); P.group.scale.setScalar(0.62); P.food.material.emissiveIntensity=0.25; scene.add(P.group); plates.push(P); }
+  var flames=[]; [[0.75,0.2],[-0.4,0.68],[-0.4,-0.68]].forEach(function(p){ var cd=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.4,12),new THREE.MeshStandardMaterial({color:0xfff4dc,roughness:.6})); cd.position.set(p[0],1.13,p[1]); scene.add(cd);
+   var fl=glowSprite(0xffc46a,0.35,1); fl.position.set(p[0],1.4,p[1]); scene.add(fl); var pl=new THREE.PointLight(0xffb060,2.5,4,2); pl.position.set(p[0],1.45,p[1]); scene.add(pl); flames.push({s:fl,l:pl,o:Math.random()*6}); });
+  var steam=[]; for(var k=0;k<40;k++){ var s=glowSprite(0xffffff,0.25,0); var a2=Math.floor(Math.random()*10); s.userData={a:a2,d:Math.random()}; scene.add(s); steam.push(s); }
+  return { camDist:6.2, camHeight:3.4, target:new THREE.Vector3(0,1.0,0),
+   update:function(t,dt){
+    plates.forEach(function(P,i){ var k=clamp01((t-i*0.15)/0.6); P.group.scale.setScalar(0.62*easeOutBack(Math.max(0.001,k))); P.group.rotation.y=t*0.2; });
+    flames.forEach(function(f){ var fk=1+0.12*Math.sin(t*19+f.o)+0.08*Math.sin(t*31+f.o); f.s.scale.setScalar(0.35*fk); f.l.intensity=2.5*fk; });
+    steam.forEach(function(s){ var u=s.userData, k=(t*0.35+u.d)%1, a=u.a/9*Math.PI*2, r=u.a===9?0:1.75; s.position.set(Math.cos(a)*r+Math.sin(t+u.d*9)*0.05,1.05+k*1.2,Math.sin(a)*r); s.material.opacity=(1-k)*0.35; s.scale.setScalar(0.2+k*0.4); });
+   } };
+ }
+};
+
+THEMES.saveurs=THEME_SAVEURS; THEME_ORDER.splice(THEME_ORDER.indexOf('isle')+1,0,'saveurs');
 function art(name){ var l=lcFirst(name); return (/^[aeiouéèêh]/i.test(l)?"L'":(/^(lanterne|perle|citrouille|gemme)/.test(l)?'La ':'Le '))+l; }
 THEME_PHARE.say=function(n){ return 'Bravo ! '+art(n)+' brille de nouveau !'; };
 THEME_ISLE.say=function(n){ return 'Bravo ! Tu as obtenu le '+lcFirst(n)+' !'; };
@@ -12279,6 +12496,11 @@ var SFX=(function(){
    for(var k=0;k<8;k++) noise(t+k*e,0.07,k%2?0.035:0.07,7500,musicBus);
    M(c[0]-12,t,e*1.8,'triangle',0.3); M(c[2]-12,t+4*e,e*1.8,'triangle',0.26);
    var mel=b%2?[c[2],c[1],c[0],c[1]]:[c[0],c[1],c[2],c[0]+12]; mel.forEach(function(m,i){ M(m+24,t+i*2*e,0.55,'sine',0.11); M(m+36,t+i*2*e,0.2,'sine',0.025); }); }},
+  // Saveurs de l'île : valse musette de bistro, accordéon, fa majeur
+  saveurs:{len:2.1, ch:[[53,57,60],[58,62,65],[60,64,67],[53,57,60]], play:function(t,c,b,L){ var q=L/3;
+   M(c[0]-12,t,q*0.9,'triangle',0.32); [1,2].forEach(function(k){ c.forEach(function(m){ M(m,t+k*q,q*0.7,'square',0.022); }); });
+   var mel=b%2?[c[2]+12,c[1]+12,c[0]+12,c[1]+12,c[2]+12,c[0]+24]:[c[0]+12,c[1]+12,c[2]+12,c[0]+24,c[2]+12,c[1]+12];
+   mel.forEach(function(m,i){ M(m,t+i*q/2,q*0.45,'triangle',0.12); M(m,t+i*q/2,q*0.45,'square',0.02); }); }},
   // Trésor du Capitaine : chanson de marins en ré mineur, 6/8 qui tangue
   capitaine:{len:1.8, ch:[[50,53,57],[48,52,55],[46,50,53],[45,49,52]], play:function(t,c,b,L){ var e=L/6;
    M(c[0]-12,t,e*1.5,'triangle',0.32); M(c[2]-12,t+3*e,e*1.5,'triangle',0.28);
