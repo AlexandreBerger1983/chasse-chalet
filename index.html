@@ -124,6 +124,48 @@ label.field input:focus{border-color:var(--gold)}
 body.th-moulins #victory{background:linear-gradient(180deg,#f19a55 0%,#f7c98c 38%,#a9cbe0 100%)}
 body.th-beluga #victory{background:linear-gradient(180deg,#1d8fa8 0%,#0c4f6b 55%,#06263a 100%)}
 body.th-isle #victory{background:linear-gradient(180deg,#6fb6e0 0%,#b9e0f2 50%,#e3f2f8 100%)}
+
+.pumpkin{width:46px;height:38px;border-radius:50% 50% 46% 46%;background:#cdb98d;position:relative;margin-top:12px}
+.pumpkin::before{content:"";position:absolute;left:44%;top:-9px;width:6px;height:11px;background:#7a6340;border-radius:2px;transform:rotate(12deg)}
+.pumpkin.on{background:radial-gradient(ellipse at 50% 40%,#ffb347,#e86a10 70%);box-shadow:0 0 14px var(--c)}
+.pumpkin.on::before{background:#5b4a1e}
+.pumpkin.on::after{content:"";position:absolute;left:22%;right:22%;top:30%;height:44%;background:radial-gradient(circle at 25% 25%,#ffe07a 0 16%,transparent 17%),radial-gradient(circle at 75% 25%,#ffe07a 0 16%,transparent 17%),linear-gradient(transparent 62%,#ffe07a 62% 84%,transparent 84%)}
+.pumpkin.big{width:96px;height:80px;margin:18px auto 4px}
+.pumpkin.big::before{width:12px;height:20px;top:-17px}
+.gift{width:42px;height:36px;background:#cdb98d;position:relative;margin-top:14px;border-radius:3px}
+.gift::before{content:"";position:absolute;left:43%;width:14%;top:0;bottom:0;background:#a8925e}
+.gift::after{content:"";position:absolute;left:-4px;right:-4px;top:-9px;height:10px;background:#bba57a;border-radius:3px;box-shadow:inset 17px 0 0 -2px transparent}
+.gift.on{background:var(--c);box-shadow:0 0 12px var(--c)}
+.gift.on::before{background:#ffd77a}
+.gift.on::after{background:var(--c);filter:brightness(1.15)}
+.gift.big{width:88px;height:74px;margin:24px auto 4px}
+.gift.big::after{top:-16px;height:18px;left:-7px;right:-7px}
+body.th-halloween #victory{background:linear-gradient(180deg,#2a0f3d 0%,#120820 60%,#05030a 100%)}
+body.th-noel #victory{background:linear-gradient(180deg,#0f2a4a 0%,#1b4a6b 55%,#cfe3ef 100%)}
+#victory.photo{background:#000!important}
+#selfie{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#vCanvas{z-index:1}
+.vText{z-index:2;max-height:64vh;overflow-y:auto;background:linear-gradient(0deg,rgba(5,14,22,.95) 0%,rgba(5,14,22,.8) 65%,rgba(5,14,22,0) 100%)!important;padding-top:40px!important}
+#vBoard{width:100%;max-width:420px;background:rgba(244,231,200,.95);color:#2b1a0c;border-radius:14px;padding:10px 14px;text-align:left}
+#vBoard .bTitle{font-family:Georgia,serif;font-weight:700;font-size:15px;color:#5a3b12;margin-bottom:4px}
+#vBoard ol{list-style:none;margin:0;padding:0}
+#vBoard li{display:flex;justify-content:space-between;gap:10px;padding:3px 6px;border-radius:6px;font-size:14px}
+#vBoard li.me{background:#ffd77a;font-weight:700}
+#vBoard li.muted{color:#7a5f36;font-style:italic}
+#vBoard .bNote{font-size:12px;color:#7a5f36;margin-top:4px}
+.vBtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#photoBar{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:16px 20px calc(24px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+.shutter{width:76px;height:76px;border-radius:50%;background:#fff;border:6px solid rgba(255,255,255,.5);background-clip:padding-box;box-shadow:0 0 0 3px #fff}
+.photoHint{position:absolute;top:calc(70px + env(safe-area-inset-top));left:20px;right:20px;z-index:3;text-align:center;color:#fff;text-shadow:0 1px 4px #000;font-size:15px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:30}
+#flash.go{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+#photoImg{width:100%;border-radius:12px;display:block}
+.mute{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:25;display:flex;align-items:center;justify-content:center}
+.mute svg{width:22px;height:22px}
+.rHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.speak{display:inline-flex;align-items:center;gap:6px;background:#12324a;color:#fff;border-radius:20px;padding:7px 12px;font-size:14px;font-weight:600}
+.speak svg{width:18px;height:18px}
 body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50% 0%,#1b3a63 0%,#0b1630 50%,#050a18 100%)}
 </style>
 </head>
@@ -161,6 +203,22 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
   <g transform="translate(44 39)" stroke="#e8b64c" stroke-width="2"><line x1="-8" y1="-8" x2="8" y2="8"/><line x1="-8" y1="8" x2="8" y2="-8"/></g>
   <path d="M14 70 Q19 67 24 70 T34 70 T44 70 T54 70 T64 70 T74 70 T84 70" stroke="#7fb3d5" stroke-width="3" fill="none"/>
   <path d="M22 78 Q27 75 32 78 T42 78 T52 78 T62 78 T72 78 T80 78" stroke="#7fb3d5" stroke-width="2.5" fill="none" opacity=".7"/>
+ </symbol>
+ <symbol id="i-halloween" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="46" fill="#1d0f2e" stroke="#e8b64c" stroke-width="5"/>
+  <circle cx="72" cy="28" r="9" fill="#fff3c8"/>
+  <path d="M30 40 L38 34 L42 40 L46 36 L50 40 Q40 46 30 40Z" fill="#221a2e" stroke="#6b5a8a" stroke-width="1"/>
+  <ellipse cx="50" cy="64" rx="24" ry="19" fill="#e8741c"/><path d="M38 47 Q50 42 62 47" stroke="#c45a10" stroke-width="2" fill="none"/>
+  <rect x="48" y="40" width="5" height="8" rx="1" fill="#5b4a1e"/>
+  <path d="M39 59 L44 53 L48 59Z M52 59 L56 53 L61 59Z" fill="#ffe07a"/><path d="M38 68 L42 72 L46 68 L50 72 L54 68 L58 72 L62 68 Q50 80 38 68Z" fill="#ffe07a"/>
+ </symbol>
+ <symbol id="i-noel" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="46" fill="#12324a" stroke="#e8b64c" stroke-width="5"/>
+  <path d="M50 18 L53 26 L61 26 L55 31 L57 39 L50 34 L43 39 L45 31 L39 26 L47 26Z" fill="#ffd23f"/>
+  <path d="M50 34 L66 58 L58 58 L70 76 L30 76 L42 58 L34 58Z" fill="#2f8f5b"/>
+  <circle cx="46" cy="52" r="2.5" fill="#e8203a"/><circle cx="56" cy="64" r="2.5" fill="#2a6aff"/><circle cx="42" cy="70" r="2.5" fill="#ffd23f"/>
+  <rect x="58" y="70" width="14" height="12" fill="#e8203a"/><rect x="64" y="70" width="3" height="12" fill="#ffd77a"/>
+  <rect x="26" y="72" width="12" height="10" fill="#2a6aff"/><rect x="31" y="72" width="3" height="10" fill="#ffd77a"/>
  </symbol>
  <symbol id="i-phare" viewBox="0 0 100 100">
   <circle cx="50" cy="50" r="46" fill="#0f2442" stroke="#e8b64c" stroke-width="5"/>
@@ -221,7 +279,7 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
 
 <!-- ÉNIGME -->
 <div id="riddle" class="modal hidden"><div class="card">
- <div class="tag" id="rTag"></div>
+ <div class="rHead"><div class="tag" id="rTag"></div><button id="rSpeak" class="speak" aria-label="Écouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Écouter</button></div>
  <h3 id="rQ"></h3>
  <div id="rChoices" class="choices"></div>
  <p id="rHint" class="hintText hidden"></p>
@@ -239,15 +297,27 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
 
 <!-- VICTOIRE -->
 <div id="victory" class="screen">
+ <video id="selfie" playsinline muted autoplay class="hidden"></video>
  <canvas id="vCanvas"></canvas>
- <div class="vText">
+ <div class="vText" id="vText">
   <h1 id="vTitle"></h1>
   <p id="vSub"></p>
-  <button id="vReplay" class="ghost">Nouvelle partie</button>
+  <div id="vBoard" class="hidden"></div>
+  <div class="vBtns"><button id="vPhoto" class="primary">Photo souvenir</button><button id="vReplay" class="ghost">Nouvelle partie</button></div>
  </div>
+ <div id="photoBar" class="hidden"><button id="photoCancel" class="ghost" style="color:#fff;border-color:#fff">Annuler</button><button id="photoShot" class="shutter" aria-label="Prendre la photo"></button><span style="width:80px"></span></div>
 </div>
 
 <div id="toast"></div>
+<div id="flash"></div>
+<button id="muteBtn" class="round mute" aria-label="Couper ou remettre le son"></button>
+<div id="photoView" class="modal hidden"><div class="card">
+ <img id="photoImg" alt="Photo souvenir">
+ <p style="margin:0;font-size:14px;color:#6a5230">Sur iPhone, tu peux aussi maintenir le doigt sur la photo pour l'enregistrer.</p>
+ <button id="photoShare" class="primary">Partager</button>
+ <a id="photoSave" class="btn secondary" download="souvenir-chalet.jpg">Enregistrer</a>
+ <button id="photoAgain" class="ghost" style="color:#5a3b12;border-color:#d7bf8a">Reprendre la photo</button>
+</div></div>
 
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -10412,6 +10482,8 @@ var RIDDLES = {
   {q:"{Hero} a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « WUHVRU ». Quel est le mot ?", choices:["PIRATE","TRÉSOR","ÉPAVES","MARINS"], a:1, hint:"W devient T, U devient R…",
    alt:{phare:{q:"Le gardien a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « SKDUH ». Quel est le mot ?", choices:["VAGUE","PHARE","PERLE","MARÉE"], a:1, hint:"S devient P, K devient H…"},
     moulins:{q:"Le meunier a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « IDULQH ». Quel est le mot ?", choices:["MOULIN","FARINE","GRAINE","ROUAGE"], a:1, hint:"I devient F, D devient A…"},
+    halloween:{q:"Le sorcier a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « VRUFLHU ». Quel est le mot ?", choices:["VAMPIRE","SORCIER","GOBELIN","FANTÔME"], a:1, hint:"V devient S, R devient O…"},
+    noel:{q:"Le lutin a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « OXWLQ ». Quel est le mot ?", choices:["RENNE","LUTIN","SAPIN","NEIGE"], a:1, hint:"O devient L, X devient U…"},
     beluga:{q:"La biologiste a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « EDOHLQH ». Quel est le mot ?", choices:["DAUPHIN","BALEINE","REQUINS","PHOQUES"], a:1, hint:"E devient B, D devient A…"}}},
   {q:"Quel nombre continue la suite : 1, 1, 2, 3, 5, 8, … ?", choices:["11","12","13","16"], a:2, hint:"Additionne les deux nombres précédents."},
   {q:"Quelle ligne suit : 1 · 11 · 21 · 1211 · 111221 · … ?", choices:["312211","1112221","122211","311221"], a:0, hint:"Lis la ligne précédente à voix haute : « un 1 », « deux 1 »…"},
@@ -10545,7 +10617,7 @@ var THEME_PHARE = {
  successTitle:function(name){ return name+' rallumée\u00a0!'; },
  successText:function(n){ return n<9 ? 'Tu as rallumé '+n+' lanterne'+(n>1?'s':'')+' sur 9. Les autres sont cachées ailleurs dans le chalet.' : 'C’était la dernière ! Le phare va pouvoir briller de nouveau…'; },
  lastBtn:'Rallumer le phare',
- victoryTitle:'Le phare brille de nouveau !',
+ victoryTitle:'Le phare brille de nouveau\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 lanternes rallumées en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Les bateaux peuvent rentrer au port.'; },
  // ---- objet en réalité augmentée ----
  buildItem:function(color){
@@ -10634,7 +10706,7 @@ function gemMaterial(col){ var c=new THREE.Color(col); return new THREE.MeshPhys
 function gemGeometry(){ var pts=[new THREE.Vector2(0,-0.32),new THREE.Vector2(0.24,0.04),new THREE.Vector2(0.17,0.14),new THREE.Vector2(0,0.14)]; var g=new THREE.LatheGeometry(pts,8); g.computeVertexNormals(); return g; }
 function buildChest(gemColor){
  var g=new THREE.Group();
- var wood=new THREE.MeshStandardMaterial({color:0x8a5426, roughness:.72}), woodDark=new THREE.MeshStandardMaterial({color:0x5c3414, roughness:.8});
+ var wood=new THREE.MeshStandardMaterial({map:woodTexture('#8a5426'), roughness:.72}), woodDark=new THREE.MeshStandardMaterial({color:0x5c3414, roughness:.8});
  var gold=new THREE.MeshStandardMaterial({color:0xffc24a, metalness:1, roughness:.25, envMapIntensity:1.6});
  var W=1.4, D=0.9, H=0.62;
  var base=new THREE.Mesh(new THREE.BoxGeometry(W,H,D),wood); base.position.y=H/2; g.add(base);
@@ -10684,7 +10756,7 @@ var THEME_CAPITAINE = {
  successTitle:function(name){ return name+' récupérée\u00a0!'; },
  successText:function(n){ return n<9 ? 'Tu as '+n+' gemme'+(n>1?'s':'')+' sur 9. Le Capitaine a caché les autres ailleurs dans le chalet.' : 'C’était la dernière ! Le trésor du Capitaine t’attend…'; },
  lastBtn:'Ouvrir le grand trésor',
- victoryTitle:'Trésor retrouvé !',
+ victoryTitle:'Trésor retrouvé\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 gemmes réunies en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'.'; },
  buildItem:function(color){
   var T=buildChest(color); var burst=false;
@@ -10736,8 +10808,8 @@ var THEME_CAPITAINE = {
    ===================================================================== */
 function buildWindmill(){
  var g=new THREE.Group();
- var stone=new THREE.MeshStandardMaterial({color:0xe6dccb,roughness:.9});
- var wood=new THREE.MeshStandardMaterial({color:0x7a4a22,roughness:.75});
+ var stone=new THREE.MeshStandardMaterial({map:stoneTexture(),roughness:.9});
+ var wood=new THREE.MeshStandardMaterial({map:woodTexture('#7a4a22'),roughness:.75});
  var dark=new THREE.MeshStandardMaterial({color:0x3a2412,roughness:.8});
  var sailMat=new THREE.MeshStandardMaterial({color:0xf3ead6,roughness:.85,side:THREE.DoubleSide});
  var tower=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.42,1.1,16),stone); tower.position.y=0.55; g.add(tower);
@@ -10815,7 +10887,7 @@ var THEME_MOULINS = {
  successTitle:function(name){ return name+' en place\u00a0!'; },
  successText:function(n){ return n<9 ? 'Tu as remis '+n+' engrenage'+(n>1?'s':'')+' sur 9 en place. Les autres sont cachés ailleurs dans le chalet.' : 'C’était le dernier ! Le grand moulin va pouvoir tourner…'; },
  lastBtn:'Faire tourner le grand moulin',
- victoryTitle:'Le moulin tourne de nouveau !',
+ victoryTitle:'Le moulin tourne de nouveau\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 engrenages réparés en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Il y aura du pain frais pour toute l’île.'; },
  buildItem:function(color){
   var W=buildWindmill(), root=new THREE.Group(), BASE=0.62; root.scale.setScalar(BASE); root.add(W.group);
@@ -10886,7 +10958,7 @@ var THEME_BELUGA = {
  successTitle:function(name){ return name+' retrouvée\u00a0!'; },
  successText:function(n){ return n<9 ? 'Tu as retrouvé '+n+' perle'+(n>1?'s':'')+' sur 9. Les autres coquillages sont cachés ailleurs dans le chalet.' : 'C’était la dernière ! Les bélugas t’attendent…'; },
  lastBtn:'Rendre les perles aux bélugas',
- victoryTitle:'Les bélugas sont sauvés !',
+ victoryTitle:'Les bélugas sont sauvés\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 perles retrouvées en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. La famille béluga peut nager en paix.'; },
  buildItem:function(color){
   var root=new THREE.Group(), Sh=buildShell(); root.add(Sh.group);
@@ -11064,7 +11136,7 @@ var THEME_ISLE = {
  successTitle:function(name){ return name+' obtenu\u00a0!'; },
  successText:function(n){ return n<9 ? 'Tu as '+n+' médaillon'+(n>1?'s':'')+' sur 9.' : 'C’était le dernier ! Tu connais maintenant l’île comme un vrai insulaire.'; },
  lastBtn:"Voir l'île en entier",
- victoryTitle:'Tu es un vrai marsouin !',
+ victoryTitle:'Tu es un vrai marsouin\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 secrets de L’Isle-aux-Coudres découverts en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Il ne reste plus qu’à aller les voir en vrai !'; },
  facts:[
   {fact:"Le 6 septembre 1535, lors de son deuxième voyage, Jacques Cartier jette l'ancre près de l'île avec ses trois navires. Le lendemain, il y fait célébrer une messe : la première dont on a la trace au Canada.", todo:"Pendant ton tour de l'île, imagine les trois navires de Cartier ancrés au large."},
@@ -11169,9 +11241,234 @@ var THEME_ISLE = {
  }
 };
 
+/* =====================================================================
+   TEXTURES PROCÉDURALES (bois, pierre) pour des modèles plus détaillés
+   ===================================================================== */
+var _texCache={};
+function woodTexture(base){
+ var key='wood'+(base||''); if(_texCache[key]) return _texCache[key];
+ var c=document.createElement('canvas'); c.width=256; c.height=256; var x=c.getContext('2d');
+ x.fillStyle=base||'#8a5426'; x.fillRect(0,0,256,256);
+ for(var p=0;p<4;p++){ var y0=p*64; x.fillStyle='rgba(0,0,0,.28)'; x.fillRect(0,y0,256,2); } // joints de planches
+ for(var i=0;i<140;i++){ var y=Math.random()*256, a=0.05+Math.random()*0.12; x.strokeStyle=(Math.random()<.5?'rgba(40,20,5,':'rgba(255,220,170,')+a+')'; x.lineWidth=0.6+Math.random()*1.4;
+  x.beginPath(); x.moveTo(0,y); for(var k=0;k<=256;k+=16) x.lineTo(k,y+Math.sin(k*0.03+i)*2.5); x.stroke(); }
+ for(var n=0;n<5;n++){ var cx=Math.random()*256, cy=Math.random()*256; var g=x.createRadialGradient(cx,cy,0,cx,cy,8); g.addColorStop(0,'rgba(50,25,8,.55)'); g.addColorStop(1,'rgba(50,25,8,0)'); x.fillStyle=g; x.beginPath(); x.ellipse(cx,cy,10,5,0,0,Math.PI*2); x.fill(); }
+ var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=4; _texCache[key]=t; return t;
+}
+function stoneTexture(){
+ if(_texCache.stone) return _texCache.stone;
+ var c=document.createElement('canvas'); c.width=256; c.height=256; var x=c.getContext('2d');
+ x.fillStyle='#cfc4b0'; x.fillRect(0,0,256,256);
+ var rows=8, h=256/rows;
+ for(var r=0;r<rows;r++){ var off=(r%2)*20, w=40; for(var k=-1;k<8;k++){ var sx=k*w+off; var l=200+Math.floor(Math.random()*40);
+  x.fillStyle='rgb('+l+','+(l-8)+','+(l-22)+')'; x.fillRect(sx+2,r*h+2,w-4,h-4);
+  for(var d=0;d<12;d++){ x.fillStyle='rgba(0,0,0,'+(Math.random()*0.08)+')'; x.fillRect(sx+2+Math.random()*(w-6),r*h+2+Math.random()*(h-6),2,2); } } }
+ var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,1.5); t.anisotropy=4; _texCache.stone=t; return t;
+}
+function starGeometry(rO,rI,depth){
+ var s=new THREE.Shape(); for(var i=0;i<10;i++){ var a=i/10*Math.PI*2+Math.PI/2, r=i%2?rI:rO, x=Math.cos(a)*r, y=Math.sin(a)*r; if(i) s.lineTo(x,y); else s.moveTo(x,y); } s.closePath();
+ var g=new THREE.ExtrudeGeometry(s,{depth:depth,bevelEnabled:true,bevelSize:0.01,bevelThickness:0.01,bevelSegments:1}); g.center(); return g;
+}
+
+/* =====================================================================
+   THÈME : LA NUIT DES CITROUILLES (Halloween)
+   ===================================================================== */
+function buildPumpkin(glowColor){
+ var g=new THREE.Group();
+ var geo=new THREE.SphereGeometry(0.42,40,28), p=geo.attributes.position, v=new THREE.Vector3();
+ for(var i=0;i<p.count;i++){ v.fromBufferAttribute(p,i); var ang=Math.atan2(v.z,v.x), rib=1-0.07*Math.pow(Math.abs(Math.sin(ang*5)),0.6); v.x*=rib; v.z*=rib; v.y*=0.8; p.setXYZ(i,v.x,v.y,v.z); }
+ geo.computeVertexNormals();
+ var body=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xe8741c,roughness:.55})); body.position.y=0.34; g.add(body);
+ var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.06,0.18,8),new THREE.MeshStandardMaterial({color:0x5b4a1e,roughness:.9})); stem.position.set(0.02,0.74,0); stem.rotation.z=0.3; g.add(stem);
+ var leaf=new THREE.Mesh(new THREE.SphereGeometry(0.08,10,8),new THREE.MeshStandardMaterial({color:0x3f7a2c,roughness:.8})); leaf.scale.set(1.4,0.2,0.8); leaf.position.set(-0.08,0.68,0.04); leaf.rotation.z=-0.4; g.add(leaf);
+ var faceMat=new THREE.MeshBasicMaterial({color:0x2a1406,toneMapped:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
+ function piece(shape,x,y,z,ry){ var m=new THREE.Mesh(new THREE.ShapeGeometry(shape),faceMat); m.position.set(x,y,z); m.rotation.y=ry||0; g.add(m); }
+ var eye=new THREE.Shape(); eye.moveTo(-0.07,0); eye.lineTo(0.07,0); eye.lineTo(0,0.1); eye.closePath();
+ piece(eye,-0.12,0.42,0.37,-0.32); piece(eye,0.12,0.42,0.37,0.32);
+ var nose=new THREE.Shape(); nose.moveTo(-0.035,0); nose.lineTo(0.035,0); nose.lineTo(0,0.05); nose.closePath(); piece(nose,0,0.33,0.395,0);
+ var mouth=new THREE.Shape(); var pts=[[-0.16,0.03],[-0.1,-0.01],[-0.06,0.03],[-0.02,-0.01],[0.02,0.03],[0.06,-0.01],[0.1,0.03],[0.16,-0.01],[0.12,-0.07],[0.04,-0.1],[-0.04,-0.1],[-0.12,-0.07]];
+ pts.forEach(function(q,i){ if(i) mouth.lineTo(q[0],q[1]); else mouth.moveTo(q[0],q[1]); }); mouth.closePath(); piece(mouth,0,0.24,0.38,0);
+ var glow=glowSprite(glowColor,1.3,0); glow.position.set(0,0.34,0.3); g.add(glow);
+ var light=new THREE.PointLight(new THREE.Color(glowColor),0,4,2); light.position.set(0,0.34,0.25); g.add(light);
+ return {group:g, faceMat:faceMat, glow:glow, light:light};
+}
+function lightPumpkin(P,color,k,t){
+ var lit=new THREE.Color(0x2a1406).lerp(new THREE.Color(color).lerp(new THREE.Color(0xffd27a),0.45),k);
+ var flick=1+0.08*Math.sin(t*21)+0.05*Math.sin(t*33);
+ P.faceMat.color.copy(lit).multiplyScalar(k>0?flick:1); P.glow.material.opacity=0.9*k; P.glow.scale.setScalar((1.0+0.5*k)*flick); P.light.intensity=5*k*flick;
+}
+function buildBat(){
+ var g=new THREE.Group(), m=new THREE.MeshStandardMaterial({color:0x221a2e,roughness:.8,side:THREE.DoubleSide});
+ var body=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8),m); body.scale.set(1,0.9,1.3); g.add(body);
+ var ws=new THREE.Shape(); [[0,0.02],[0.24,0.07],[0.2,-0.01],[0.15,0.02],[0.1,-0.03],[0.05,0.01],[0,-0.03]].forEach(function(q,i){ if(i) ws.lineTo(q[0],q[1]); else ws.moveTo(q[0],q[1]); });
+ var wg=new THREE.ShapeGeometry(ws), L=new THREE.Group(), R=new THREE.Group();
+ var wl=new THREE.Mesh(wg,m); wl.rotation.x=-Math.PI/2; L.add(wl); var wr=new THREE.Mesh(wg,m); wr.rotation.x=-Math.PI/2; wr.scale.x=-1; R.add(wr); g.add(L); g.add(R);
+ var eyeM=new THREE.MeshBasicMaterial({color:0xffe066,toneMapped:false});
+ [-1,1].forEach(function(s){ var e=new THREE.Mesh(new THREE.SphereGeometry(0.012,6,6),eyeM); e.position.set(0.025*s,0.02,0.07); g.add(e); var ear=new THREE.Mesh(new THREE.ConeGeometry(0.02,0.05,5),m); ear.position.set(0.03*s,0.065,0.03); g.add(ear); });
+ return {group:g, L:L, R:R};
+}
+function flapBat(B,t,speed){ var a=Math.sin(t*(speed||18))*0.7; B.L.rotation.z=a; B.R.rotation.z=-a; }
+
+var THEME_HALLOWEEN = {
+ key:'halloween', label:'Nuit des citrouilles', icon:'i-halloween', night:true, mood:'spooky', photoBg:['#2a0f3d','#05030a'],
+ title:'La nuit des<br>citrouilles', shortTitle:'La nuit des citrouilles',
+ lead:"Un sorcier farceur a soufflé les bougies de 9 citrouilles magiques et les a cachées dans le chalet. Retrouve-les et résous ses énigmes pour les rallumer avant minuit !",
+ hero:{Hero:'Le sorcier', hero:'le sorcier', duHero:'du sorcier'},
+ items:['grimaçante','rieuse','endormie','farceuse','grognonne','timide','géante','dansante','magique'].map(function(a){ return 'Citrouille '+a; }),
+ chartTitle:'Les citrouilles du sorcier', slotClass:'pumpkin', bigClass:'pumpkin big',
+ hubEmpty:"Les citrouilles sont cachées partout dans le chalet. Ouvre l'œil !",
+ hubProgress:function(n){ return n+' citrouille'+(n>1?'s':'')+' sur 9 rallumée'+(n>1?'s':'')+'. Il en reste '+(9-n)+' à trouver !'; },
+ hubDone:'Toutes les citrouilles brillent !',
+ counter:'Citrouilles', scanHint:'Vise un code QR caché dans le chalet', scanHintNext:'Vise un autre code QR caché dans le chalet',
+ revealHint:'Une citrouille éteinte… et des chauves-souris !', riddleBtn:"Résoudre l'énigme pour l'allumer",
+ already:function(name){ return 'La '+lcFirst(name)+' brille déjà ici. Cherche ailleurs !'; },
+ successTitle:function(name){ return name+' rallumée !'; },
+ successText:function(n){ return n<9 ? 'Tu as rallumé '+n+' citrouille'+(n>1?'s':'')+' sur 9. Les autres sont cachées ailleurs dans le chalet.' : 'C’était la dernière ! Minuit approche…'; },
+ lastBtn:'Rallumer toutes les citrouilles',
+ victoryTitle:'Les citrouilles brillent\u00a0!',
+ victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 citrouilles rallumées en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Le sorcier s’avoue vaincu !'; },
+ buildItem:function(color){
+  var root=new THREE.Group(), P=buildPumpkin(color); root.add(P.group);
+  var bats=[0,1,2].map(function(i){ var B=buildBat(); B.group.scale.setScalar(1.3); root.add(B.group); B.o=i*2.1; return B; });
+  var sparks=makeSparks(P.group,14,color); sparks.forEach(function(s){ s.userData.y+=0.4; });
+  var item={group:root, revealDur:1.9, collectDur:2400};
+  function moveBats(t,speed){ bats.forEach(function(B){ var a=t*speed+B.o; B.group.position.set(Math.cos(a)*0.85,0.85+Math.sin(t*2+B.o)*0.15,Math.sin(a)*0.6); B.group.rotation.y=-a; flapBat(B,t); }); }
+  item.reveal=function(t,dt){
+   if(item.lit) return;
+   P.group.scale.setScalar(0.001+0.999*easeOutBack(clamp01(t/0.6)));
+   P.group.rotation.z=Math.sin(t*3)*0.05;
+   bats.forEach(function(B){ B.group.visible=t>0.4; }); moveBats(t,1.4);
+   lightPumpkin(P,color,0.08+0.06*Math.max(0,Math.sin(t*9)),t);
+  };
+  item.collect=function(c,dt,t){
+   item.lit=true;
+   var on=easeOutCubic(clamp01(c/0.3)); lightPumpkin(P,color,0.1+0.9*on,t);
+   updateSparks(sparks,t*1.5,on,1.3); moveBats(t,2.6+3*c);
+   bats.forEach(function(B){ B.group.position.y+=c*1.2; });
+   var out=easeInOut(clamp01((c-0.78)/0.22)); root.scale.setScalar(Math.max(0.001,1-out)); root.position.y=out*0.5;
+  };
+  return item;
+ },
+ buildVictory:function(scene){
+  scene.fog=new THREE.FogExp2(0x1a0a2a,0.045);
+  var ground=new THREE.Mesh(new THREE.CircleGeometry(30,48),new THREE.MeshStandardMaterial({color:0x1d2a1a,roughness:1})); ground.rotation.x=-Math.PI/2; scene.add(ground);
+  var moon=glowSprite(0xfff3c8,7,1); moon.position.set(-8,9,-14); moon.material.fog=false; scene.add(moon);
+  var moonDisc=new THREE.Mesh(new THREE.CircleGeometry(1.3,32),new THREE.MeshBasicMaterial({color:0xfff6dc,fog:false})); moonDisc.position.copy(moon.position); moonDisc.lookAt(0,2,0); scene.add(moonDisc);
+  var bark=new THREE.MeshStandardMaterial({color:0x2b1f1a,roughness:1});
+  [[-3.4,-1.5],[3.2,-2.2],[0.4,-4]].forEach(function(p){ var tr=new THREE.Group(); tr.position.set(p[0],0,p[1]); scene.add(tr);
+   var tk=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.16,2.4,7),bark); tk.position.y=1.2; tr.add(tk);
+   for(var b=0;b<5;b++){ var br=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.05,0.9,5),bark); br.position.set(0,1.3+b*0.22,0); br.rotation.set(0,b*1.3,0.9+Math.random()*0.4); br.translateY(0.4); tr.add(br); } });
+  var big=buildPumpkin('#ff9a1f'); big.group.scale.setScalar(2.2); scene.add(big.group);
+  var ring=COLORS.map(function(c,i){ var P=buildPumpkin(c); var a=i/9*Math.PI*2; P.group.position.set(Math.cos(a)*2.4,0,Math.sin(a)*2.4); P.group.rotation.y=-a+Math.PI/2; P.group.scale.setScalar(0.8); scene.add(P.group); return {P:P,c:c}; });
+  var bats=[]; for(var i=0;i<8;i++){ var B=buildBat(); B.group.scale.setScalar(2); scene.add(B.group); B.o=i/8*Math.PI*2; B.r=3+Math.random()*1.5; B.h=2.5+Math.random()*1.5; bats.push(B); }
+  var flies=[]; for(var f=0;f<50;f++){ var s=glowSprite(f%2?0xb07cff:0x9cff8a,0.12,0.8); s.userData={x:(Math.random()-.5)*8,z:(Math.random()-.5)*8,y:0.3+Math.random()*3,p:Math.random()*6}; scene.add(s); flies.push(s); }
+  return { camDist:8, camHeight:2.8, target:new THREE.Vector3(0,1.3,0),
+   update:function(t,dt){
+    lightPumpkin(big,'#ff9a1f',1,t);
+    ring.forEach(function(r,i){ lightPumpkin(r.P,r.c,clamp01((t-i*0.2)/0.6),t+i); });
+    bats.forEach(function(B){ var a=t*0.7+B.o; B.group.position.set(Math.cos(a)*B.r,B.h+Math.sin(t*2+B.o)*0.3,Math.sin(a)*B.r); B.group.rotation.y=-a; flapBat(B,t+B.o,14); });
+    flies.forEach(function(s){ var u=s.userData; s.position.set(u.x+Math.sin(t*0.7+u.p)*0.4,u.y+Math.sin(t*1.3+u.p)*0.3,u.z+Math.cos(t*0.6+u.p)*0.4); s.material.opacity=0.4+0.4*Math.sin(t*3+u.p); });
+   } };
+ }
+};
+
+/* =====================================================================
+   THÈME : LES CADEAUX DU LUTIN (Noël)
+   ===================================================================== */
+function buildGift(color){
+ var g=new THREE.Group();
+ var paper=new THREE.MeshStandardMaterial({color:new THREE.Color(color),roughness:.45,metalness:.1});
+ var rib=new THREE.MeshStandardMaterial({color:0xffd77a,metalness:.6,roughness:.3});
+ var box=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.55,0.7),paper); box.position.y=0.275; g.add(box);
+ var r1=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.56,0.71),rib); r1.position.y=0.275; g.add(r1);
+ var r2=new THREE.Mesh(new THREE.BoxGeometry(0.71,0.56,0.12),rib); r2.position.y=0.275; g.add(r2);
+ var lid=new THREE.Group(); lid.position.y=0.55; g.add(lid);
+ paper=paper.clone(); rib=rib.clone(); // matériaux propres au couvercle (il devient transparent en s'ouvrant)
+ var lm=new THREE.Mesh(new THREE.BoxGeometry(0.76,0.14,0.76),paper); lm.position.y=0.07; lid.add(lm);
+ var lr1=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.15,0.77),rib); lr1.position.y=0.07; lid.add(lr1);
+ var lr2=new THREE.Mesh(new THREE.BoxGeometry(0.77,0.15,0.12),rib); lr2.position.y=0.07; lid.add(lr2);
+ [-1,1].forEach(function(s){ var loop=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.03,8,20),rib); loop.position.set(0.09*s,0.22,0); loop.rotation.set(0,0,0.5*s); loop.scale.set(1,0.75,1); lid.add(loop); });
+ var knot=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8),rib); knot.position.y=0.17; lid.add(knot);
+ var starMat=new THREE.MeshStandardMaterial({color:0xffd23f,emissive:0xffb000,emissiveIntensity:.9,metalness:.5,roughness:.25});
+ var star=new THREE.Mesh(starGeometry(0.2,0.09,0.05),starMat); star.position.y=0.35; star.visible=false; g.add(star);
+ var glow=glowSprite(0xffe39a,1.2,0); star.add(glow);
+ var light=new THREE.PointLight(0xffd27a,0,4,2); star.add(light);
+ return {group:g, lid:lid, star:star, glow:glow, light:light};
+}
+function makeSnow(parent,n,w,h){ var arr=[]; for(var i=0;i<n;i++){ var s=glowSprite(0xffffff,0.05+Math.random()*0.05,0.9); s.userData={x:(Math.random()-.5)*w,z:(Math.random()-.5)*w*0.6,y:Math.random()*h,v:0.25+Math.random()*0.35,p:Math.random()*6,h:h}; parent.add(s); arr.push(s); } return arr; }
+function updateSnow(arr,t,dt,alpha){ arr.forEach(function(s){ var u=s.userData; u.y-=u.v*dt; if(u.y<0) u.y=u.h; s.position.set(u.x+Math.sin(t+u.p)*0.12,u.y,u.z); if(alpha!=null) s.material.opacity=0.9*alpha; }); }
+
+var THEME_NOEL = {
+ key:'noel', label:'Cadeaux du lutin', icon:'i-noel', night:false, mood:'festive', photoBg:['#0f2a4a','#cfe3ef'],
+ title:'Les cadeaux<br>du lutin', shortTitle:'Les cadeaux du lutin',
+ lead:"Oh non ! Un lutin du père Noël a semé 9 cadeaux magiques dans le chalet. Retrouve-les et résous ses énigmes pour les ouvrir : le traîneau ne peut pas partir sans eux !",
+ hero:{Hero:'Le lutin', hero:'le lutin', duHero:'du lutin'},
+ items:['rouge','vert','bleu','violet','orange','turquoise','rose','doré','argenté'].map(function(c){ return 'Cadeau '+c; }),
+ chartTitle:'Les cadeaux du lutin', slotClass:'gift', bigClass:'gift big',
+ hubEmpty:"Les cadeaux du lutin sont cachés partout dans le chalet. Ouvre l'œil !",
+ hubProgress:function(n){ return n+' cadeau'+(n>1?'x':'')+' sur 9 retrouvé'+(n>1?'s':'')+'. Il en reste '+(9-n)+' à trouver !'; },
+ hubDone:'Tous les cadeaux sont retrouvés !',
+ counter:'Cadeaux', scanHint:'Vise un code QR caché dans le chalet', scanHintNext:'Vise un autre code QR caché dans le chalet',
+ revealHint:'Un cadeau mystère !', riddleBtn:"Résoudre l'énigme pour l'ouvrir",
+ already:function(name){ return 'Le '+lcFirst(name)+' a déjà été ouvert ici. Cherche ailleurs !'; },
+ successTitle:function(name){ return name+' ouvert !'; },
+ successText:function(n){ return n<9 ? 'Tu as retrouvé '+n+' cadeau'+(n>1?'x':'')+' sur 9. Les autres sont cachés ailleurs dans le chalet.' : 'C’était le dernier ! Le traîneau va pouvoir partir…'; },
+ lastBtn:'Charger le traîneau',
+ victoryTitle:'Joyeux Noël\u00a0!',
+ victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 cadeaux retrouvés en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Le père Noël peut partir à l’heure !'; },
+ buildItem:function(color){
+  var root=new THREE.Group(), G=buildGift(color); root.add(G.group);
+  var snow=makeSnow(root,30,2.2,2.2);
+  var sparks=makeSparks(G.star,14,0xfff3c0);
+  var item={group:root, revealDur:1.9, collectDur:2500};
+  item.reveal=function(t,dt){
+   updateSnow(snow,t,dt,clamp01(t/0.5));
+   if(item.lit) return;
+   var d=clamp01(t/0.8); var b=d<1?Math.abs(Math.sin(d*Math.PI*2.2))*(1-d)*0.6:0;
+   G.group.position.y=(1-d)*1.4*(1-d)+b; G.group.scale.setScalar(Math.max(0.001,easeOutBack(clamp01(t/0.4))));
+   G.group.rotation.z=t>1?Math.sin(t*14)*0.04*Math.max(0,Math.sin(t*1.5)):0; // quelque chose bouge à l'intérieur !
+  };
+  item.collect=function(c,dt,t){
+   item.lit=true; G.group.rotation.z=0;
+   var o=easeOutCubic(clamp01(c/0.35)); G.lid.position.y=0.55+o*0.9; G.lid.rotation.set(o*0.9,o*2,o*0.4);
+   G.lid.children.forEach(function(m){ if(m.material){ m.material.transparent=true; m.material.opacity=1-clamp01((c-0.25)/0.2); } });
+   G.star.visible=c>0.1; var r=easeOutCubic(clamp01((c-0.1)/0.45)); G.star.position.y=0.35+0.8*r; G.star.rotation.y+=dt*4; G.star.scale.setScalar(0.5+0.8*r);
+   G.glow.material.opacity=r; G.glow.scale.setScalar(1.2+0.6*r); G.light.intensity=5*r; updateSparks(sparks,t*1.5,r,1.2);
+   var out=easeInOut(clamp01((c-0.8)/0.2)); root.scale.setScalar(Math.max(0.001,1-out));
+  };
+  return item;
+ },
+ buildVictory:function(scene){
+  var snowG=new THREE.Mesh(new THREE.CircleGeometry(30,48),new THREE.MeshStandardMaterial({color:0xf4f8fb,roughness:.9})); snowG.rotation.x=-Math.PI/2; scene.add(snowG);
+  var tree=new THREE.Group(); scene.add(tree);
+  var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.22,0.6,10),new THREE.MeshStandardMaterial({map:woodTexture('#6b4226'),roughness:.9})); trunk.position.y=0.3; tree.add(trunk);
+  var green=new THREE.MeshStandardMaterial({color:0x1f6b3a,roughness:.8,flatShading:true});
+  [[1.5,1.4,0.9],[1.2,1.2,1.7],[0.9,1.0,2.4],[0.6,0.8,3.0]].forEach(function(l){ var c=new THREE.Mesh(new THREE.ConeGeometry(l[0],l[1],12),green); c.position.y=l[2]; tree.add(c); });
+  var orns=[]; for(var i=0;i<34;i++){ var hgt=0.7+Math.random()*2.5, rad=(1-(hgt-0.6)/2.9)*1.35+0.05, a=Math.random()*Math.PI*2; var col=new THREE.Color(COLORS[i%9]);
+   var o=new THREE.Mesh(new THREE.SphereGeometry(0.07,12,10),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.4,metalness:.5,roughness:.2})); o.position.set(Math.cos(a)*rad,hgt,Math.sin(a)*rad); tree.add(o); orns.push(o); }
+  var star=new THREE.Mesh(starGeometry(0.32,0.14,0.08),new THREE.MeshStandardMaterial({color:0xffd23f,emissive:0xffb000,emissiveIntensity:1.2,metalness:.5,roughness:.2})); star.position.y=3.65; tree.add(star);
+  var sg=glowSprite(0xffe39a,2.4,1); star.add(sg); var pl=new THREE.PointLight(0xffd27a,8,8,2); pl.position.y=3.5; tree.add(pl);
+  var gifts=COLORS.map(function(c,i){ var G=buildGift(c); var a=i/9*Math.PI*2; G.group.position.set(Math.cos(a)*1.9,0,Math.sin(a)*1.9); G.group.rotation.y=a; G.group.scale.setScalar(0.55+0.15*(i%3)); scene.add(G.group); return G; });
+  var snow=makeSnow(scene,220,14,8);
+  var clouds=addClouds(scene);
+  return { camDist:7.5, camHeight:2.6, target:new THREE.Vector3(0,1.6,0),
+   update:function(t,dt){
+    star.rotation.y=t*0.8; sg.scale.setScalar(2.4+0.3*Math.sin(t*3));
+    orns.forEach(function(o,i){ o.material.emissiveIntensity=0.25+0.5*Math.max(0,Math.sin(t*2+i*1.7)); });
+    gifts.forEach(function(G,i){ var k=clamp01((t-i*0.15)/0.6); G.group.position.y=(1-easeOutCubic(k))*3; });
+    updateSnow(snow,t,dt); clouds(t);
+   } };
+ }
+};
+
 /* Ajouter un nouveau thème = ajouter un objet ici avec les mêmes champs. */
-var THEMES = {phare:THEME_PHARE, isle:THEME_ISLE, moulins:THEME_MOULINS, beluga:THEME_BELUGA, capitaine:THEME_CAPITAINE};
-var THEME_ORDER = ['phare','isle','moulins','beluga','capitaine'];
+var THEMES = {phare:THEME_PHARE, isle:THEME_ISLE, moulins:THEME_MOULINS, beluga:THEME_BELUGA, halloween:THEME_HALLOWEEN, noel:THEME_NOEL, capitaine:THEME_CAPITAINE};
+var THEME_ORDER = ['phare','isle','moulins','beluga','halloween','noel','capitaine'];
+THEME_PHARE.mood='night'; THEME_PHARE.photoBg=['#1b3a63','#050a18'];
+THEME_ISLE.mood='day'; THEME_ISLE.photoBg=['#6fb6e0','#e3f2f8'];
+THEME_MOULINS.mood='day'; THEME_MOULINS.photoBg=['#f19a55','#a9cbe0'];
+THEME_BELUGA.mood='night'; THEME_BELUGA.photoBg=['#1d8fa8','#06263a'];
+THEME_CAPITAINE.mood='day'; THEME_CAPITAINE.photoBg=['#2c6d92','#0b1d2a'];
 
 /* =====================================================================
    ÉTAT ET INTERFACE
@@ -11195,6 +11492,7 @@ function iconHtml(cls,color){ return '<div class="'+cls+(color?' on':'')+'"'+(co
 function applyTheme(key){
  TH=THEMES[key]||THEMES[DEFAULT_THEME];
  document.body.classList.toggle('night',!!TH.night);
+ if(typeof SFX!=='undefined') SFX.setMood(TH.mood);
  Object.keys(THEMES).forEach(function(k){ document.body.classList.toggle('th-'+k,k===TH.key); });
  document.title=TH.shortTitle;
 }
@@ -11217,6 +11515,7 @@ for(var i=0;i<lv.length;i++) lv[i].addEventListener('click',function(){
  var team=$('team').value.trim()||'Les Moussaillons';
  S={theme:pickedTheme, team:team, level:this.getAttribute('data-level'), found:[], start:Date.now(), end:null};
  save(); applyTheme(S.theme); renderHub(); show('hub');
+ sbLogPlay(S); SFX.unlock(); SFX.setMood(TH.mood); SFX.music(TH.mood);
 });
 
 /* ----- carte ----- */
@@ -11238,7 +11537,9 @@ $('btnDemo').addEventListener('click',function(){ startScan(true); });
 var taps=0, tapT=0;
 $('hubTitle').addEventListener('click',function(){
  taps++; clearTimeout(tapT); tapT=setTimeout(function(){taps=0;},1500);
- if(taps>=5){ taps=0; var p=prompt('NIP propriétaire pour réinitialiser le jeu :'); if(p===ADMIN_PIN){ clearState(); renderHome(); show('home'); toast('Jeu réinitialisé'); } }
+ if(taps>=5){ taps=0; var p=prompt('NIP propriétaire :'); if(p===ADMIN_PIN){ ownerStats().then(function(st){
+  var msg=(st?('Parties commencées au chalet : '+st.plays+'\nParties terminées : '+st.finished+'\n\n'):'Statistiques non disponibles (pas de connexion ?).\n\n')+'Réinitialiser la partie sur cet appareil ?';
+  if(confirm(msg)){ clearState(); renderHome(); show('home'); toast('Jeu réinitialisé'); } }); } }
 });
 
 /* =====================================================================
@@ -11306,6 +11607,7 @@ function layout(){
 function setHud(){ $('hudCount').textContent=TH.counter+' : '+S.found.length+' / 9'; }
 function startScan(demo){
  initAR(); show('scan'); setHud();
+ if(demo&&S&&!S.usedDemo){ S.usedDemo=true; save(); }
  AR.demo=demo; AR.mode='search'; AR.station=null; AR.hasPose=false; AR.running=true;
  $('camError').classList.add('hidden'); $('btnRiddle').classList.add('hidden'); $('btnRiddle').textContent=TH.riddleBtn;
  $('hudHint').classList.remove('hidden'); $('reticle').style.opacity=demo?0:1;
@@ -11348,7 +11650,7 @@ function beginReveal(st){
  AR.station=st; AR.mode='reveal'; AR.revealStart=performance.now();
  AR.item=TH.buildItem(st.color,st); AR.content.add(AR.item.group);
  if(AR.demo){ AR.anchor.position.set(0,-0.45,-5.6); AR.anchor.quaternion.setFromEuler(new THREE.Euler(0.32,0,0)); AR.hasPose=true; }
- $('reticle').style.opacity=0; $('hudHint').textContent=TH.revealHint;
+ $('reticle').style.opacity=0; $('hudHint').textContent=TH.revealHint; SFX.play('reveal');
  if(navigator.vibrate) navigator.vibrate(60);
 }
 function handleDetection(r){
@@ -11415,12 +11717,18 @@ function openRiddle(){
  $('rQ').textContent=fill(R.q); $('rFeedback').textContent='';
  $('rHint').textContent='Indice : '+fill(R.hint); $('rHint').classList.add('hidden');
  var box=$('rChoices'); box.innerHTML=''; var tries=0;
- shuffle(R.choices.map(function(c,i){return {c:c,i:i};})).forEach(function(o){
+ var shown=shuffle(R.choices.map(function(c,i){return {c:c,i:i};}));
+ var spoken=fill(R.q)+' … Les choix sont : '+shown.map(function(o){ return o.c; }).join(' ; ')+'.';
+ $('rSpeak').onclick=function(){ speak(spoken); };
+ if(S.level==='debutant'&&!SFX.isMuted()) setTimeout(function(){ speak(spoken); },350);
+ SFX.play('tap');
+ shown.forEach(function(o){
   var b=document.createElement('button'); b.className='choice'; b.textContent=o.c;
   b.addEventListener('click',function(){
-   if(o.i===R.a){ b.classList.add('good'); $('rFeedback').textContent=''; setTimeout(function(){ $('riddle').classList.add('hidden'); collect(); },550); }
+   if(o.i===R.a){ b.classList.add('good'); $('rFeedback').textContent=''; SFX.play('good'); stopSpeak(); setTimeout(function(){ $('riddle').classList.add('hidden'); collect(); },550); }
    else { tries++; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); b.disabled=true;
-    $('rFeedback').textContent=tries===1?'Pas tout à fait… Voici un indice.':'Essaie encore !'; $('rHint').classList.remove('hidden');
+    $('rFeedback').textContent=tries===1?'Pas tout à fait… Voici un indice.':'Essaie encore !'; $('rHint').classList.remove('hidden'); SFX.play('bad');
+    if(S.level==='debutant'&&!SFX.isMuted()) speak((tries===1?'Pas tout à fait. ':'Essaie encore. ')+'Indice : '+fill(R.hint));
     if(navigator.vibrate) navigator.vibrate([40,40,40]); }
   });
   box.appendChild(b);
@@ -11432,7 +11740,7 @@ function collect(){
  if(S.found.indexOf(st.id)<0) S.found.push(st.id);
  if(S.found.length>=9&&!S.end) S.end=Date.now();
  save(); setHud();
- AR.mode='collect'; AR.collectStart=performance.now(); AR.collectDone=false;
+ AR.mode='collect'; AR.collectStart=performance.now(); AR.collectDone=false; SFX.play('collect');
  if(navigator.vibrate) navigator.vibrate([30,60,120]);
 }
 function showSuccess(st){
@@ -11443,6 +11751,7 @@ function showSuccess(st){
  var n=S.found.length; $('sText').textContent=TH.successText(n);
  $('sNext').textContent=n<9?'Continuer la chasse':TH.lastBtn;
  $('success').classList.remove('hidden');
+ if(S.level==='debutant'&&!SFX.isMuted()) speak($('sTitle').textContent+' '+$('sText').textContent);
 }
 $('sNext').addEventListener('click',function(){
  $('success').classList.add('hidden');
@@ -11467,6 +11776,7 @@ function startVictory(){
  if(!V.scenes[TH.key]){ var sc=new THREE.Scene(); sc.environment=V.env; addLights(sc,TH.night); V.scenes[TH.key]={scene:sc, ctl:TH.buildVictory(sc)}; }
  V.cur=V.scenes[TH.key];
  vResize(); V.running=true; V.t0=performance.now(); V.last=V.t0; requestAnimationFrame(vLoop);
+ SFX.play('victory'); renderBoard();
 }
 function vResize(){ var w=window.innerWidth,h=window.innerHeight; V.renderer.setSize(w,h,false); V.camera.aspect=w/h; V.camera.fov=w<h?60:45; V.camera.updateProjectionMatrix(); }
 function vLoop(now){
@@ -11478,14 +11788,181 @@ function vLoop(now){
 }
 $('vReplay').addEventListener('click',function(){
  if(!confirm('Commencer une nouvelle partie ? La progression sera effacée.')) return;
- V.running=false; clearState(); $('team').value=''; renderHome(); show('home');
+ endPhoto(); V.running=false; clearState(); $('team').value=''; renderHome(); show('home');
 });
+
+/* =====================================================================
+   SONS ET MUSIQUE (synthétisés, aucun fichier à télécharger)
+   ===================================================================== */
+var SFX=(function(){
+ var ctx=null, master=null, musicBus=null, muted=false, timer=null, nextBar=0, bar=0, mood='day';
+ try{ muted=localStorage.getItem('chasseMute')==='1'; }catch(e){}
+ function ensure(){
+  if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
+   ctx=new AC(); master=ctx.createGain(); master.gain.value=muted?0:0.9; master.connect(ctx.destination);
+   musicBus=ctx.createGain(); musicBus.gain.value=0.12; musicBus.connect(master); }
+  if(ctx.state==='suspended') ctx.resume();
+  return ctx;
+ }
+ function tone(f,t0,dur,type,vol,dest,slideTo){
+  var o=ctx.createOscillator(), g=ctx.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t0);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo,t0+dur);
+  g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(vol||0.2,t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  o.connect(g); g.connect(dest||master); o.start(t0); o.stop(t0+dur+0.05);
+ }
+ function noise(t0,dur,vol,freq){
+  var n=Math.floor(ctx.sampleRate*dur), b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0); for(var i=0;i<n;i++) d[i]=Math.random()*2-1;
+  var s=ctx.createBufferSource(); s.buffer=b; var f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq||2000; f.Q.value=0.8;
+  var g=ctx.createGain(); g.gain.setValueAtTime(vol||0.1,t0); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t0); s.stop(t0+dur);
+ }
+ function hz(m){ return 440*Math.pow(2,(m-69)/12); }
+ var PROG={ // accords en notes MIDI
+  day:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],
+  night:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],
+  spooky:[[57,60,64],[50,53,57],[52,56,59],[57,60,64]],
+  festive:[[60,64,67],[65,69,72],[67,71,74],[60,64,67]]
+ };
+ function scheduleBar(t0){
+  var ch=PROG[mood]||PROG.day, c=ch[bar%ch.length], len=mood==='night'?3.2:2.4;
+  c.forEach(function(m){ tone(hz(m-12),t0,len*1.05,'sine',0.35,musicBus); });
+  var arp=[c[0],c[1],c[2],c[1]+12];
+  arp.forEach(function(m,i){ tone(hz(m+(mood==='festive'?12:0)),t0+i*len/4,len/3,mood==='spooky'?'triangle':'sine',mood==='festive'?0.25:0.18,musicBus); });
+  if(mood==='spooky' && bar%2===1) tone(hz(81),t0+len*0.5,1.2,'sine',0.08,musicBus,hz(76));
+  bar++; return len;
+ }
+ function tick(){ if(!ctx) return; while(nextBar<ctx.currentTime+1.2){ nextBar+=scheduleBar(nextBar); } }
+ return {
+  unlock:function(){ ensure(); },
+  play:function(name){
+   if(muted||!ensure()) return; var t=ctx.currentTime;
+   switch(name){
+    case 'reveal': [72,76,79,84].forEach(function(m,i){ tone(hz(m),t+i*0.08,0.5,'triangle',0.16); }); noise(t,0.6,0.04,4000); break;
+    case 'good': tone(hz(79),t,0.2,'sine',0.25); tone(hz(86),t+0.12,0.45,'sine',0.25); break;
+    case 'bad': tone(220,t,0.28,'square',0.07,null,150); break;
+    case 'collect': [79,83,86,91].forEach(function(m,i){ tone(hz(m),t+i*0.07,0.5,'sine',0.16); }); noise(t,0.9,0.03,6000); break;
+    case 'victory': [72,76,79].forEach(function(m,i){ tone(hz(m),t+i*0.14,0.3,'triangle',0.22); }); [72,76,79,84].forEach(function(m){ tone(hz(m),t+0.45,1.6,'triangle',0.14); }); noise(t+0.45,1.2,0.03,5000); break;
+    case 'shutter': noise(t,0.12,0.25,3000); tone(1200,t,0.05,'square',0.05); break;
+    case 'tap': tone(hz(84),t,0.07,'sine',0.07); break;
+   }
+  },
+  music:function(m){ mood=m||'day'; if(muted||!ensure()) return; if(timer) return; nextBar=ctx.currentTime+0.1; bar=0; tick(); timer=setInterval(tick,400); },
+  stopMusic:function(){ if(timer){ clearInterval(timer); timer=null; } },
+  setMood:function(m){ mood=m||'day'; },
+  isMuted:function(){ return muted; },
+  toggle:function(){ muted=!muted; try{ localStorage.setItem('chasseMute',muted?'1':'0'); }catch(e){}
+   if(ensure()) master.gain.value=muted?0:0.9; if(muted){ this.stopMusic(); stopSpeak(); } else this.music(mood); return muted; }
+ };
+})();
+
+/* =====================================================================
+   LECTURE À VOIX HAUTE (voix du téléphone, en français)
+   ===================================================================== */
+var TTS={ok:'speechSynthesis' in window, voice:null};
+function pickVoice(){ if(!TTS.ok) return; var vs=window.speechSynthesis.getVoices()||[];
+ TTS.voice=vs.filter(function(v){ return /fr[-_]CA/i.test(v.lang); })[0]||vs.filter(function(v){ return /^fr/i.test(v.lang); })[0]||null; }
+if(TTS.ok){ pickVoice(); try{ window.speechSynthesis.onvoiceschanged=pickVoice; }catch(e){} }
+function speak(text){
+ if(!TTS.ok) return; try{ window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang=TTS.voice?TTS.voice.lang:'fr-CA'; if(TTS.voice) u.voice=TTS.voice; u.rate=0.95; u.pitch=1.05; window.speechSynthesis.speak(u); }catch(e){}
+}
+function stopSpeak(){ if(TTS.ok){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
+
+/* =====================================================================
+   TABLEAU DES MEILLEURS TEMPS (projet Supabase séparé « chasse-chalet »)
+   ===================================================================== */
+var SB={url:'https://hxueewylxwujjegfnliv.supabase.co', key:'sb_publishable_HdyuYpKQ-KlIyeg4bMCTiQ_uyeeyRzO'};
+function sbFetch(path,opts){
+ opts=opts||{}; var h={apikey:SB.key,'Content-Type':'application/json'}; var x=opts.headers||{}; for(var k in x) h[k]=x[k]; opts.headers=h;
+ return fetch(SB.url+path,opts).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); var ct=r.headers.get('content-type')||''; return ct.indexOf('json')>=0?r.json().then(function(j){ return {data:j,res:r}; }):{data:null,res:r}; });
+}
+function sbLogPlay(st){ sbFetch('/rest/v1/plays',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({theme:st.theme,level:st.level})}).catch(function(){}); }
+function scoreDuration(){ return Math.round(((S.end||Date.now())-S.start)/1000); }
+function sbSubmitScore(){
+ if(S.posted) return Promise.resolve();
+ if(S.usedDemo) return Promise.reject('demo');
+ var d=scoreDuration(); if(d<60) return Promise.reject('fast');
+ return sbFetch('/rest/v1/scores?select=id',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({team:S.team.slice(0,24),theme:S.theme,level:S.level,duration_s:d})})
+ .then(function(r){ S.posted=true; S.scoreId=r.data&&r.data[0]?r.data[0].id:null; save(); });
+}
+function fmtDur(s){ var m=Math.floor(s/60), r=s%60; return m+' min '+(r<10?'0':'')+r+' s'; }
+function renderBoard(){
+ var box=$('vBoard'); box.innerHTML=''; box.classList.remove('hidden');
+ var h=document.createElement('div'); h.className='bTitle'; h.textContent='Meilleurs temps · '+TH.label+' · '+LEVEL_NAMES[S.level]; box.appendChild(h);
+ var list=document.createElement('ol'); box.appendChild(list);
+ var note=document.createElement('div'); note.className='bNote'; box.appendChild(note);
+ list.innerHTML='<li class="muted">Chargement…</li>';
+ var q='/rest/v1/scores?select=id,team,duration_s&theme=eq.'+encodeURIComponent(S.theme)+'&level=eq.'+encodeURIComponent(S.level)+'&order=duration_s.asc,created_at.asc&limit=5';
+ sbSubmitScore().catch(function(why){ if(why==='demo') note.textContent='Partie jouée en mode démo : elle n’est pas classée.'; else if(why==='fast') note.textContent=''; else note.textContent='Ton temps n’a pas pu être envoyé (pas de connexion ?).'; })
+ .then(function(){ return sbFetch(q); })
+ .then(function(r){
+  list.innerHTML=''; var rows=r.data||[], mine=false;
+  if(!rows.length){ list.innerHTML='<li class="muted">Sois la première équipe au classement !</li>'; }
+  rows.forEach(function(row,i){ var li=document.createElement('li'); if(S.scoreId&&row.id===S.scoreId){ li.className='me'; mine=true; }
+   var a=document.createElement('span'); a.textContent=(i+1)+'. '+row.team; var b=document.createElement('span'); b.textContent=fmtDur(row.duration_s); li.appendChild(a); li.appendChild(b); list.appendChild(li); });
+  if(S.posted && S.scoreId && !mine){
+   var d=scoreDuration();
+   return sbFetch('/rest/v1/scores?select=id&theme=eq.'+encodeURIComponent(S.theme)+'&level=eq.'+encodeURIComponent(S.level)+'&duration_s=lt.'+d,{headers:{Prefer:'count=exact',Range:'0-0'}})
+   .then(function(r2){ var cr=r2.res.headers.get('content-range')||''; var n=parseInt(cr.split('/')[1],10); if(!isNaN(n)){ var li=document.createElement('li'); li.className='me'; var a=document.createElement('span'); a.textContent=(n+1)+'. '+S.team; var b=document.createElement('span'); b.textContent=fmtDur(d); li.appendChild(a); li.appendChild(b); list.appendChild(li); } });
+  }
+ }).catch(function(){ list.innerHTML='<li class="muted">Classement non disponible pour le moment.</li>'; });
+}
+function ownerStats(){
+ return sbFetch('/rest/v1/rpc/get_stats',{method:'POST',body:'{}'}).then(function(r){ return r.data; }).catch(function(){ return null; });
+}
+
+/* =====================================================================
+   PHOTO SOUVENIR (égoportrait + scène 3D de victoire)
+   ===================================================================== */
+var PH={stream:null, blob:null, url:null};
+function startPhoto(){
+ SFX.play('tap'); var vic=$('victory'); vic.classList.add('photo'); $('vText').classList.add('hidden'); $('photoBar').classList.remove('hidden');
+ var vid=$('selfie');
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+  navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}}}).then(function(s){ PH.stream=s; vid.srcObject=s; vid.classList.remove('hidden'); vid.play().catch(function(){}); })
+  .catch(function(){ toast('Caméra non disponible : la photo sera prise sans égoportrait.'); });
+ }
+}
+function stopPhotoCam(){ if(PH.stream){ PH.stream.getTracks().forEach(function(t){t.stop();}); PH.stream=null; } var v=$('selfie'); v.srcObject=null; v.classList.add('hidden'); }
+function endPhoto(){ stopPhotoCam(); $('victory').classList.remove('photo'); $('photoBar').classList.add('hidden'); $('vText').classList.remove('hidden'); }
+function capturePhoto(){
+ SFX.play('shutter'); var fl=$('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
+ var W=window.innerWidth, H=window.innerHeight, k=Math.min(3,1600/Math.max(W,H)), c=document.createElement('canvas'); c.width=Math.round(W*k); c.height=Math.round(H*k); var x=c.getContext('2d');
+ var v=$('selfie');
+ if(PH.stream&&v.videoWidth){ var s=Math.max(c.width/v.videoWidth,c.height/v.videoHeight), dw=v.videoWidth*s, dh=v.videoHeight*s; x.save(); x.translate(c.width,0); x.scale(-1,1); x.drawImage(v,(c.width-dw)/2,(c.height-dh)/2,dw,dh); x.restore(); }
+ else { var g=x.createLinearGradient(0,0,0,c.height); var bg=TH.photoBg||['#24597a','#0b1d2a']; g.addColorStop(0,bg[0]); g.addColorStop(1,bg[1]); x.fillStyle=g; x.fillRect(0,0,c.width,c.height); }
+ V.renderer.render(V.cur.scene,V.camera); x.drawImage($('vCanvas'),0,0,c.width,c.height);
+ var bh=c.height*0.2, gr=x.createLinearGradient(0,c.height-bh*1.4,0,c.height); gr.addColorStop(0,'rgba(5,14,22,0)'); gr.addColorStop(1,'rgba(5,14,22,.92)'); x.fillStyle=gr; x.fillRect(0,c.height-bh*1.4,c.width,bh*1.4);
+ x.textAlign='center'; var u=c.width/100;
+ x.fillStyle='#ffd77a'; x.font='bold '+(u*7.5)+'px Georgia, serif'; x.fillText(TH.victoryTitle,c.width/2,c.height-bh*0.6);
+ x.fillStyle='#ffffff'; x.font=(u*4)+'px -apple-system, Segoe UI, Roboto, sans-serif';
+ var d=new Date(); var ds=d.toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'});
+ x.fillText(S.team+' · '+TH.label+' · '+ds,c.width/2,c.height-bh*0.33);
+ x.fillStyle='#b9cfdc'; x.font=(u*3.2)+'px -apple-system, Segoe UI, Roboto, sans-serif'; x.fillText('Chasse au trésor du chalet · L’Isle-aux-Coudres',c.width/2,c.height-bh*0.11);
+ c.toBlob(function(b){ PH.blob=b; if(PH.url) URL.revokeObjectURL(PH.url); PH.url=URL.createObjectURL(b); $('photoImg').src=PH.url; $('photoSave').href=PH.url;
+  var f=new File([b],'souvenir-chalet.jpg',{type:'image/jpeg'}); $('photoShare').classList.toggle('hidden',!(navigator.canShare&&navigator.canShare({files:[f]})));
+  $('photoView').classList.remove('hidden'); },'image/jpeg',0.9);
+}
+function sharePhoto(){ if(!PH.blob) return; var f=new File([PH.blob],'souvenir-chalet.jpg',{type:'image/jpeg'}); navigator.share({files:[f],title:TH.victoryTitle,text:'Chasse au trésor du chalet · L’Isle-aux-Coudres'}).catch(function(){}); }
+
+/* ----- branchements : son, photo ----- */
+var SPK_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+var SPK_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
+function renderMute(){ $('muteBtn').innerHTML=SFX.isMuted()?SPK_OFF:SPK_ON; }
+renderMute();
+$('muteBtn').addEventListener('click',function(){ SFX.toggle(); renderMute(); });
+document.addEventListener('pointerdown',function(){ SFX.unlock(); if(S) SFX.music(TH.mood); },{once:true});
+$('vPhoto').addEventListener('click',startPhoto);
+$('photoCancel').addEventListener('click',endPhoto);
+$('photoShot').addEventListener('click',capturePhoto);
+$('photoShare').addEventListener('click',sharePhoto);
+$('photoAgain').addEventListener('click',function(){ $('photoView').classList.add('hidden'); });
+$('photoView').addEventListener('click',function(e){ if(e.target===this) this.classList.add('hidden'); });
 
 /* ----- démarrage ----- */
 S=load();
 if(S&&S.found){ pickedTheme=THEMES[S.theme]?S.theme:DEFAULT_THEME; applyTheme(pickedTheme); renderHome(); if(S.found.length>=9) startVictory(); else { renderHub(); show('hub'); } }
 else renderHome();
-window.__game={S:function(){return S;}, AR:AR};
+window.__game={S:function(){return S;}, AR:AR, SFX:SFX, PH:PH};
 })();
 </script>
 </body>
