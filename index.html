@@ -151,6 +151,8 @@ body.th-noel #victory{background:linear-gradient(180deg,#0f2a4a 0%,#1b4a6b 55%,#
 .tip svg{flex:0 0 26px;width:26px;height:26px;color:#ffd77a}
 .tip b{color:#ffd77a}
 .tip button{flex:0 0 auto;background:#e8b64c;color:#2b1a0c;font-weight:700;border-radius:10px;padding:6px 12px;margin-left:auto;align-self:center}
+.warn{background:#fde9c8;border:2px solid #e0a03a;border-radius:12px;padding:10px 12px;font-size:14px;color:#5a3b12;line-height:1.4}
+.vNote{font-size:12.5px;color:#d9e6ee;margin:0}
 .homeNote{text-align:center;font-size:13px;color:#b9cfdc;margin:-4px 0 0}
 .vText{z-index:2;max-height:64vh;overflow-y:auto;background:linear-gradient(0deg,rgba(5,14,22,.95) 0%,rgba(5,14,22,.8) 65%,rgba(5,14,22,0) 100%)!important;padding-top:40px!important}
 #vBoard{width:100%;max-width:420px;background:rgba(244,231,200,.95);color:#2b1a0c;border-radius:14px;padding:10px 14px;text-align:left}
@@ -268,6 +270,7 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
   <p id="hubMsg"></p>
   <div id="soundTip" class="tip hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><div><b>Pour entendre les sons et la musique :</b> désactive le mode silencieux de ton téléphone (bouton sur le côté de l'iPhone) et monte le volume.</div><button id="soundTipOk">OK</button></div>
   <button id="btnScan" class="primary big">Scanner un code</button>
+  <button id="btnVoice" class="ghost">Changer la voix de la narratrice</button>
   <button id="btnDemo" class="ghost">Mode démo (sans code QR)</button>
  </div>
 </div>
@@ -313,6 +316,7 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
   <p id="vSub"></p>
   <div id="vBoard" class="hidden"></div>
   <div class="vBtns"><button id="vPhoto" class="primary">Photo souvenir</button><button id="vReplay" class="ghost">Nouvelle partie</button></div>
+  <p class="vNote">La photo souvenir n'est pas gardée dans le jeu : pense à l'enregistrer dans tes photos.</p>
  </div>
  <div id="photoHint" class="photoHint hidden">Placez-vous dans le haut de l'écran : la scène s'ajoute en bas de la photo.</div>
  <div id="photoBar" class="hidden"><button id="photoCancel" class="ghost" style="color:#fff;border-color:#fff">Annuler</button><button id="photoShot" class="shutter" aria-label="Prendre la photo"></button><span style="width:80px"></span></div>
@@ -321,12 +325,22 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
 <div id="toast"></div>
 <div id="flash"></div>
 <button id="muteBtn" class="round mute" aria-label="Couper ou remettre le son"></button>
+<div id="voiceHelp" class="modal hidden"><div class="card">
+ <h3>Changer la voix de la narratrice</h3>
+ <p style="margin:0">La narratrice utilise une voix de ton téléphone. Le jeu choisit automatiquement la meilleure voix française qu'il trouve. Pour une voix plus naturelle, télécharge une voix de meilleure qualité :</p>
+ <div class="fact"><div><b>iPhone ou iPad :</b> Réglages › Accessibilité › Contenu énoncé › Voix › Français (Canada). Choisis une voix marquée « Améliorée » ou « Premium » et touche-la pour la télécharger.</div>
+ <div><b>Android :</b> ouvre les Paramètres et cherche « Synthèse vocale ». Choisis le moteur de Google, la langue Français (Canada), puis installe ou choisis une autre voix.</div></div>
+ <p style="margin:0">Ensuite, <b>recharge la page du jeu</b> : la nouvelle voix sera utilisée. Ta partie est conservée.</p>
+ <button id="voiceTest" class="secondary">Écouter la voix actuelle</button>
+ <button id="voiceClose" class="primary">OK</button>
+</div></div>
 <div id="photoView" class="modal hidden"><div class="card">
+ <div class="warn"><b>Attention : le jeu ne garde pas cette photo.</b> Si tu fermes cette fenêtre sans l'enregistrer, elle sera perdue. Touche « Enregistrer dans mes photos », puis « Enregistrer l'image » (ou maintiens le doigt sur la photo).</div>
  <img id="photoImg" alt="Photo souvenir">
- <p style="margin:0;font-size:14px;color:#5a3b12"><b>La photo reste seulement sur ton téléphone</b> : elle n'est envoyée nulle part. Pour la garder, touche « Enregistrer dans mes photos », puis « Enregistrer l'image ». Tu peux aussi maintenir le doigt sur la photo.</p>
+
  <button id="photoShare" class="primary">Enregistrer dans mes photos ou partager</button>
  <a id="photoSave" class="btn secondary" download="souvenir-chalet.jpg">Télécharger le fichier</a>
- <button id="photoAgain" class="ghost" style="color:#5a3b12;border-color:#d7bf8a">Reprendre la photo</button>
+ <button id="photoAgain" class="ghost" style="color:#5a3b12;border-color:#d7bf8a">Reprendre une autre photo</button>
 </div></div>
 
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -12249,6 +12263,9 @@ renderMute();
 $('muteBtn').addEventListener('click',function(){ SFX.toggle(); renderMute(); });
 document.addEventListener('pointerdown',function(){ SFX.unlock(); if(S) SFX.music(TH.key); },{once:true});
 $('vPhoto').addEventListener('click',startPhoto);
+$('btnVoice').addEventListener('click',function(){ $('voiceHelp').classList.remove('hidden'); });
+$('voiceClose').addEventListener('click',function(){ stopSpeak(); $('voiceHelp').classList.add('hidden'); });
+$('voiceTest').addEventListener('click',function(){ pickVoice(); speak(['Bonjour ! Je suis la narratrice de la chasse au trésor.','Bonne aventure au chalet !'],'cheer'); });
 $('soundTipOk').addEventListener('click',function(){ try{ localStorage.setItem('chasseSoundTip','1'); }catch(e){} $('soundTip').classList.add('hidden'); SFX.unlock(); SFX.play('good'); });
 $('photoCancel').addEventListener('click',endPhoto);
 $('photoShot').addEventListener('click',capturePhoto);
