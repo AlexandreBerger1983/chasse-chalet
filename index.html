@@ -11464,6 +11464,14 @@ var THEME_NOEL = {
 /* Ajouter un nouveau thème = ajouter un objet ici avec les mêmes champs. */
 var THEMES = {phare:THEME_PHARE, isle:THEME_ISLE, moulins:THEME_MOULINS, beluga:THEME_BELUGA, halloween:THEME_HALLOWEEN, noel:THEME_NOEL, capitaine:THEME_CAPITAINE};
 var THEME_ORDER = ['phare','isle','moulins','beluga','halloween','noel','capitaine'];
+function art(name){ var l=lcFirst(name); return (/^[aeiouéèêh]/i.test(l)?"L'":(/^(lanterne|perle|citrouille|gemme)/.test(l)?'La ':'Le '))+l; }
+THEME_PHARE.say=function(n){ return 'Bravo ! '+art(n)+' brille de nouveau !'; };
+THEME_ISLE.say=function(n){ return 'Bravo ! Tu as obtenu le '+lcFirst(n)+' !'; };
+THEME_MOULINS.say=function(n){ return 'Bravo ! '+art(n)+' est maintenant en place !'; };
+THEME_BELUGA.say=function(n){ return 'Bravo ! '+art(n)+' est retrouvée !'; };
+THEME_HALLOWEEN.say=function(n){ return 'Bravo ! '+art(n)+' est maintenant allumée !'; };
+THEME_NOEL.say=function(n){ return 'Bravo ! '+art(n)+' est maintenant ouvert !'; };
+THEME_CAPITAINE.say=function(n){ return 'Bravo ! Tu as récupéré la '+lcFirst(n)+' !'; };
 THEME_PHARE.mood='night'; THEME_PHARE.photoBg=['#1b3a63','#050a18'];
 THEME_ISLE.mood='day'; THEME_ISLE.photoBg=['#6fb6e0','#e3f2f8'];
 THEME_MOULINS.mood='day'; THEME_MOULINS.photoBg=['#f19a55','#a9cbe0'];
@@ -11725,7 +11733,9 @@ function openRiddle(){
  shown.forEach(function(o){
   var b=document.createElement('button'); b.className='choice'; b.textContent=o.c;
   b.addEventListener('click',function(){
-   if(o.i===R.a){ b.classList.add('good'); $('rFeedback').textContent=''; SFX.play('good'); stopSpeak(); setTimeout(function(){ $('riddle').classList.add('hidden'); collect(); },550); }
+   if(o.i===R.a){ b.classList.add('good'); $('rFeedback').textContent=''; stopSpeak(); SFX.play('good'); if(navigator.vibrate) navigator.vibrate(40);
+    if(!SFX.isMuted()){ var said=TH.say?TH.say(itemName(st)):'Bravo !'; setTimeout(function(){ speak(said); },450); }
+    setTimeout(function(){ $('riddle').classList.add('hidden'); collect(); },700); }
    else { tries++; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); b.disabled=true;
     $('rFeedback').textContent=tries===1?'Pas tout à fait… Voici un indice.':'Essaie encore !'; $('rHint').classList.remove('hidden'); SFX.play('bad');
     if(S.level==='debutant'&&!SFX.isMuted()) speak((tries===1?'Pas tout à fait. ':'Essaie encore. ')+'Indice : '+fill(R.hint));
@@ -11751,7 +11761,7 @@ function showSuccess(st){
  var n=S.found.length; $('sText').textContent=TH.successText(n);
  $('sNext').textContent=n<9?'Continuer la chasse':TH.lastBtn;
  $('success').classList.remove('hidden');
- if(S.level==='debutant'&&!SFX.isMuted()) speak($('sTitle').textContent+' '+$('sText').textContent);
+ if(S.level==='debutant'&&!SFX.isMuted()){ var txt=$('sText').textContent; setTimeout(function(){ if(!window.speechSynthesis||!window.speechSynthesis.speaking) speak(txt); },400); }
 }
 $('sNext').addEventListener('click',function(){
  $('success').classList.add('hidden');
@@ -11777,6 +11787,7 @@ function startVictory(){
  V.cur=V.scenes[TH.key];
  vResize(); V.running=true; V.t0=performance.now(); V.last=V.t0; requestAnimationFrame(vLoop);
  SFX.play('victory'); renderBoard();
+ if(!SFX.isMuted()) setTimeout(function(){ speak(TH.victoryTitle+' Bravo '+S.team+' !'); },1400);
 }
 function vResize(){ var w=window.innerWidth,h=window.innerHeight; V.renderer.setSize(w,h,false); V.camera.aspect=w/h; V.camera.fov=w<h?60:45; V.camera.updateProjectionMatrix(); }
 function vLoop(now){
@@ -11801,7 +11812,7 @@ var SFX=(function(){
   if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
    ctx=new AC(); master=ctx.createGain(); master.gain.value=muted?0:0.9; master.connect(ctx.destination);
    musicBus=ctx.createGain(); musicBus.gain.value=0.12; musicBus.connect(master); }
-  if(ctx.state==='suspended') ctx.resume();
+  if(ctx.state!=='running'){ try{ ctx.resume(); }catch(e){} }
   return ctx;
  }
  function tone(f,t0,dur,type,vol,dest,slideTo){
@@ -11838,7 +11849,7 @@ var SFX=(function(){
    if(muted||!ensure()) return; var t=ctx.currentTime;
    switch(name){
     case 'reveal': [72,76,79,84].forEach(function(m,i){ tone(hz(m),t+i*0.08,0.5,'triangle',0.16); }); noise(t,0.6,0.04,4000); break;
-    case 'good': tone(hz(79),t,0.2,'sine',0.25); tone(hz(86),t+0.12,0.45,'sine',0.25); break;
+    case 'good': [76,79,84,88].forEach(function(m,i){ tone(hz(m),t+i*0.09,0.55,'triangle',0.32); tone(hz(m+12),t+i*0.09,0.35,'sine',0.12); }); noise(t+0.27,0.5,0.05,7000); break;
     case 'bad': tone(220,t,0.28,'square',0.07,null,150); break;
     case 'collect': [79,83,86,91].forEach(function(m,i){ tone(hz(m),t+i*0.07,0.5,'sine',0.16); }); noise(t,0.9,0.03,6000); break;
     case 'victory': [72,76,79].forEach(function(m,i){ tone(hz(m),t+i*0.14,0.3,'triangle',0.22); }); [72,76,79,84].forEach(function(m){ tone(hz(m),t+0.45,1.6,'triangle',0.14); }); noise(t+0.45,1.2,0.03,5000); break;
