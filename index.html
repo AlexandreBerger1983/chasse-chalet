@@ -11474,6 +11474,229 @@ var THEME_NOEL = {
 /* Ajouter un nouveau thème = ajouter un objet ici avec les mêmes champs. */
 var THEMES = {phare:THEME_PHARE, isle:THEME_ISLE, moulins:THEME_MOULINS, beluga:THEME_BELUGA, halloween:THEME_HALLOWEEN, noel:THEME_NOEL, capitaine:THEME_CAPITAINE};
 var THEME_ORDER = ['phare','isle','moulins','beluga','halloween','noel','capitaine'];
+/* =====================================================================
+   ÉNIGMES PROPRES À CHAQUE AVENTURE
+   Format : [question, [bonne réponse, autres choix…], indice]
+   La bonne réponse est toujours écrite en premier ; l'ordre est mélangé à l'affichage.
+   ===================================================================== */
+function RQ(list){ return list.map(function(r){ return {q:r[0], choices:r[1], a:0, hint:r[2]}; }); }
+
+THEME_PHARE.riddles={
+ debutant:RQ([
+  ["Quel bâtiment guide les bateaux la nuit avec sa lumière ?", ["Le phare","La grange","L'école"], "Il est souvent rayé rouge et blanc."],
+  ["Qu'est-ce que les marins jettent à l'eau pour que leur bateau reste en place ?", ["L'ancre","Le filet","Une bouée"], "C'est très lourd et ça s'accroche au fond."],
+  ["Quel animal a des pinces et marche de côté sur la plage ?", ["Le crabe","Le phoque","La mouette"], "Attention à tes orteils !"],
+  ["Quel oiseau blanc et gris crie au-dessus des quais ?", ["La mouette","Le hibou","Le perroquet"], "Elle adore les frites des touristes !"],
+  ["Combien de bras a habituellement une étoile de mer ?", ["5","3","8"], "Autant que de doigts sur une main."],
+  ["Quand la marée monte, l'eau…", ["Monte sur la plage","Devient sucrée","Gèle"], "La plage devient plus petite."],
+  ["Quel objet aide le capitaine à trouver le nord ?", ["La boussole","La lampe de poche","La cuillère"], "Son aiguille pointe toujours dans la même direction."],
+  ["À quel moment le phare allume-t-il sa lumière ?", ["La nuit","Le midi","Jamais"], "Quand il fait noir."],
+  ["Qu'est-ce qui flotte sur l'eau pour avertir les bateaux d'un danger ?", ["Une bouée","Une roche","Un poisson"], "Elle est souvent rouge ou verte."]
+ ]),
+ normal:RQ([
+  ["Pourquoi chaque phare clignote-t-il à son propre rythme ?", ["Pour que les marins le reconnaissent","Pour économiser l'électricité","Pour faire peur aux poissons","Pour faire joli"], "La nuit, on ne voit pas la forme du phare, seulement sa lumière."],
+  ["Un phare clignote une fois toutes les 5 secondes. Combien de fois clignote-t-il en une minute ?", ["12","10","15","60"], "Une minute, c'est 60 secondes."],
+  ["Quel est le contraire de « marée haute » ?", ["Marée basse","Marée froide","Marée lente","Marée douce"], "Le contraire de haut…"],
+  ["Sur un bateau, comment appelle-t-on le côté gauche quand on regarde vers l'avant ?", ["Bâbord","Tribord","La proue","La poupe"], "Le côté droit, c'est tribord."],
+  ["Comment appelle-t-on l'avant d'un bateau ?", ["La proue","La poupe","Le mât","La quille"], "L'arrière, c'est la poupe."],
+  ["Le gardien monte les 120 marches du phare, puis les redescend. Combien de marches en tout ?", ["240","120","200","360"], "Il fait le chemin deux fois."],
+  ["Quelle unité utilise-t-on pour mesurer la vitesse d'un bateau ?", ["Le nœud","Le kilo","Le litre","Le degré"], "Comme ceux qu'on fait avec une corde."],
+  ["Quel animal du fleuve est tout blanc et chante sous l'eau ?", ["Le béluga","Le homard","La morue","Le crabe"], "On le surnomme le « canari des mers »."],
+  ["Je suis plein de trous et je sers à attraper les poissons. Qui suis-je ?", ["Le filet","Le seau","La rame","L'hameçon"], "Les pêcheurs me lancent à l'eau."]
+ ]),
+ avance:RQ([
+  ["Le gardien a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « SKDUH ». Quel est le mot ?", ["PHARE","VAGUE","PERLE","MARÉE"], "S devient P, K devient H…"],
+  ["Un phare clignote toutes les 6 secondes, un autre toutes les 8 secondes. Ils clignotent ensemble à minuit. Quand clignoteront-ils de nouveau ensemble ?", ["24 s","14 s","48 s","12 s"], "Cherche le plus petit multiple commun."],
+  ["En code morse, SOS s'écrit « ··· ––– ··· ». Quelle lettre représentent les trois traits du milieu ?", ["O","S","A","E"], "Relis le mot SOS."],
+  ["Un bateau avance à 12 nœuds (12 milles marins à l'heure). Combien de milles parcourt-il en 2 h 30 ?", ["30","24","28","36"], "12 par heure, plus la moitié de 12 pour la demi-heure."],
+  ["Le gardien allume le phare à 18 h 45 et l'éteint à 6 h 15 le lendemain. Combien de temps a-t-il brillé ?", ["11 h 30","12 h 30","10 h 45","11 h"], "Compte jusqu'à minuit, puis ajoute le matin."],
+  ["La nuit, quelle couleur de feu un bateau porte-t-il du côté bâbord (gauche) ?", ["Rouge","Vert","Blanc","Bleu"], "La même couleur qu'un feu d'arrêt."],
+  ["Le phare mesure 15 m et il est posé sur une falaise de 30 m. À quelle hauteur au-dessus de l'eau se trouve le haut du phare ?", ["45 m","15 m","30 m","60 m"], "Additionne les deux hauteurs."],
+  ["Le gardien a 3 lampes de rechange. Chacune dure 4 nuits. Combien de nuits peut-il éclairer avec ses lampes de rechange ?", ["12","7","16","4"], "3 lampes de 4 nuits chacune."],
+  ["Au Québec, vers midi, dans quelle direction se trouve le soleil ?", ["Le sud","Le nord","L'est","L'ouest"], "Il se lève à l'est, se couche à l'ouest… et à midi, il est entre les deux."]
+ ])
+};
+
+THEME_MOULINS.riddles={
+ debutant:RQ([
+  ["Qu'est-ce qu'on fabrique avec de la farine ?", ["Du pain","Du lait","Des œufs"], "On le tranche pour faire des rôties."],
+  ["Qu'est-ce qui fait tourner les ailes du moulin ?", ["Le vent","La pluie","La neige"], "Il souffle !"],
+  ["Quel animal de la ferme fait « meuh » ?", ["La vache","Le cochon","Le canard"], "Elle donne du lait."],
+  ["Le meunier a 2 sacs de farine et en reçoit 3 autres. Combien en a-t-il ?", ["5","4","6"], "Compte sur tes doigts : 2, puis 3 de plus."],
+  ["Avec quelle plante fait-on la farine pour le pain ?", ["Le blé","La carotte","La pomme"], "Ses épis sont dorés."],
+  ["De quelle couleur est la farine ?", ["Blanche","Rouge","Bleue"], "Comme la neige."],
+  ["Quel animal picore les grains et fait « cot cot » ?", ["La poule","Le chien","Le chat"], "Elle pond des œufs."],
+  ["Combien d'ailes a le moulin du meunier ?", ["4","2","10"], "Regarde bien le moulin qui est apparu !"],
+  ["Où le boulanger fait-il cuire le pain ?", ["Dans le four","Dans le congélateur","Dans la baignoire"], "Il faut que ce soit chaud."]
+ ]),
+ normal:RQ([
+  ["Le meunier écrase les grains de blé entre deux grosses…", ["Meules de pierre","Roues de vélo","Assiettes","Briques"], "Elles sont rondes, lourdes et très dures."],
+  ["De quoi un moulin à eau a-t-il besoin pour tourner ?", ["D'une rivière ou d'un ruisseau","De soleil","De sable","De neige"], "C'est dans son nom."],
+  ["Le meunier remplit 4 sacs par heure. Combien de sacs remplit-il en 6 heures ?", ["24","10","20","30"], "4 fois 6."],
+  ["Quel ingrédient fait gonfler la pâte à pain ?", ["La levure","Le sel","Le sucre","Le poivre"], "On en met aussi dans la pâte à pizza."],
+  ["Que fabrique-t-on avec de la farine, de l'eau et de la levure ?", ["Du pain","Du fromage","Du beurre","Du jus"], "Le boulanger en fait tous les matins."],
+  ["Le vent souffle du nord. Vers quelle direction pousse-t-il les nuages ?", ["Vers le sud","Vers le nord","Vers l'est","Vers l'ouest"], "Il pousse les nuages loin de là d'où il vient."],
+  ["Quel liquide récolte-t-on dans les érables au printemps ?", ["L'eau d'érable","Le lait","Le jus d'orange","Le cidre"], "On la fait bouillir pour faire du sirop."],
+  ["Le meunier a 3 sacs de 10 kg et 2 sacs de 5 kg. Combien de kilos de farine en tout ?", ["40","35","45","50"], "30 kg plus 10 kg."],
+  ["On me sème, je pousse en épis dorés et on me moud en farine. Qui suis-je ?", ["Le blé","La carotte","La citrouille","La pomme de terre"], "Le meunier en remplit ses sacs."]
+ ]),
+ avance:RQ([
+  ["Le meunier a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « IDULQH ». Quel est le mot ?", ["FARINE","MOULIN","GRAINE","ROUAGE"], "I devient F, D devient A…"],
+  ["Les ailes du moulin font 1 tour toutes les 4 secondes. Combien de tours font-elles en 2 minutes ?", ["30","24","40","60"], "2 minutes, c'est 120 secondes."],
+  ["Une recette demande 3 tasses de farine pour 12 biscuits. Combien de tasses faut-il pour 36 biscuits ?", ["9","6","12","15"], "36 biscuits, c'est 3 fois plus."],
+  ["Le meunier a 100 kg de blé. Il en perd 10 % en le tamisant. Combien de kilos lui reste-t-il ?", ["90","80","95","99"], "10 % de 100, c'est 10."],
+  ["Deux engrenages s'emboîtent. Le premier tourne vers la droite. Dans quel sens tourne le deuxième ?", ["Vers la gauche","Vers la droite","Il ne tourne pas","Dans les deux sens"], "Leurs dents se poussent l'une l'autre."],
+  ["Trois engrenages sont alignés et s'emboîtent l'un dans l'autre. Le premier tourne vers la droite. Dans quel sens tourne le troisième ?", ["Vers la droite","Vers la gauche","Il ne tourne pas","Dans les deux sens"], "Chaque engrenage tourne dans le sens contraire de son voisin."],
+  ["Un grand engrenage de 40 dents fait tourner un petit de 10 dents. Quand le grand fait 1 tour, combien de tours fait le petit ?", ["4","1","2","10"], "Combien de fois 10 dents dans 40 dents ?"],
+  ["Quel nombre continue la suite : 3, 6, 12, 24, … ?", ["48","36","42","30"], "Chaque nombre est le double du précédent."],
+  ["Le moulin à eau de L'Isle-aux-Coudres date de 1825 et le moulin à vent de 1836. Combien d'années les séparent ?", ["11","9","13","21"], "1836 moins 1825."]
+ ])
+};
+
+THEME_BELUGA.riddles={
+ debutant:RQ([
+  ["De quelle couleur est un béluga adulte ?", ["Blanc","Rouge","Vert"], "Comme la neige."],
+  ["Comment le béluga respire-t-il ?", ["Il respire de l'air, comme nous","Avec des branchies, sous l'eau","Il ne respire pas"], "Il doit remonter à la surface."],
+  ["Qu'est-ce que le béluga aime manger ?", ["Des poissons","Des carottes","Des biscuits"], "On en trouve plein dans le fleuve."],
+  ["2 bélugas nagent ensemble. 3 autres les rejoignent. Combien sont-ils ?", ["5","4","6"], "2 plus 3."],
+  ["Quel animal de la mer a huit bras ?", ["La pieuvre","Le dauphin","Le homard"], "Elle peut lancer de l'encre."],
+  ["Où vit le béluga au Québec ?", ["Dans le fleuve Saint-Laurent","Dans la forêt","Dans un lac de montagne"], "Le chalet est sur une île de ce fleuve."],
+  ["Par où le béluga respire-t-il ?", ["Par un trou sur sa tête","Par ses nageoires","Par sa queue"], "Ce trou s'appelle l'évent."],
+  ["Comment appelle-t-on le bébé d'une baleine ou d'un béluga ?", ["Un baleineau","Un chaton","Un poussin"], "Ça ressemble au mot « baleine »."],
+  ["Le béluga est-il un poisson ?", ["Non, c'est un mammifère","Oui, c'est un poisson","Non, c'est un oiseau"], "Il boit le lait de sa maman, comme toi bébé."]
+ ]),
+ normal:RQ([
+  ["Pourquoi surnomme-t-on le béluga le « canari des mers » ?", ["Parce qu'il siffle et chante beaucoup","Parce qu'il est jaune","Parce qu'il vole","Parce qu'il mange des graines"], "Le canari est un oiseau qui chante."],
+  ["De quelle couleur est un béluga à sa naissance ?", ["Gris","Blanc","Rose","Jaune"], "Il devient blanc en grandissant."],
+  ["Comment s'appelle la bosse sur le front du béluga, qui l'aide à repérer les choses avec des sons ?", ["Le melon","L'évent","La nageoire","La queue"], "Elle porte le nom d'un fruit !"],
+  ["Un béluga plonge 15 minutes, remonte respirer, puis plonge encore 15 minutes. Combien de minutes passe-t-il sous l'eau en tout ?", ["30","15","25","45"], "15 plus 15."],
+  ["Contrairement à beaucoup de baleines, le béluga n'a pas de…", ["Nageoire sur le dos","Queue","Yeux","Évent"], "Ça l'aide à nager sous la glace."],
+  ["En descendant le fleuve Saint-Laurent vers l'océan, l'eau devient…", ["De plus en plus salée","Sucrée","Chaude comme un bain","Pétillante"], "L'océan est salé."],
+  ["Un béluga mesure environ 4 mètres. Combien de bélugas faut-il mettre bout à bout pour faire 20 mètres ?", ["5","4","6","8"], "Combien de fois 4 dans 20 ?"],
+  ["Pourquoi les bateaux doivent-ils ralentir près des bélugas ?", ["Pour ne pas les déranger ni les blesser","Pour les nourrir","Pour faire la course","Pour les attraper"], "Les bélugas du fleuve sont fragiles."],
+  ["Quel animal du fleuve a des moustaches et se repose sur les roches ?", ["Le phoque","Le béluga","Le saumon","L'étoile de mer"], "Il fait « ouh ouh » et se dandine sur la roche."]
+ ]),
+ avance:RQ([
+  ["La biologiste a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « EDOHLQH ». Quel est le mot ?", ["BALEINE","DAUPHIN","REQUINS","PHOQUES"], "E devient B, D devient A…"],
+  ["Le béluga envoie des clics qui rebondissent sur les poissons et reviennent vers lui. Comment s'appelle ce sens ?", ["L'écholocalisation","La photosynthèse","La gravité","L'hibernation"], "Comme un écho dans la montagne."],
+  ["Dans l'eau, le son parcourt environ 1 500 mètres par seconde. Combien de temps lui faut-il pour parcourir 3 000 mètres ?", ["2 secondes","0,5 seconde","3 secondes","15 secondes"], "3 000, c'est 2 fois 1 500."],
+  ["Une population de 900 bélugas augmente de 10 %. Combien y a-t-il de bélugas ensuite ?", ["990","909","1 000","910"], "10 % de 900, c'est 90."],
+  ["Le béluga du Saint-Laurent est une espèce…", ["En voie de disparition","Disparue","Envahissante","Domestique"], "Il en reste peu : il faut le protéger."],
+  ["La biologiste compte 4 groupes de 7 bélugas, plus 1 béluga seul. Combien de bélugas en tout ?", ["29","28","30","35"], "4 fois 7, plus 1."],
+  ["Les bélugas, comme les dauphins et les baleines, font partie de quel grand groupe ?", ["Les cétacés","Les reptiles","Les crustacés","Les amphibiens"], "Ce sont des mammifères marins."],
+  ["Quel nombre continue la suite : 1 clic, 2 clics, 4 clics, 8 clics, … ?", ["16","10","12","24"], "Chaque nombre est le double du précédent."],
+  ["Un béluga nage à 6 km/h. Combien de temps lui faut-il pour parcourir 15 km ?", ["2 h 30","2 h","3 h","1 h 30"], "En 2 heures, il fait 12 km. Et les 3 derniers km ?"]
+ ])
+};
+
+THEME_HALLOWEEN.riddles={
+ debutant:RQ([
+  ["Quel légume orange devient une lanterne à l'Halloween ?", ["La citrouille","La carotte","Le navet"], "On lui sculpte une drôle de face."],
+  ["Quel animal vole la nuit et dort la tête en bas ?", ["La chauve-souris","Le chat","La grenouille"], "Regarde autour de la citrouille !"],
+  ["Sur quoi la sorcière se promène-t-elle dans le ciel ?", ["Un balai","Une chaise","Un vélo"], "On s'en sert aussi pour nettoyer le plancher."],
+  ["La citrouille a 2 yeux. Tu lui en sculptes 1 de plus. Combien d'yeux a-t-elle ?", ["3","2","4"], "2 plus 1."],
+  ["Quel animal noir est souvent l'ami des sorcières ?", ["Le chat","Le lapin","Le cochon"], "Il fait « miaou »."],
+  ["Dans quoi la sorcière prépare-t-elle ses potions ?", ["Un chaudron","Un sac à dos","Un aquarium"], "C'est une grosse marmite noire."],
+  ["Quelle petite bête tisse une toile ?", ["L'araignée","La fourmi","Le papillon"], "Elle a huit pattes."],
+  ["En quel mois fête-t-on l'Halloween ?", ["Octobre","Juillet","Mars"], "C'est l'automne, les feuilles tombent."],
+  ["Quel oiseau fait « hou hou » la nuit dans les arbres ?", ["Le hibou","La vache","Le poisson"], "Il a de grands yeux ronds."]
+ ]),
+ normal:RQ([
+  ["Combien de pattes a une araignée ?", ["8","6","10","4"], "Plus qu'un insecte, qui en a 6."],
+  ["Le sorcier partage 12 bonbons également entre 4 enfants. Combien de bonbons chacun reçoit-il ?", ["3","2","4","6"], "12 divisé par 4."],
+  ["Je suis blanc, je flotte et je fais « bouh ! ». Qui suis-je ?", ["Un fantôme","Un nuage","Un bonhomme de neige","Une momie"], "Je traverse les murs."],
+  ["Quelle est la date de l'Halloween ?", ["Le 31 octobre","Le 1er novembre","Le 25 décembre","Le 14 février"], "Le dernier jour d'octobre."],
+  ["Une citrouille pèse 6 kg. Combien pèsent 3 citrouilles pareilles ?", ["18 kg","9 kg","12 kg","24 kg"], "6 fois 3."],
+  ["Je suis enveloppée de bandelettes de la tête aux pieds. Qui suis-je ?", ["Une momie","Un vampire","Une sorcière","Un loup-garou"], "On me trouve dans les pyramides d'Égypte."],
+  ["Comment s'appellent les dents pointues d'un vampire ?", ["Les canines","Les molaires","Les dents de sagesse","Les dents de lait"], "Les chiens aussi en ont de belles."],
+  ["Comment les chauves-souris trouvent-elles leur chemin dans le noir ?", ["Grâce à l'écho de leurs cris","Avec une lampe de poche","Grâce à la lune seulement","Elles ne bougent pas la nuit"], "Elles écoutent le son qui revient vers elles."],
+  ["Il est 23 h 45. Dans combien de minutes sera-t-il minuit ?", ["15","5","25","45"], "Une heure, c'est 60 minutes."]
+ ]),
+ avance:RQ([
+  ["Le sorcier a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « VRUFLHU ». Quel est le mot ?", ["SORCIER","VAMPIRE","GOBELIN","FANTÔME"], "V devient S, R devient O…"],
+  ["Dans chacun de ses 5 chaudrons, le sorcier met 3 potions vertes et 2 potions mauves. Combien de potions en tout ?", ["25","15","20","30"], "5 potions par chaudron."],
+  ["Une sorcière a 2 fois plus de chats que de hiboux. Elle a 6 animaux en tout. Combien a-t-elle de chats ?", ["4","2","3","5"], "Essaie avec 2 hiboux."],
+  ["Une citrouille magique double de poids chaque semaine. Elle pèse 4 kg aujourd'hui. Combien pèsera-t-elle dans 3 semaines ?", ["32 kg","12 kg","16 kg","24 kg"], "4, puis 8, puis…"],
+  ["Je commence la nuit et je termine le matin. Qui suis-je ?", ["La lettre N","La lune","Le hibou","La lettre M"], "Regarde la première lettre de « nuit » et la dernière de « matin »."],
+  ["Un fantôme apparaît toutes les 15 minutes à partir de 21 h. À quelle heure apparaît-il pour la 5e fois ?", ["22 h","21 h 45","22 h 15","22 h 30"], "La 1re fois, c'est à 21 h pile."],
+  ["Quel nombre manque : 13, 26, 39, …, 65 ?", ["52","48","50","56"], "On ajoute 13 chaque fois."],
+  ["Une araignée a 8 pattes et un chat en a 4. Combien de pattes ont 3 araignées et 2 chats ensemble ?", ["32","24","28","36"], "24 pattes d'araignées, plus celles des chats."],
+  ["Je suis plus léger qu'une plume, mais même le plus fort des sorciers ne peut pas me retenir longtemps. Qui suis-je ?", ["Le souffle","Un chaudron","Une citrouille","Un balai"], "Essaie de le retenir… pas trop longtemps !"]
+ ])
+};
+
+THEME_NOEL.riddles={
+ debutant:RQ([
+  ["Qui apporte les cadeaux la nuit de Noël ?", ["Le père Noël","Le lapin de Pâques","La fée des dents"], "Il a une grande barbe blanche."],
+  ["Quels animaux tirent le traîneau du père Noël ?", ["Les rennes","Les vaches","Les poissons"], "Ils ont de grands bois sur la tête."],
+  ["Quel arbre décore-t-on à Noël ?", ["Le sapin","Le pommier","Le palmier"], "Il reste vert même l'hiver."],
+  ["Avec quoi fait-on un bonhomme de neige ?", ["De la neige","Du sable","De la farine"], "C'est dans son nom !"],
+  ["Le lutin a 3 cadeaux et en trouve 2 de plus. Combien en a-t-il ?", ["5","4","6"], "3 plus 2."],
+  ["De quelle couleur est le manteau du père Noël ?", ["Rouge","Vert","Bleu"], "Comme son nez quand il fait froid !"],
+  ["Qu'est-ce qu'on met souvent tout en haut du sapin ?", ["Une étoile","Une chaussette","Une carotte"], "Elle brille dans le ciel la nuit."],
+  ["Où habite le père Noël ?", ["Au pôle Nord","Dans le désert","Sur la Lune"], "Il y fait très froid."],
+  ["Quelle partie du bonhomme de neige est souvent une carotte ?", ["Le nez","Les pieds","Les cheveux"], "Elle est au milieu de son visage."]
+ ]),
+ normal:RQ([
+  ["Quelle est la date de Noël ?", ["Le 25 décembre","Le 31 décembre","Le 1er janvier","Le 24 novembre"], "C'est en décembre, une semaine avant le jour de l'An."],
+  ["Que laisse-t-on souvent au père Noël, la veille de Noël ?", ["Du lait et des biscuits","Une pizza","Des légumes crus","Un café glacé"], "Il a besoin d'une petite collation pendant sa longue nuit."],
+  ["Le lutin emballe 5 cadeaux par heure. Combien en emballe-t-il en 4 heures ?", ["20","9","15","25"], "5 fois 4."],
+  ["Combien de jours y a-t-il en décembre ?", ["31","28","30","32"], "Le dernier jour, c'est la veille du jour de l'An."],
+  ["Quel dessert de Noël a la forme d'un morceau de bois ?", ["La bûche de Noël","La tarte aux pommes","Le pouding chômeur","Le gâteau des anges"], "On met parfois des petits champignons en meringue dessus."],
+  ["Combien de jours y a-t-il entre le 25 décembre et le 1er janvier ?", ["7","5","6","8"], "Une semaine."],
+  ["Le père Noël a 9 rennes. 2 se reposent. Combien tirent le traîneau ?", ["7","6","8","11"], "9 moins 2."],
+  ["Combien de branches a un flocon de neige ?", ["6","4","5","8"], "Compte les pointes de l'étoile de glace."],
+  ["Comment appelle-t-on le calendrier qu'on ouvre case par case avant Noël ?", ["Le calendrier de l'Avent","Le calendrier lunaire","L'agenda","Le calendrier scolaire"], "Son nom vient d'un mot qui veut dire « arrivée »."]
+ ]),
+ avance:RQ([
+  ["Le lutin a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « OXWLQ ». Quel est le mot ?", ["LUTIN","RENNE","SAPIN","NEIGE"], "O devient L, X devient U…"],
+  ["Le traîneau livre 1 000 cadeaux par minute. Combien en livre-t-il en 1 heure ?", ["60 000","6 000","100 000","600 000"], "Il y a 60 minutes dans une heure."],
+  ["Le calendrier de l'Avent a 24 cases. On en a ouvert 17. Combien en reste-t-il ?", ["7","6","8","17"], "24 moins 17."],
+  ["Le lutin empile des cadeaux en pyramide : 1 en haut, puis 2, puis 3, et 4 à la base. Combien de cadeaux en tout ?", ["10","8","9","12"], "1 + 2 + 3 + 4."],
+  ["Si Noël tombe un mercredi, quel jour de la semaine sera le jour de l'An ?", ["Mercredi","Jeudi","Mardi","Dimanche"], "Le jour de l'An arrive exactement une semaine plus tard."],
+  ["Un sapin mesure 1,2 m et grandit de 30 cm par année. Combien mesurera-t-il dans 4 ans ?", ["2,4 m","1,6 m","2 m","3 m"], "4 fois 30 cm, c'est 1,2 m."],
+  ["Le père Noël part du pôle Nord. Dans quelle direction part-il, peu importe où il va ?", ["Vers le sud","Vers le nord","Vers l'est","Vers l'ouest"], "Au pôle Nord, on ne peut pas aller plus au nord !"],
+  ["Quel nombre continue la suite : 2, 5, 11, 23, … ?", ["47","35","41","46"], "Double le nombre, puis ajoute 1."],
+  ["3 lutins emballent 3 cadeaux en 3 minutes. Combien de temps faut-il à 6 lutins pour emballer 6 cadeaux ?", ["3 minutes","6 minutes","9 minutes","12 minutes"], "Chaque lutin emballe 1 cadeau en 3 minutes."]
+ ])
+};
+
+THEME_CAPITAINE.riddles={
+ debutant:RQ([
+  ["Qu'est-ce qu'on trouve souvent dans un coffre au trésor ?", ["Des pièces d'or","Des chaussettes","Des légumes"], "Ça brille !"],
+  ["Quel oiseau coloré se pose sur l'épaule des pirates ?", ["Le perroquet","La poule","Le pingouin"], "Il répète tout ce qu'on dit."],
+  ["Quel signe marque l'endroit du trésor sur une carte ?", ["Un X","Un cœur","Un soleil"], "Deux traits qui se croisent."],
+  ["Avec quoi le capitaine regarde-t-il au loin ?", ["Une longue-vue","Une cuillère","Un chapeau"], "Elle grossit ce qui est loin."],
+  ["Le capitaine a 4 pièces d'or et en trouve 4 autres. Combien en a-t-il ?", ["8","6","9"], "4 plus 4."],
+  ["Sur quoi naviguent les pirates ?", ["Un bateau","Un train","Un avion"], "Il flotte sur l'eau."],
+  ["Comment est le drapeau des pirates ?", ["Noir avec une tête de mort","Rose avec des fleurs","Blanc avec un soleil"], "Il fait un peu peur."],
+  ["Qui dirige le bateau ?", ["Le capitaine","Le perroquet","Le cuisinier"], "C'est le chef à bord."],
+  ["Avec quoi creuse-t-on pour trouver le trésor ?", ["Une pelle","Une fourchette","Un crayon"], "On s'en sert aussi dans le carré de sable."]
+ ]),
+ normal:RQ([
+  ["Le capitaine a 3 coffres. Chaque coffre contient 5 pièces. Combien de pièces en tout ?", ["15","8","10","20"], "3 fois 5."],
+  ["Comment appelle-t-on le grand poteau qui tient les voiles d'un bateau ?", ["Le mât","La quille","Le gouvernail","L'ancre"], "Les voiles y sont accrochées."],
+  ["À quoi sert le gouvernail d'un bateau ?", ["À diriger le bateau","À pêcher","À faire du café","À hisser le drapeau"], "Le capitaine le tourne pour changer de direction."],
+  ["Le trésor est à 10 pas vers le nord. Tu fais 10 pas vers le nord, puis 10 pas vers le sud. Où es-tu ?", ["À ton point de départ","À 20 pas au nord","À 10 pas à l'est","À 20 pas au sud"], "Le sud est le contraire du nord."],
+  ["Que crie le marin quand il aperçoit une île au loin ?", ["« Terre en vue ! »","« Bonne nuit ! »","« À table ! »","« Échec et mat ! »"], "Ça fait des semaines qu'il ne voit que de l'eau."],
+  ["Combien de faces a un dé à jouer ?", ["6","4","8","12"], "Compte de 1 à…"],
+  ["Le capitaine partage 20 pièces également entre 5 pirates. Combien de pièces chacun reçoit-il ?", ["4","5","3","15"], "20 divisé par 5."],
+  ["Quelle pierre précieuse est rouge ?", ["Le rubis","L'émeraude","Le saphir","Le diamant"], "L'émeraude est verte et le saphir, bleu."],
+  ["Un pirate porte un cache-œil. Avec combien d'yeux voit-il ?", ["1","0","2","3"], "Un œil est caché."]
+ ]),
+ avance:RQ([
+  ["Le Capitaine a chiffré un mot en décalant chaque lettre de 3 dans l'alphabet : « WUHVRU ». Quel est le mot ?", ["TRÉSOR","PIRATE","ÉPAVES","MARINS"], "W devient T, U devient R…"],
+  ["La carte dit : 3 pas vers l'est, puis 4 pas vers le nord. À combien de pas es-tu du départ, en ligne droite ?", ["5","6","7","12"], "Dessine un triangle : c'est un triangle 3-4-5."],
+  ["Le Capitaine a 3 fois plus de pièces d'argent que de pièces d'or : 40 pièces en tout. Combien de pièces d'or ?", ["10","13","30","20"], "1 pièce d'or pour 3 d'argent : des paquets de 4."],
+  ["Quel nombre continue la suite : 1, 4, 9, 16, … ?", ["25","20","24","32"], "1×1, 2×2, 3×3, 4×4…"],
+  ["Sur la carte au trésor, 1 cm représente 10 m. Le trésor est à 7 cm. À combien de mètres est-il ?", ["70 m","17 m","7 m","700 m"], "7 fois 10."],
+  ["Le cadenas du coffre a 3 chiffres. Le premier est 2 et chaque chiffre suivant est le double du précédent. Quel est le code ?", ["248","246","224","284"], "2, puis le double de 2, puis le double de ça."],
+  ["Le bateau pirate part à 22 h et navigue pendant 5 heures. À quelle heure arrive-t-il ?", ["3 h","27 h","2 h","17 h"], "Après minuit, on recommence à 0 h."],
+  ["2 pirates creusent un trou en 6 heures. Combien de temps prendraient 3 pirates qui creusent aussi vite ?", ["4 heures","3 heures","9 heures","2 heures"], "Le travail fait 12 « heures de pirate »."],
+  ["Lis ce mot à l'envers : « ROSERT ». Quel mot se cache ?", ["TRÉSOR","ROSIER","SORTIR","TERRES"], "Commence par la dernière lettre."]
+ ])
+};
+
 function art(name){ var l=lcFirst(name); return (/^[aeiouéèêh]/i.test(l)?"L'":(/^(lanterne|perle|citrouille|gemme)/.test(l)?'La ':'Le '))+l; }
 THEME_PHARE.say=function(n){ return 'Bravo ! '+art(n)+' brille de nouveau !'; };
 THEME_ISLE.say=function(n){ return 'Bravo ! Tu as obtenu le '+lcFirst(n)+' !'; };
@@ -11510,7 +11733,7 @@ function iconHtml(cls,color){ return '<div class="'+cls+(color?' on':'')+'"'+(co
 function applyTheme(key){
  TH=THEMES[key]||THEMES[DEFAULT_THEME];
  document.body.classList.toggle('night',!!TH.night);
- if(typeof SFX!=='undefined') SFX.setMood(TH.mood);
+ if(typeof SFX!=='undefined') SFX.setMood(TH.key);
  Object.keys(THEMES).forEach(function(k){ document.body.classList.toggle('th-'+k,k===TH.key); });
  document.title=TH.shortTitle;
 }
@@ -11533,7 +11756,7 @@ for(var i=0;i<lv.length;i++) lv[i].addEventListener('click',function(){
  var team=$('team').value.trim()||'Les Moussaillons';
  S={theme:pickedTheme, team:team, level:this.getAttribute('data-level'), found:[], start:Date.now(), end:null};
  save(); applyTheme(S.theme); renderHub(); show('hub');
- sbLogPlay(S); SFX.unlock(); SFX.setMood(TH.mood); SFX.music(TH.mood);
+ sbLogPlay(S); SFX.unlock(); SFX.setMood(TH.key); SFX.music(TH.key);
 });
 
 /* ----- carte ----- */
@@ -11734,6 +11957,7 @@ function openRiddle(){
  AR.mode='riddle'; $('btnRiddle').classList.add('hidden');
  var R=(TH.riddles&&TH.riddles[S.level])?TH.riddles[S.level][st.idx]:RIDDLES[S.level][st.idx]; if(R.alt&&R.alt[TH.key]) R=R.alt[TH.key];
  $('rTag').textContent='Station '+st.n+' · '+itemName(st);
+ AR.correct=R.choices[R.a]; AR.wrong=R.choices[(R.a+1)%R.choices.length];
  $('rQ').textContent=fill(R.q); $('rFeedback').textContent='';
  $('rHint').textContent='Indice : '+fill(R.hint); $('rHint').classList.add('hidden');
  var box=$('rChoices'); box.innerHTML=''; var tries=0;
@@ -11833,26 +12057,62 @@ var SFX=(function(){
   g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(vol||0.2,t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
   o.connect(g); g.connect(dest||master); o.start(t0); o.stop(t0+dur+0.05);
  }
- function noise(t0,dur,vol,freq){
+ function noise(t0,dur,vol,freq,dest,attack){
   var n=Math.floor(ctx.sampleRate*dur), b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0); for(var i=0;i<n;i++) d[i]=Math.random()*2-1;
   var s=ctx.createBufferSource(); s.buffer=b; var f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq||2000; f.Q.value=0.8;
-  var g=ctx.createGain(); g.gain.setValueAtTime(vol||0.1,t0); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
-  s.connect(f); f.connect(g); g.connect(master); s.start(t0); s.stop(t0+dur);
+  var g=ctx.createGain();
+  if(attack){ g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(vol||0.1,t0+attack); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur); }
+  else { g.gain.setValueAtTime(vol||0.1,t0); g.gain.exponentialRampToValueAtTime(0.0001,t0+dur); }
+  s.connect(f); f.connect(g); g.connect(dest||master); s.start(t0); s.stop(t0+dur);
  }
  function hz(m){ return 440*Math.pow(2,(m-69)/12); }
- var PROG={ // accords en notes MIDI
-  day:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],
-  night:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],
-  spooky:[[57,60,64],[50,53,57],[52,56,59],[57,60,64]],
-  festive:[[60,64,67],[65,69,72],[67,71,74],[60,64,67]]
+ function M(m,t0,dur,type,vol,slide){ tone(hz(m),t0,dur,type,vol,musicBus,slide?hz(slide):null); }
+ /* Une musique par aventure : accords (notes MIDI), durée d'une mesure, et façon de jouer la mesure */
+ var STYLES={
+  // Lanternes du phare : valse lente de la mer, ré mineur, avec le bruit des vagues
+  phare:{len:3.6, ch:[[50,53,57],[46,50,53],[48,53,57],[45,49,52]], play:function(t,c,b,L){ var q=L/3;
+   M(c[0]-12,t,q*1.1,'sine',0.4); [1,2].forEach(function(k){ c.forEach(function(m){ M(m+12,t+k*q,q*0.8,'triangle',0.07); }); });
+   var mel=b%2?[c[2]+12,c[1]+12,c[0]+12]:[c[0]+12,c[1]+12,c[2]+12]; mel.forEach(function(m,i){ M(m+12,t+i*q,q*0.95,'sine',0.13); });
+   noise(t,L,0.05,420,musicBus,L*0.45); }},
+  // Secrets de l'île : petit reel folklorique québécois, avec podorythmie (tapage de pieds)
+  isle:{len:1.6, ch:[[55,59,62],[60,64,67],[62,66,69],[55,59,62]], play:function(t,c,b,L){ var e=L/8;
+   M(c[0]-12,t,e*1.6,'triangle',0.3); M(c[2]-12,t+4*e,e*1.6,'triangle',0.26);
+   [2,6].forEach(function(k){ c.forEach(function(m){ M(m,t+k*e,e*0.9,'triangle',0.05); }); });
+   var pat=b%2?[0,1,2,1,2,3,2,1]:[2,1,0,1,2,1,0,3]; var sc=[c[0]+12,c[1]+12,c[2]+12,c[0]+24];
+   pat.forEach(function(p,i){ M(sc[p],t+i*e,e*0.9,'triangle',0.14); });
+   for(var k=0;k<4;k++) noise(t+k*2*e,0.07,k%2?0.12:0.2,160,musicBus); }},
+  // Moulins enchantés : boîte à musique champêtre, do majeur, tic-tac du mécanisme
+  moulins:{len:2.4, ch:[[60,64,67],[65,69,72],[67,71,74],[60,64,67]], play:function(t,c,b,L){ var e=L/6;
+   M(c[0]-12,t,L,'sine',0.28);
+   var seq=b%2?[0,1,2,3,2,1]:[3,2,1,0,1,2], sc=[c[0]+12,c[1]+12,c[2]+12,c[0]+24];
+   seq.forEach(function(p,i){ M(sc[p]+12,t+i*e,0.6,'sine',0.11); M(sc[p]+24,t+i*e,0.25,'sine',0.03); });
+   for(var k=0;k<4;k++) noise(t+k*L/4,0.03,0.03,3200,musicBus); }},
+  // Mission béluga : ambiance sous-marine, nappes douces, chants de baleine et bulles
+  beluga:{len:4.0, ch:[[52,56,59,63],[49,52,56,59],[45,49,52,56],[47,51,54,59]], play:function(t,c,b,L){
+   c.forEach(function(m){ M(m,t,L*1.1,'sine',0.13); }); M(c[0]-12,t,L*1.1,'sine',0.22);
+   if(b%2===0) M(c[2]+24,t+0.6,1.8,'sine',0.07,c[1]+24); else M(c[1]+24,t+1.2,1.4,'sine',0.05,c[3]+24);
+   M(c[3]+12,t+L*0.5,1.2,'triangle',0.07);
+   for(var k=0;k<3;k++){ var bt=t+0.4+Math.random()*(L-0.8); tone(900+Math.random()*700,bt,0.08,'sine',0.035,musicBus,2200+Math.random()*800); } }},
+  // Nuit des citrouilles : la mineur qui fait frissonner, pizzicato et orgue, triton inquiétant
+  halloween:{len:2.4, ch:[[57,60,64],[53,57,60],[50,53,57],[52,56,59]], play:function(t,c,b,L){ var q=L/4;
+   [c[0]-12,c[2]-12,c[0]-12,c[1]-12].forEach(function(m,i){ M(m,t+i*q,0.18,'triangle',0.32); });
+   M(c[0]+12,t+q*0.5,q*1.2,'square',0.035); M(c[0]+18,t+q*2.5,q*1.2,'square',0.03);
+   if(b%2===1) M(81,t+L*0.5,1.3,'sine',0.07,75); }},
+  // Cadeaux du lutin : grelots de traîneau, cloches et basse joyeuse
+  noel:{len:2.0, ch:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]], play:function(t,c,b,L){ var e=L/8;
+   for(var k=0;k<8;k++) noise(t+k*e,0.07,k%2?0.035:0.07,7500,musicBus);
+   M(c[0]-12,t,e*1.8,'triangle',0.3); M(c[2]-12,t+4*e,e*1.8,'triangle',0.26);
+   var mel=b%2?[c[2],c[1],c[0],c[1]]:[c[0],c[1],c[2],c[0]+12]; mel.forEach(function(m,i){ M(m+24,t+i*2*e,0.55,'sine',0.11); M(m+36,t+i*2*e,0.2,'sine',0.025); }); }},
+  // Trésor du Capitaine : chanson de marins en ré mineur, 6/8 qui tangue
+  capitaine:{len:1.8, ch:[[50,53,57],[48,52,55],[46,50,53],[45,49,52]], play:function(t,c,b,L){ var e=L/6;
+   M(c[0]-12,t,e*1.5,'triangle',0.32); M(c[2]-12,t+3*e,e*1.5,'triangle',0.28);
+   [1,2,4,5].forEach(function(k){ c.forEach(function(m){ M(m,t+k*e,e*0.7,'square',0.018); }); });
+   var mel=b%2?[c[0]+12,c[1]+12,c[2]+12,c[1]+12,c[0]+12,c[2]]:[c[2]+12,c[2]+12,c[1]+12,c[0]+12,c[1]+12,c[2]+12];
+   mel.forEach(function(m,i){ M(m,t+i*e,e*0.9,'triangle',0.13); }); }}
  };
  function scheduleBar(t0){
-  var ch=PROG[mood]||PROG.day, c=ch[bar%ch.length], len=mood==='night'?3.2:2.4;
-  c.forEach(function(m){ tone(hz(m-12),t0,len*1.05,'sine',0.35,musicBus); });
-  var arp=[c[0],c[1],c[2],c[1]+12];
-  arp.forEach(function(m,i){ tone(hz(m+(mood==='festive'?12:0)),t0+i*len/4,len/3,mood==='spooky'?'triangle':'sine',mood==='festive'?0.25:0.18,musicBus); });
-  if(mood==='spooky' && bar%2===1) tone(hz(81),t0+len*0.5,1.2,'sine',0.08,musicBus,hz(76));
-  bar++; return len;
+  var S0=STYLES[mood]||STYLES.moulins, c=S0.ch[bar%S0.ch.length];
+  S0.play(t0,c,bar,S0.len); bar++; return S0.len;
  }
  function tick(){ if(!ctx) return; while(nextBar<ctx.currentTime+1.2){ nextBar+=scheduleBar(nextBar); } }
  return {
@@ -11987,7 +12247,7 @@ var SPK_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 function renderMute(){ $('muteBtn').innerHTML=SFX.isMuted()?SPK_OFF:SPK_ON; }
 renderMute();
 $('muteBtn').addEventListener('click',function(){ SFX.toggle(); renderMute(); });
-document.addEventListener('pointerdown',function(){ SFX.unlock(); if(S) SFX.music(TH.mood); },{once:true});
+document.addEventListener('pointerdown',function(){ SFX.unlock(); if(S) SFX.music(TH.key); },{once:true});
 $('vPhoto').addEventListener('click',startPhoto);
 $('soundTipOk').addEventListener('click',function(){ try{ localStorage.setItem('chasseSoundTip','1'); }catch(e){} $('soundTip').classList.add('hidden'); SFX.unlock(); SFX.play('good'); });
 $('photoCancel').addEventListener('click',endPhoto);
