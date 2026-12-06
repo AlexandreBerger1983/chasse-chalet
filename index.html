@@ -172,6 +172,8 @@ body.th-noel #victory{background:linear-gradient(180deg,#0f2a4a 0%,#1b4a6b 55%,#
 .hofThemes button.sel{opacity:1;transform:scale(1.12)}
 .hofLevels{display:flex;gap:6px;justify-content:center;margin:10px 0 8px}
 .hofLevels button{padding:6px 12px;border-radius:20px;background:#fffaf0;border:2px solid #d7bf8a;color:#5a3b12;font-size:13px;font-weight:600}
+.hofLevels button.mode2{background:#12324a;border-color:#2d5d7c;color:#e3eef4}
+.hofLevels button.mode2.sel{background:#e8b64c;border-color:#b8913b;color:#2b1a0c}
 .hofLevels button.sel{background:#e8b64c;border-color:#b8913b;color:#2b1a0c}
 .hofSub{text-align:center;font-size:13px;color:#7a5f36;margin:0 0 6px}
 #hofList{list-style:none;margin:0;padding:0}
@@ -295,20 +297,15 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
    <button class="level" data-level="normal"><b>Matelot</b><span>Normal · pour toute la famille</span></button>
    <button class="level" data-level="avance"><b>Capitaine</b><span>Avancé · énigmes corsées</span></button>
   </div>
-  <p class="sectionLabel">Mode de jeu</p>
-  <div class="modes">
-   <button class="mode sel" data-mode="normal"><b>Mode normal</b><span>Avec les codes QR cachés dans le Chalet Brio · inscrit au tableau d'honneur</span></button>
-   <button class="mode" data-mode="demo"><b>Mode démo</b><span>Sans code QR, pour essayer le jeu · non classé</span></button>
-  </div>
-  <button id="btnStart" class="primary big">Commencer l'aventure</button>
   <p class="homeNote">Avec son ! Désactive le mode silencieux de ton téléphone et monte le volume.</p>
   <section class="hof">
    <h3>Tableau d'honneur du Chalet Brio</h3>
    <div id="hofThemes" class="hofThemes"></div>
    <div id="hofLevels" class="hofLevels"></div>
+   <div id="hofModes" class="hofLevels"></div>
    <ol id="hofList"></ol>
   </section>
-  <p class="ver">Chasse au trésor du Chalet Brio · version 1.10</p>
+  <p class="ver">Chasse au trésor du Chalet Brio · version 1.11</p>
  </div>
 </div>
 
@@ -11923,16 +11920,10 @@ function renderHome(){
   box.appendChild(b);
  });
 }
-var pickedLevel='normal', pickedMode='normal';
-function markSel(sel,attr,val){ var el=document.querySelectorAll(sel); for(var k=0;k<el.length;k++) el[k].classList.toggle('sel',el[k].getAttribute(attr)===val); }
-markSel('.level','data-level',pickedLevel);
 var lv=document.querySelectorAll('.level');
-for(var i=0;i<lv.length;i++) lv[i].addEventListener('click',function(){ pickedLevel=this.getAttribute('data-level'); markSel('.level','data-level',pickedLevel); SFX.unlock(); SFX.play('tap'); });
-var md=document.querySelectorAll('.mode');
-for(var i2=0;i2<md.length;i2++) md[i2].addEventListener('click',function(){ pickedMode=this.getAttribute('data-mode'); markSel('.mode','data-mode',pickedMode); SFX.unlock(); SFX.play('tap'); });
-$('btnStart').addEventListener('click',function(){
+for(var i=0;i<lv.length;i++) lv[i].addEventListener('click',function(){
  var team=$('team').value.trim()||'Les Moussaillons';
- S={theme:pickedTheme, team:team, level:pickedLevel, mode:pickedMode, usedDemo:pickedMode==='demo', found:[], start:Date.now(), end:null};
+ S={theme:pickedTheme, team:team, level:this.getAttribute('data-level'), found:[], start:Date.now(), end:null};
  save(); applyTheme(S.theme); renderHub(); show('hub');
  sbLogPlay(S); SFX.unlock(); SFX.setMood(TH.key); SFX.music(TH.key);
 });
@@ -11940,8 +11931,7 @@ $('btnStart').addEventListener('click',function(){
 /* ----- carte ----- */
 function renderHub(){
  $('hubTitle').textContent=TH.shortTitle;
- $('hubSub').textContent=S.team+' · '+LEVEL_NAMES[S.level]+(S.mode==='demo'?' · mode démo':'');
- var demo=S.mode==='demo'; $('btnScan').textContent=demo?'Faire apparaître un objet (démo)':'Scanner un code'; $('btnDemo').classList.add('hidden');
+ $('hubSub').textContent=S.team+' · '+LEVEL_NAMES[S.level];
  $('chartTitle').textContent=TH.chartTitle;
  var g=$('gems'); g.innerHTML='';
  STATIONS.forEach(function(st){
@@ -11955,7 +11945,7 @@ function renderHub(){
  var n=S.found.length;
  $('hubMsg').textContent = n===0 ? TH.hubEmpty : (n<9 ? TH.hubProgress(n) : TH.hubDone);
 }
-$('btnScan').addEventListener('click',function(){ startScan(S&&S.mode==='demo'); });
+$('btnScan').addEventListener('click',function(){ startScan(false); });
 $('btnDemo').addEventListener('click',function(){ startScan(true); });
 var taps=0, tapT=0;
 $('hubTitle').addEventListener('click',function(){
@@ -12358,21 +12348,21 @@ function sbLogPlay(st){ sbFetch('/rest/v1/plays',{method:'POST',headers:{Prefer:
 function scoreDuration(){ return Math.round(((S.end||Date.now())-S.start)/1000); }
 function sbSubmitScore(){
  if(S.posted) return Promise.resolve();
- if(S.usedDemo) return Promise.reject('demo');
- var d=scoreDuration(); if(d<60) return Promise.reject('fast');
- return sbFetch('/rest/v1/scores?select=id',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({team:S.team.slice(0,24),theme:S.theme,level:S.level,duration_s:d})})
+ var d=scoreDuration(); if(d<10) return Promise.reject('fast');
+ return sbFetch('/rest/v1/scores?select=id',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({team:S.team.slice(0,24),theme:S.theme,level:S.level,mode:gameMode(),duration_s:d})})
  .then(function(r){ S.posted=true; S.scoreId=r.data&&r.data[0]?r.data[0].id:null; save(); });
 }
+function gameMode(){ return S&&S.usedDemo?'demo':'normal'; }
 function fmtDur(s){ var m=Math.floor(s/60), r=s%60; return m+' min '+(r<10?'0':'')+r+' s'; }
 function renderBoard(){
  var box=$('vBoard'); box.innerHTML=''; box.classList.remove('hidden');
- var h=document.createElement('div'); h.className='bTitle'; h.textContent='Meilleurs temps · '+TH.label+' · '+LEVEL_NAMES[S.level]; box.appendChild(h);
+ var h=document.createElement('div'); h.className='bTitle'; h.textContent='Meilleurs temps'+(gameMode()==='demo'?' (mode démo)':'')+' · '+TH.label+' · '+LEVEL_NAMES[S.level]; box.appendChild(h);
  var list=document.createElement('ol'); box.appendChild(list);
  var note=document.createElement('div'); note.className='bNote'; box.appendChild(note);
  list.innerHTML='<li class="muted">Chargement…</li>';
- var q='/rest/v1/scores?select=id,team,duration_s&theme=eq.'+encodeURIComponent(S.theme)+'&level=eq.'+encodeURIComponent(S.level)+'&order=duration_s.asc,created_at.asc&limit=5';
- sbSubmitScore().catch(function(why){ if(why==='demo') note.textContent='Partie jouée en mode démo : elle n’est pas classée.'; else if(why==='fast') note.textContent=''; else note.textContent='Ton temps n’a pas pu être envoyé (pas de connexion ?).'; })
- .then(function(){ return sbFetch(q); })
+ var q='/rest/v1/scores?select=id,team,duration_s&theme=eq.'+encodeURIComponent(S.theme)+'&level=eq.'+encodeURIComponent(S.level)+'&mode=eq.'+gameMode()+'&order=duration_s.asc,created_at.asc&limit=5';
+ sbSubmitScore().catch(function(why){ if(why==='fast') note.textContent=''; else note.textContent='Ton temps n’a pas pu être envoyé (pas de connexion ?).'; })
+ .then(function(){ if(gameMode()==='demo') note.textContent='Partie jouée en mode démo : elle est classée dans le tableau du mode démo.'; return sbFetch(q); })
  .then(function(r){
   list.innerHTML=''; var rows=r.data||[], mine=false;
   if(!rows.length){ list.innerHTML='<li class="muted">Sois la première équipe au classement !</li>'; }
@@ -12380,7 +12370,7 @@ function renderBoard(){
    var a=document.createElement('span'); a.textContent=(i+1)+'. '+row.team; var b=document.createElement('span'); b.textContent=fmtDur(row.duration_s); li.appendChild(a); li.appendChild(b); list.appendChild(li); });
   if(S.posted && S.scoreId && !mine){
    var d=scoreDuration();
-   return sbFetch('/rest/v1/scores?select=id&theme=eq.'+encodeURIComponent(S.theme)+'&level=eq.'+encodeURIComponent(S.level)+'&duration_s=lt.'+d,{headers:{Prefer:'count=exact',Range:'0-0'}})
+   return sbFetch('/rest/v1/scores?select=id&theme=eq.'+encodeURIComponent(S.theme)+'&level=eq.'+encodeURIComponent(S.level)+'&mode=eq.'+gameMode()+'&duration_s=lt.'+d,{headers:{Prefer:'count=exact',Range:'0-0'}})
    .then(function(r2){ var cr=r2.res.headers.get('content-range')||''; var n=parseInt(cr.split('/')[1],10); if(!isNaN(n)){ var li=document.createElement('li'); li.className='me'; var a=document.createElement('span'); a.textContent=(n+1)+'. '+S.team; var b=document.createElement('span'); b.textContent=fmtDur(d); li.appendChild(a); li.appendChild(b); list.appendChild(li); } });
   }
  }).catch(function(){ list.innerHTML='<li class="muted">Classement non disponible pour le moment.</li>'; });
@@ -12428,7 +12418,7 @@ function capturePhoto(){
 function sharePhoto(){ if(!PH.blob) return; var f=new File([PH.blob],'souvenir-chalet.jpg',{type:'image/jpeg'}); navigator.share({files:[f],title:TH.victoryTitle,text:'Chasse au trésor du Chalet Brio · L’Isle-aux-Coudres'}).catch(function(){}); }
 
 /* ----- tableau d'honneur (page d'accueil) ----- */
-var HOF={theme:null, level:'normal', cache:{}};
+var HOF={theme:null, level:'normal', mode:'normal', cache:{}};
 function renderHof(){
  if(!HOF.theme) HOF.theme=pickedTheme;
  var tb=$('hofThemes'); tb.innerHTML='';
@@ -12437,10 +12427,13 @@ function renderHof(){
  var lb=$('hofLevels'); lb.innerHTML='';
  [['debutant','Mousse'],['normal','Matelot'],['avance','Capitaine']].forEach(function(l){ var b=document.createElement('button'); b.textContent=l[1]; b.className=l[0]===HOF.level?'sel':'';
   b.addEventListener('click',function(){ HOF.level=l[0]; renderHof(); }); lb.appendChild(b); });
- var list=$('hofList'); var key=HOF.theme+'|'+HOF.level, c=HOF.cache[key];
+ var mb=$('hofModes'); mb.innerHTML='';
+ [['normal','Mode normal'],['demo','Mode démo']].forEach(function(m){ var b=document.createElement('button'); b.textContent=m[1]; b.className='mode2'+(m[0]===HOF.mode?' sel':'');
+  b.addEventListener('click',function(){ HOF.mode=m[0]; renderHof(); }); mb.appendChild(b); });
+ var list=$('hofList'); var key=HOF.theme+'|'+HOF.level+'|'+HOF.mode, c=HOF.cache[key];
  function show(rows){
   list.innerHTML='';
-  var sub=document.createElement('li'); sub.className='muted'; sub.textContent=THEMES[HOF.theme].label+' · niveau '+LEVEL_NAMES[HOF.level].replace(/ \(.*\)/,''); list.appendChild(sub);
+  var sub=document.createElement('li'); sub.className='muted'; sub.textContent=THEMES[HOF.theme].label+' · niveau '+LEVEL_NAMES[HOF.level].replace(/ \(.*\)/,'')+(HOF.mode==='demo'?' · mode démo':' · mode normal'); list.appendChild(sub);
   if(rows===null){ var e=document.createElement('li'); e.className='muted'; e.textContent='Classement non disponible pour le moment (connexion ?).'; list.appendChild(e); return; }
   if(!rows.length){ var e2=document.createElement('li'); e2.className='muted'; e2.textContent='Aucune équipe encore. Sois la première au tableau !'; list.appendChild(e2); return; }
   rows.forEach(function(r,i){ var li=document.createElement('li');
@@ -12451,9 +12444,9 @@ function renderHof(){
  }
  if(c&&Date.now()-c.at<60000){ show(c.rows); return; }
  list.innerHTML='<li class="muted">Chargement…</li>';
- var q='/rest/v1/scores?select=team,duration_s,created_at&theme=eq.'+encodeURIComponent(HOF.theme)+'&level=eq.'+encodeURIComponent(HOF.level)+'&order=duration_s.asc,created_at.asc&limit=10';
- sbFetch(q).then(function(r){ HOF.cache[key]={at:Date.now(),rows:r.data||[]}; if(HOF.theme+'|'+HOF.level===key) show(r.data||[]); })
- .catch(function(){ if(HOF.theme+'|'+HOF.level===key) show(null); });
+ var q='/rest/v1/scores?select=team,duration_s,created_at&theme=eq.'+encodeURIComponent(HOF.theme)+'&level=eq.'+encodeURIComponent(HOF.level)+'&mode=eq.'+HOF.mode+'&order=duration_s.asc,created_at.asc&limit=10';
+ sbFetch(q).then(function(r){ HOF.cache[key]={at:Date.now(),rows:r.data||[]}; if(HOF.theme+'|'+HOF.level+'|'+HOF.mode===key) show(r.data||[]); })
+ .catch(function(){ if(HOF.theme+'|'+HOF.level+'|'+HOF.mode===key) show(null); });
 }
 
 /* ----- branchements : son, photo ----- */
