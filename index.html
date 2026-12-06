@@ -313,7 +313,7 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
    <div id="hofModes" class="hofLevels"></div>
    <ol id="hofList"></ol>
   </section>
-  <p class="ver">Chasse au trésor du Chalet Brio · version 1.12</p>
+  <p class="ver">Chasse au trésor du Chalet Brio · version 1.13</p>
  </div>
 </div>
 
@@ -11936,47 +11936,50 @@ function foodCanvas(i,size,dull){
  foodCanvasCache[key]=c; return c;
 }
 function foodTexture(i){ var t=new THREE.CanvasTexture(foodCanvas(i,512,false)); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; }
-function buildPlate(i,withCloche){
- var g=new THREE.Group();
- var china=new THREE.MeshStandardMaterial({color:0xfbf8f2,roughness:.25,metalness:.05});
- var plate=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.5,0.06,48),china); plate.position.y=0.03; g.add(plate);
- var rim=new THREE.Mesh(new THREE.TorusGeometry(0.6,0.025,10,48),new THREE.MeshStandardMaterial({color:0xd9a441,metalness:1,roughness:.3})); rim.rotation.x=Math.PI/2; rim.position.y=0.065; g.add(rim);
- var food=new THREE.Mesh(new THREE.CircleGeometry(0.5,48),new THREE.MeshStandardMaterial({map:foodTexture(i),roughness:.6,emissive:0xffffff,emissiveMap:foodTexture(i),emissiveIntensity:0}));
- food.rotation.x=-Math.PI/2; food.position.y=0.068; g.add(food);
- var out={group:g, food:food};
- if(withCloche){
-  var silver=new THREE.MeshStandardMaterial({color:0xdfe3e8,metalness:1,roughness:.18,envMapIntensity:1.8,transparent:true});
-  var cl=new THREE.Group(); cl.position.y=0.07; g.add(cl);
-  var dome=new THREE.Mesh(new THREE.SphereGeometry(0.52,40,20,0,Math.PI*2,0,Math.PI/2),silver); dome.scale.y=0.85; cl.add(dome);
-  var lip=new THREE.Mesh(new THREE.TorusGeometry(0.52,0.02,8,48),silver); lip.rotation.x=Math.PI/2; cl.add(lip);
-  var knob=new THREE.Mesh(new THREE.SphereGeometry(0.06,16,12),silver); knob.position.y=0.47; cl.add(knob);
-  var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.04,0.05,12),silver); stem.position.y=0.43; cl.add(stem);
-  out.cloche=cl; out.silver=silver;
- }
- return out;
+var CAKE_COLORS=[[0xf6c9d4,0xfff4f6],[0xf3d9a4,0xfffaf0],[0xcfe8c4,0xfbfff8],[0xf9e2b0,0xfffbef],[0xd9e4f7,0xfafcff],[0xe8d2f2,0xfdf8ff],[0xf7d0b8,0xfff8f2],[0xd4efe6,0xf8fffc],[0xf2c4c4,0xfff6f2]];
+function buildCake(i,opts){
+ opts=opts||{};
+ var g=new THREE.Group(), col=CAKE_COLORS[i%9];
+ var sponge=new THREE.MeshStandardMaterial({color:col[0],roughness:.55});
+ var cream=new THREE.MeshStandardMaterial({color:col[1],roughness:.35});
+ var gold=new THREE.MeshStandardMaterial({color:0xe2b04a,metalness:.9,roughness:.3});
+ var t1=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,0.32,48),sponge); t1.position.y=0.16; g.add(t1);
+ var t2=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.36,0.26,48),sponge); t2.position.y=0.45; g.add(t2);
+ [[0.5,0.32],[0.36,0.58]].forEach(function(r){ var d=new THREE.Mesh(new THREE.TorusGeometry(r[0],0.035,10,48),cream); d.rotation.x=Math.PI/2; d.position.y=r[1]; g.add(d); });
+ var band=new THREE.Mesh(new THREE.TorusGeometry(0.505,0.018,8,48),gold); band.rotation.x=Math.PI/2; band.position.y=0.07; g.add(band);
+ for(var k=0;k<14;k++){ var a=k/14*Math.PI*2; var dl=new THREE.Mesh(new THREE.SphereGeometry(0.05,12,10),cream); dl.scale.y=1.2; dl.position.set(Math.cos(a)*0.44,0.35,Math.sin(a)*0.44); g.add(dl); }
+ for(var k2=0;k2<10;k2++){ var a2=k2/10*Math.PI*2; var dr=new THREE.Mesh(new THREE.SphereGeometry(0.035,10,8),cream); dr.scale.set(1,2.2,1); dr.position.set(Math.cos(a2)*0.362,0.54,Math.sin(a2)*0.362); g.add(dr); }
+ var topper=new THREE.Mesh(new THREE.CircleGeometry(0.3,48),new THREE.MeshStandardMaterial({map:foodTexture(i),roughness:.5,emissive:0xffffff,emissiveMap:foodTexture(i),emissiveIntensity:0}));
+ topper.rotation.x=-Math.PI/2; topper.position.y=0.585; g.add(topper);
+ var berry=new THREE.MeshStandardMaterial({color:0xd8203a,roughness:.25});
+ for(var k3=0;k3<7;k3++){ var a3=k3/7*Math.PI*2+0.2; var b=new THREE.Mesh(new THREE.SphereGeometry(0.035,12,10),berry); b.position.set(Math.cos(a3)*0.44,0.4,Math.sin(a3)*0.44); g.add(b); }
+ var candle=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.26,12),new THREE.MeshStandardMaterial({color:0xfff2c8,roughness:.5})); candle.position.set(0,0.71,-0.33); g.add(candle);
+ var stripe=new THREE.Mesh(new THREE.TorusGeometry(0.031,0.008,6,16),new THREE.MeshStandardMaterial({color:0xe8203a})); stripe.rotation.x=Math.PI/2; stripe.position.set(0,0.7,-0.33); g.add(stripe);
+ var flame=glowSprite(0xffc46a,0.22,opts.lit?1:0); flame.position.set(0,0.9,-0.33); g.add(flame);
+ return {group:g, topper:topper, flame:flame};
 }
 
 var THEME_SAVEURS = {
  key:'saveurs', label:"Saveurs de l'île", icon:'i-saveurs', night:false,
  title:"Les saveurs de l'île<br>et de Baie-Saint-Paul", shortTitle:"Les saveurs de l'île et de Baie-Saint-Paul",
- lead:"Le chef du Chalet Brio a caché 9 assiettes sous des cloches d'argent. Sous chacune se trouve une spécialité de L'Isle-aux-Coudres ou de Baie-Saint-Paul : pâté croche, fromages, pommes, agneau… Trouve-les, réponds aux questions et découvre où les goûter pendant ton séjour !",
- hero:{Hero:'Le chef', hero:'le chef', duHero:'du chef'},
- items:['Assiette du pâté croche','Assiette de la farine des Moulins','Assiette des pommes Pedneault','Assiette du fromage 1608','Assiette du fromage en grains','Assiette du fromage bleu','Assiette de l\'agneau de Charlevoix','Assiette de la soupe aux gourganes','Assiette de la Route des Saveurs'],
+ lead:"Le chef pâtissier du Chalet Brio a caché 9 gâteaux de fête. Chacun est décoré d'une spécialité de L'Isle-aux-Coudres ou de Baie-Saint-Paul : pâté croche, fromages, pommes, agneau… Trouve-les, réponds aux questions pour allumer leurs bougies et découvre où goûter ces saveurs pendant ton séjour !",
+ hero:{Hero:'Le chef pâtissier', hero:'le chef pâtissier', duHero:'du chef pâtissier'},
+ items:['Gâteau du pâté croche','Gâteau de la farine des Moulins','Gâteau des pommes Pedneault','Gâteau du fromage 1608','Gâteau du fromage en grains','Gâteau du fromage bleu','Gâteau de l\'agneau de Charlevoix','Gâteau de la soupe aux gourganes','Gâteau de la Route des Saveurs'],
  short:['Pâté croche','Farine','Pommes','Le 1608','En grains','Fromage bleu','Agneau','Gourganes','Route des Saveurs'],
- chartTitle:'Le menu du chef',
+ chartTitle:'Les gâteaux du chef',
  iconHtml:function(st,on,big){ return '<div class="medal'+(on?' on':'')+(big?' big':'')+'"><img alt="" src="'+foodCanvas(st.idx,big?220:120,false).toDataURL()+'"></div>'; },
- hubEmpty:"Les assiettes du chef sont cachées partout dans le Chalet Brio. Ouvre l'œil… et l'appétit !",
- hubProgress:function(n){ return n+' assiette'+(n>1?'s':'')+' sur 9 découverte'+(n>1?'s':'')+'. Il en reste '+(9-n)+' à trouver !'; },
- hubDone:'Le menu est complet. Bon appétit !',
- counter:'Assiettes', scanHint:'Vise un code QR caché dans le Chalet Brio', scanHintNext:'Vise un autre code QR caché dans le Chalet Brio',
- revealHint:'Une cloche du chef ! Qu\'y a-t-il dessous ?', riddleBtn:'Répondre pour soulever la cloche',
- already:function(name){ return 'Tu as déjà découvert l\''+lcFirst(name)+'. Cherche ailleurs !'; },
- successTitle:function(name){ return name+' découverte !'; },
- successText:function(n){ return n<9 ? 'Tu as découvert '+n+' assiette'+(n>1?'s':'')+' sur 9.' : 'C’était la dernière ! Le grand banquet du chef peut commencer…'; },
+ hubEmpty:"Les gâteaux du chef sont cachés partout dans le Chalet Brio. Ouvre l'œil… et l'appétit !",
+ hubProgress:function(n){ return n+' gâteau'+(n>1?'x':'')+' sur 9 découvert'+(n>1?'s':'')+'. Il en reste '+(9-n)+' à trouver !'; },
+ hubDone:'Les 9 gâteaux sont trouvés. Bon appétit !',
+ counter:'Gâteaux', scanHint:'Vise un code QR caché dans le Chalet Brio', scanHintNext:'Vise un autre code QR caché dans le Chalet Brio',
+ revealHint:'Un gâteau du chef ! Sa bougie attend d\'être allumée…', riddleBtn:'Répondre pour allumer la bougie',
+ already:function(name){ return 'Tu as déjà découvert le '+lcFirst(name)+'. Cherche ailleurs !'; },
+ successTitle:function(name){ return name+' découvert !'; },
+ successText:function(n){ return n<9 ? 'Tu as découvert '+n+' gâteau'+(n>1?'x':'')+' sur 9.' : 'C’était le dernier ! La grande fête des gâteaux peut commencer…'; },
  lastBtn:'Passer à table',
  victoryTitle:'Bon appétit !',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 saveurs découvertes en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Il ne reste plus qu’à aller les goûter en vrai !'; },
- say:function(n){ return 'Bravo ! Tu as découvert l\''+lcFirst(n)+' !'; },
+ say:function(n){ return 'Bravo ! La bougie du '+lcFirst(n)+' est allumée !'; },
  mood:'saveurs', burstY:0.45, photoBg:['#6b3a1e','#1c0e06'],
  fw:{colors:['#ffd77a','#ff9a5a','#fff3d6','#e8203a','#9be38a'],peak:6.5,rad:4.5},
  facts:[
@@ -12011,7 +12014,7 @@ var THEME_SAVEURS = {
    ["Le Ciel de Charlevoix est un fromage…", ["Bleu, à pâte persillée","En tranches fondantes","Au chocolat","Liquide"], "Son nom fait penser à la couleur du ciel."],
    ["Combien de pattes ont 4 agneaux en tout ?", ["16","8","12","20"], "Un agneau a 4 pattes."],
    ["La gourgane de la soupe de Charlevoix, c'est une sorte de…", ["Fève","Poisson","Champignon","Fromage"], "Elle pousse dans une grosse cosse verte."],
-   ["Le chef prépare 3 assiettes de 4 pâtés croches. Combien de pâtés en tout ?", ["12","7","10","16"], "3 fois 4."]
+   ["Le chef prépare 3 boîtes de 4 pâtés croches. Combien de pâtés en tout ?", ["12","7","10","16"], "3 fois 4."]
   ]),
   avance:RQ([
    ["Quelle boulangerie de L'Isle-aux-Coudres, présente depuis plus de 80 ans, a rendu le pâté croche célèbre ?", ["La Boulangerie Bouchard","La Boulangerie du Phare","La Boulangerie des Moulins","La Boulangerie Saint-Laurent"], "Elle est sur le chemin des Coudriers et porte un nom de famille."],
@@ -12026,27 +12029,30 @@ var THEME_SAVEURS = {
   ])
  },
  buildItem:function(color,st){
-  var P=buildPlate(st.idx,true), root=new THREE.Group(); root.add(P.group); P.group.position.set(0,0.55,0.1);
-  var tilt=new THREE.Group(); tilt.rotation.x=0.95; root.remove(P.group); tilt.add(P.group); root.add(tilt); // l'assiette est présentée inclinée vers le joueur
-  var gl=glowSprite(0xffe7b0,1.4,0); gl.position.y=0.35; P.group.add(gl);
-  var light=new THREE.PointLight(0xffd9a0,0,4,2); light.position.y=0.5; P.group.add(light);
-  var steam=[]; for(var i=0;i<14;i++){ var s=glowSprite(0xffffff,0.22,0); s.userData={x:(Math.random()-.5)*0.6,z:(Math.random()-.5)*0.4,d:Math.random()}; P.group.add(s); steam.push(s); }
-  var sparks=makeSparks(P.group,14,0xffe7a0); sparks.forEach(function(s){ s.userData.y+=0.45; });
+  var C=buildCake(st.idx), root=new THREE.Group(), tilt=new THREE.Group(); tilt.rotation.x=0.55; tilt.position.set(0,0.35,0.1); tilt.add(C.group); root.add(tilt); // gâteau légèrement incliné vers le joueur
+  var gl=glowSprite(0xffe7b0,1.6,0); gl.position.y=0.5; C.group.add(gl);
+  var light=new THREE.PointLight(0xffc070,0,4,2); light.position.set(0,1.0,-0.2); C.group.add(light);
+  var cols=[0xff5a7a,0xffd23a,0x5ad2ff,0x7ae36a,0xb07aff,0xffffff,0xff9a3a];
+  var sprinkles=[]; for(var i=0;i<46;i++){ var m=new THREE.Mesh(new THREE.BoxGeometry(0.018,0.018,0.07),new THREE.MeshStandardMaterial({color:cols[i%cols.length],roughness:.4,emissive:cols[i%cols.length],emissiveIntensity:.35})); var a=Math.random()*Math.PI*2, v=0.6+Math.random()*0.9; m.userData={vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:1.6+Math.random()*1.4,r:Math.random()*10}; m.visible=false; C.group.add(m); sprinkles.push(m); }
+  var sparks=makeSparks(C.group,14,0xffe7a0); sparks.forEach(function(s){ s.userData.y+=0.6; });
   var item={group:root, revealDur:1.8, collectDur:2600};
   item.reveal=function(t,dt){
    if(item.lit) return;
-   P.group.scale.setScalar(0.001+0.999*easeOutBack(clamp01(t/0.6)));
-   P.group.rotation.y=Math.sin(t*0.8)*0.15;
-   P.cloche.rotation.z=t>0.8?Math.sin(t*16)*0.025*Math.max(0,Math.sin(t*2)):0; // la cloche frémit : ça sent bon !
+   var k=easeOutBack(Math.max(0.001,clamp01(t/0.7))), sq=t<1.2?Math.sin(t*14)*0.06*Math.max(0,1.2-t):0; // le gâteau arrive et tremblote comme une gelée
+   C.group.scale.set(k*(1+sq),k*(1-sq),k*(1+sq));
+   C.group.rotation.y=Math.sin(t*0.8)*0.25;
    updateSparks(sparks,t,0.25*clamp01((t-0.5)/0.5));
   };
   item.collect=function(c,dt,t){
-   item.lit=true; P.cloche.rotation.z=0;
-   var up=easeOutCubic(clamp01(c/0.4)); P.cloche.position.set(up*0.4,0.07+up*1.0,0); P.cloche.rotation.set(0,up*3,-up*0.9); P.silver.opacity=1-clamp01((c-0.3)/0.25);
-   var on=easeOutCubic(clamp01((c-0.15)/0.3)); P.food.material.emissiveIntensity=0.18*on; gl.material.opacity=0.85*on; light.intensity=4*on;
-   steam.forEach(function(s){ var u=s.userData, k=(t*0.5+u.d)%1; s.position.set(u.x+Math.sin(t*2+u.d*8)*0.06,0.15+k*1.1,u.z); s.material.opacity=on*(1-k)*0.45; s.scale.setScalar(0.18+k*0.35); });
+   item.lit=true; C.group.scale.setScalar(1);
+   var on=easeOutCubic(clamp01(c/0.18)); // la bougie s'allume
+   C.flame.material.opacity=on; C.flame.scale.setScalar(Math.max(0.001,0.22*on*(1+0.15*Math.sin(t*22)))); light.intensity=3*on;
+   C.topper.material.emissiveIntensity=0.22*on; gl.material.opacity=0.8*on;
+   C.group.rotation.y=easeInOut(clamp01((c-0.1)/0.6))*Math.PI*2;
+   C.group.position.y=Math.sin(clamp01((c-0.12)/0.25)*Math.PI)*0.18;
+   var st2=clamp01((c-0.15)/0.6)*2.2; sprinkles.forEach(function(m){ var u=m.userData; m.visible=c>0.15&&c<0.85; m.position.set(u.vx*st2*0.5,0.6+u.vy*st2*0.5-st2*st2*0.55,u.vz*st2*0.5); m.rotation.set(u.r+t*6,u.r*2+t*4,0); });
    updateSparks(sparks,t*1.4,on,1.3);
-   var out=easeInOut(clamp01((c-0.8)/0.2)); root.scale.setScalar(Math.max(0.001,1-out)); root.position.y=out*0.5;
+   var out=easeInOut(clamp01((c-0.82)/0.18)); root.scale.setScalar(Math.max(0.001,1-out)); root.position.y=out*0.5;
   };
   return item;
  },
@@ -12056,20 +12062,19 @@ var THEME_SAVEURS = {
   var top=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,0.06,64),cloth); top.position.y=0.9; scene.add(top);
   var skirt=new THREE.Mesh(new THREE.CylinderGeometry(2.42,2.6,0.88,64,1,true),cloth); skirt.position.y=0.45; scene.add(skirt);
   var runner=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,0.065,48),new THREE.MeshStandardMaterial({color:0xb3262e,roughness:.8})); runner.position.y=0.905; scene.add(runner);
-  // grand pâté croche au centre
-  var pie=new THREE.Group(); pie.position.y=0.95; scene.add(pie);
-  var crust=new THREE.MeshStandardMaterial({color:0xd99a48,roughness:.7});
-  var pb=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.5,0.18,32),crust); pb.position.y=0.09; pie.add(pb);
-  var pt=new THREE.Mesh(new THREE.SphereGeometry(0.55,32,12,0,Math.PI*2,0,Math.PI/2),crust); pt.scale.y=0.35; pt.position.y=0.18; pie.add(pt);
-  var plates=[]; for(var i=0;i<9;i++){ var P=buildPlate(i,false); var a=i/9*Math.PI*2; P.group.position.set(Math.cos(a)*1.75,0.93,Math.sin(a)*1.75); P.group.scale.setScalar(0.62); P.food.material.emissiveIntensity=0.25; scene.add(P.group); plates.push(P); }
-  var flames=[]; [[0.75,0.2],[-0.4,0.68],[-0.4,-0.68]].forEach(function(p){ var cd=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.4,12),new THREE.MeshStandardMaterial({color:0xfff4dc,roughness:.6})); cd.position.set(p[0],1.13,p[1]); scene.add(cd);
-   var fl=glowSprite(0xffc46a,0.35,1); fl.position.set(p[0],1.4,p[1]); scene.add(fl); var pl=new THREE.PointLight(0xffb060,2.5,4,2); pl.position.set(p[0],1.45,p[1]); scene.add(pl); flames.push({s:fl,l:pl,o:Math.random()*6}); });
-  var steam=[]; for(var k=0;k<40;k++){ var s=glowSprite(0xffffff,0.25,0); var a2=Math.floor(Math.random()*10); s.userData={a:a2,d:Math.random()}; scene.add(s); steam.push(s); }
+  // pièce montée du chef au centre
+  var big=new THREE.Group(); big.position.y=0.93; scene.add(big);
+  var icing=new THREE.MeshStandardMaterial({color:0xfff6ea,roughness:.4}), pink=new THREE.MeshStandardMaterial({color:0xf6c9d4,roughness:.5});
+  [[0.62,0.3,0],[0.46,0.28,0.3],[0.3,0.26,0.58]].forEach(function(r,j){ var m=new THREE.Mesh(new THREE.CylinderGeometry(r[0],r[0],r[1],48),j%2?pink:icing); m.position.y=r[2]+r[1]/2; big.add(m); var d=new THREE.Mesh(new THREE.TorusGeometry(r[0],0.035,10,48),j%2?icing:pink); d.rotation.x=Math.PI/2; d.position.y=r[2]+r[1]; big.add(d); });
+  var plates=[]; for(var i=0;i<9;i++){ var P=buildCake(i,{lit:true}); var a=i/9*Math.PI*2; P.group.position.set(Math.cos(a)*1.75,0.93,Math.sin(a)*1.75); P.group.rotation.y=-a-Math.PI/2; P.group.scale.setScalar(0.55); P.topper.material.emissiveIntensity=0.25; scene.add(P.group); plates.push(P); }
+  var flames=[]; [[0.12,0],[-0.06,0.1],[-0.06,-0.1]].forEach(function(p){ var cd=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.3,12),new THREE.MeshStandardMaterial({color:0xfff4dc,roughness:.6})); cd.position.set(p[0],1.92,p[1]); scene.add(cd);
+   var fl=glowSprite(0xffc46a,0.35,1); fl.position.set(p[0],2.14,p[1]); scene.add(fl); var pl=new THREE.PointLight(0xffb060,2.5,4,2); pl.position.set(p[0],2.2,p[1]); scene.add(pl); flames.push({s:fl,l:pl,o:Math.random()*6}); });
+  var steam=[]; for(var k=0;k<40;k++){ var s=glowSprite([0xffe7a0,0xffb0c8,0xb0e0ff][k%3],0.25,0); var a2=Math.floor(Math.random()*10); s.userData={a:a2,d:Math.random()}; scene.add(s); steam.push(s); }
   return { camDist:6.2, camHeight:3.4, target:new THREE.Vector3(0,1.0,0),
    update:function(t,dt){
-    plates.forEach(function(P,i){ var k=clamp01((t-i*0.15)/0.6); P.group.scale.setScalar(0.62*easeOutBack(Math.max(0.001,k))); P.group.rotation.y=t*0.2; });
+    plates.forEach(function(P,i){ var k=clamp01((t-i*0.15)/0.6); P.group.scale.setScalar(0.55*easeOutBack(Math.max(0.001,k))); P.flame.scale.setScalar(0.22*(1+0.15*Math.sin(t*20+i))); });
     flames.forEach(function(f){ var fk=1+0.12*Math.sin(t*19+f.o)+0.08*Math.sin(t*31+f.o); f.s.scale.setScalar(0.35*fk); f.l.intensity=2.5*fk; });
-    steam.forEach(function(s){ var u=s.userData, k=(t*0.35+u.d)%1, a=u.a/9*Math.PI*2, r=u.a===9?0:1.75; s.position.set(Math.cos(a)*r+Math.sin(t+u.d*9)*0.05,1.05+k*1.2,Math.sin(a)*r); s.material.opacity=(1-k)*0.35; s.scale.setScalar(0.2+k*0.4); });
+    steam.forEach(function(s){ var u=s.userData, k=(t*0.3+u.d)%1, a=u.a/9*Math.PI*2+t*0.3, r=u.a===9?0.5:1.75; s.position.set(Math.cos(a)*r,1.4+k*1.6,Math.sin(a)*r); s.material.opacity=Math.sin(k*Math.PI)*0.5; s.scale.setScalar(0.08+0.06*Math.sin(t*9+u.d*20)); });
    } };
  }
 };
