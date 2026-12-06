@@ -145,6 +145,13 @@ body.th-noel #victory{background:linear-gradient(180deg,#0f2a4a 0%,#1b4a6b 55%,#
 #victory.photo{background:#000!important}
 #selfie{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 #vCanvas{z-index:1}
+#victory.photo #vCanvas{top:auto;bottom:0;height:42%;-webkit-mask-image:linear-gradient(to top,#000 72%,transparent);mask-image:linear-gradient(to top,#000 72%,transparent)}
+.photoHint{position:absolute;top:calc(70px + env(safe-area-inset-top));left:20px;right:70px;z-index:3;color:#fff;text-shadow:0 1px 4px #000;font-size:15px;font-weight:600}
+.tip{display:flex;gap:12px;align-items:flex-start;background:#16374f;border:1px solid #e8b64c;border-radius:14px;padding:12px 14px;color:#e3eef4;font-size:14px;line-height:1.4}
+.tip svg{flex:0 0 26px;width:26px;height:26px;color:#ffd77a}
+.tip b{color:#ffd77a}
+.tip button{flex:0 0 auto;background:#e8b64c;color:#2b1a0c;font-weight:700;border-radius:10px;padding:6px 12px;margin-left:auto;align-self:center}
+.homeNote{text-align:center;font-size:13px;color:#b9cfdc;margin:-4px 0 0}
 .vText{z-index:2;max-height:64vh;overflow-y:auto;background:linear-gradient(0deg,rgba(5,14,22,.95) 0%,rgba(5,14,22,.8) 65%,rgba(5,14,22,0) 100%)!important;padding-top:40px!important}
 #vBoard{width:100%;max-width:420px;background:rgba(244,231,200,.95);color:#2b1a0c;border-radius:14px;padding:10px 14px;text-align:left}
 #vBoard .bTitle{font-family:Georgia,serif;font-weight:700;font-size:15px;color:#5a3b12;margin-bottom:4px}
@@ -249,6 +256,7 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
    <button class="level" data-level="normal"><b>Matelot</b><span>Normal · pour toute la famille</span></button>
    <button class="level" data-level="avance"><b>Capitaine</b><span>Avancé · énigmes corsées</span></button>
   </div>
+  <p class="homeNote">Avec son ! Désactive le mode silencieux de ton téléphone et monte le volume.</p>
  </div>
 </div>
 
@@ -258,6 +266,7 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
   <header><h2 id="hubTitle"></h2><div id="hubSub"></div></header>
   <div class="chart"><h3 id="chartTitle"></h3><div id="gems" class="gems"></div></div>
   <p id="hubMsg"></p>
+  <div id="soundTip" class="tip hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><div><b>Pour entendre les sons et la musique :</b> désactive le mode silencieux de ton téléphone (bouton sur le côté de l'iPhone) et monte le volume.</div><button id="soundTipOk">OK</button></div>
   <button id="btnScan" class="primary big">Scanner un code</button>
   <button id="btnDemo" class="ghost">Mode démo (sans code QR)</button>
  </div>
@@ -305,6 +314,7 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
   <div id="vBoard" class="hidden"></div>
   <div class="vBtns"><button id="vPhoto" class="primary">Photo souvenir</button><button id="vReplay" class="ghost">Nouvelle partie</button></div>
  </div>
+ <div id="photoHint" class="photoHint hidden">Placez-vous dans le haut de l'écran : la scène s'ajoute en bas de la photo.</div>
  <div id="photoBar" class="hidden"><button id="photoCancel" class="ghost" style="color:#fff;border-color:#fff">Annuler</button><button id="photoShot" class="shutter" aria-label="Prendre la photo"></button><span style="width:80px"></span></div>
 </div>
 
@@ -313,9 +323,9 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
 <button id="muteBtn" class="round mute" aria-label="Couper ou remettre le son"></button>
 <div id="photoView" class="modal hidden"><div class="card">
  <img id="photoImg" alt="Photo souvenir">
- <p style="margin:0;font-size:14px;color:#6a5230">Sur iPhone, tu peux aussi maintenir le doigt sur la photo pour l'enregistrer.</p>
- <button id="photoShare" class="primary">Partager</button>
- <a id="photoSave" class="btn secondary" download="souvenir-chalet.jpg">Enregistrer</a>
+ <p style="margin:0;font-size:14px;color:#5a3b12"><b>La photo reste seulement sur ton téléphone</b> : elle n'est envoyée nulle part. Pour la garder, touche « Enregistrer dans mes photos », puis « Enregistrer l'image ». Tu peux aussi maintenir le doigt sur la photo.</p>
+ <button id="photoShare" class="primary">Enregistrer dans mes photos ou partager</button>
+ <a id="photoSave" class="btn secondary" download="souvenir-chalet.jpg">Télécharger le fichier</a>
  <button id="photoAgain" class="ghost" style="color:#5a3b12;border-color:#d7bf8a">Reprendre la photo</button>
 </div></div>
 
@@ -11537,6 +11547,8 @@ function renderHub(){
   d.innerHTML=slotIcon(st,on,false)+'<span>'+(on?(TH.short?TH.short[st.idx]:itemName(st).replace(/^\S+ /,'')):'?')+'</span>';
   g.appendChild(d);
  });
+ var tipSeen=false; try{ tipSeen=localStorage.getItem('chasseSoundTip')==='1'; }catch(e){}
+ $('soundTip').classList.toggle('hidden',tipSeen);
  var n=S.found.length;
  $('hubMsg').textContent = n===0 ? TH.hubEmpty : (n<9 ? TH.hubProgress(n) : TH.hubDone);
 }
@@ -11726,19 +11738,19 @@ function openRiddle(){
  $('rHint').textContent='Indice : '+fill(R.hint); $('rHint').classList.add('hidden');
  var box=$('rChoices'); box.innerHTML=''; var tries=0;
  var shown=shuffle(R.choices.map(function(c,i){return {c:c,i:i};}));
- var spoken=fill(R.q)+' … Les choix sont : '+shown.map(function(o){ return o.c; }).join(' ; ')+'.';
- $('rSpeak').onclick=function(){ speak(spoken); };
- if(S.level==='debutant'&&!SFX.isMuted()) setTimeout(function(){ speak(spoken); },350);
+ var spoken=[fill(R.q),'Les choix sont :'].concat(shown.map(function(o,i){ return (i===shown.length-1?'ou ':'')+o.c+(i===shown.length-1?' ?':','); }));
+ $('rSpeak').onclick=function(){ speak(spoken,'riddle'); };
+ if(S.level==='debutant'&&!SFX.isMuted()) setTimeout(function(){ speak(spoken,'riddle'); },350);
  SFX.play('tap');
  shown.forEach(function(o){
   var b=document.createElement('button'); b.className='choice'; b.textContent=o.c;
   b.addEventListener('click',function(){
    if(o.i===R.a){ b.classList.add('good'); $('rFeedback').textContent=''; stopSpeak(); SFX.play('good'); if(navigator.vibrate) navigator.vibrate(40);
-    if(!SFX.isMuted()){ var said=TH.say?TH.say(itemName(st)):'Bravo !'; setTimeout(function(){ speak(said); },450); }
+    if(!SFX.isMuted()){ var said=TH.say?TH.say(itemName(st)):'Bravo !'; setTimeout(function(){ speak(said,'cheer'); },450); }
     setTimeout(function(){ $('riddle').classList.add('hidden'); collect(); },700); }
    else { tries++; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); b.disabled=true;
     $('rFeedback').textContent=tries===1?'Pas tout à fait… Voici un indice.':'Essaie encore !'; $('rHint').classList.remove('hidden'); SFX.play('bad');
-    if(S.level==='debutant'&&!SFX.isMuted()) speak((tries===1?'Pas tout à fait. ':'Essaie encore. ')+'Indice : '+fill(R.hint));
+    if(S.level==='debutant'&&!SFX.isMuted()) speak([(tries===1?'Oh, pas tout à fait…':'Essaie encore !'),'Petit indice : '+fill(R.hint)],'hint');
     if(navigator.vibrate) navigator.vibrate([40,40,40]); }
   });
   box.appendChild(b);
@@ -11761,7 +11773,7 @@ function showSuccess(st){
  var n=S.found.length; $('sText').textContent=TH.successText(n);
  $('sNext').textContent=n<9?'Continuer la chasse':TH.lastBtn;
  $('success').classList.remove('hidden');
- if(S.level==='debutant'&&!SFX.isMuted()){ var txt=$('sText').textContent; setTimeout(function(){ if(!window.speechSynthesis||!window.speechSynthesis.speaking) speak(txt); },400); }
+ if(S.level==='debutant'&&!SFX.isMuted()){ var txt=$('sText').textContent; setTimeout(function(){ if(!window.speechSynthesis||!window.speechSynthesis.speaking) speak(txt,'info'); },400); }
 }
 $('sNext').addEventListener('click',function(){
  $('success').classList.add('hidden');
@@ -11787,9 +11799,9 @@ function startVictory(){
  V.cur=V.scenes[TH.key];
  vResize(); V.running=true; V.t0=performance.now(); V.last=V.t0; requestAnimationFrame(vLoop);
  SFX.play('victory'); renderBoard();
- if(!SFX.isMuted()) setTimeout(function(){ speak(TH.victoryTitle+' Bravo '+S.team+' !'); },1400);
+ if(!SFX.isMuted()) setTimeout(function(){ speak([TH.victoryTitle,'Bravo '+S.team+' ! Vous avez réussi !'],'victory'); },1400);
 }
-function vResize(){ var w=window.innerWidth,h=window.innerHeight; V.renderer.setSize(w,h,false); V.camera.aspect=w/h; V.camera.fov=w<h?60:45; V.camera.updateProjectionMatrix(); }
+function vResize(){ var cv=$('vCanvas'), w=cv.clientWidth||window.innerWidth, h=cv.clientHeight||window.innerHeight; V.renderer.setSize(w,h,false); V.camera.aspect=w/h; V.camera.fov=w<h?60:(V.photo?38:45); V.camera.updateProjectionMatrix(); }
 function vLoop(now){
  if(!V.running) return; requestAnimationFrame(vLoop);
  var t=(now-V.t0)/1000, dt=Math.min(.05,(now-V.last)/1000); V.last=now;
@@ -11871,10 +11883,20 @@ var SFX=(function(){
    ===================================================================== */
 var TTS={ok:'speechSynthesis' in window, voice:null};
 function pickVoice(){ if(!TTS.ok) return; var vs=window.speechSynthesis.getVoices()||[];
- TTS.voice=vs.filter(function(v){ return /fr[-_]CA/i.test(v.lang); })[0]||vs.filter(function(v){ return /^fr/i.test(v.lang); })[0]||null; }
+ // on préfère les voix de meilleure qualité (« améliorée », « premium », « neural ») quand le téléphone en a une
+ var good=/enhanced|premium|am[ée]lior|neural|natural|siri/i;
+ var ca=vs.filter(function(v){ return /fr[-_]CA/i.test(v.lang); }), fr=vs.filter(function(v){ return /^fr/i.test(v.lang); });
+ TTS.voice=ca.filter(function(v){ return good.test(v.name); })[0]||ca[0]||fr.filter(function(v){ return good.test(v.name); })[0]||fr[0]||null; }
 if(TTS.ok){ pickVoice(); try{ window.speechSynthesis.onvoiceschanged=pickVoice; }catch(e){} }
-function speak(text){
- if(!TTS.ok) return; try{ window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang=TTS.voice?TTS.voice.lang:'fr-CA'; if(TTS.voice) u.voice=TTS.voice; u.rate=0.95; u.pitch=1.05; window.speechSynthesis.speak(u); }catch(e){}
+// Ton de la narratrice selon le moment : énigme posée, encouragement, félicitations, victoire
+var TONES={riddle:{rate:0.93,pitch:1.12}, info:{rate:1.0,pitch:1.1}, hint:{rate:0.95,pitch:1.05}, cheer:{rate:1.06,pitch:1.32}, victory:{rate:1.0,pitch:1.38}};
+function speak(parts,kind){
+ if(!TTS.ok) return; var tn=TONES[kind]||TONES.info; if(typeof parts==='string') parts=[parts];
+ try{ window.speechSynthesis.cancel();
+  parts.forEach(function(text,i){ var u=new SpeechSynthesisUtterance(text); u.lang=TTS.voice?TTS.voice.lang:'fr-CA'; if(TTS.voice) u.voice=TTS.voice;
+   // la question monte un peu, les choix sont dits plus posément
+   u.rate=tn.rate-(kind==='riddle'&&i>0?0.04:0); u.pitch=tn.pitch+(kind==='riddle'&&i===0?0.06:0); window.speechSynthesis.speak(u); });
+ }catch(e){}
 }
 function stopSpeak(){ if(TTS.ok){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
 
@@ -11926,7 +11948,7 @@ function ownerStats(){
    ===================================================================== */
 var PH={stream:null, blob:null, url:null};
 function startPhoto(){
- SFX.play('tap'); var vic=$('victory'); vic.classList.add('photo'); $('vText').classList.add('hidden'); $('photoBar').classList.remove('hidden');
+ SFX.play('tap'); var vic=$('victory'); vic.classList.add('photo'); V.photo=true; vResize(); $('vText').classList.add('hidden'); $('photoBar').classList.remove('hidden'); $('photoHint').classList.remove('hidden');
  var vid=$('selfie');
  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
   navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}}}).then(function(s){ PH.stream=s; vid.srcObject=s; vid.classList.remove('hidden'); vid.play().catch(function(){}); })
@@ -11934,21 +11956,25 @@ function startPhoto(){
  }
 }
 function stopPhotoCam(){ if(PH.stream){ PH.stream.getTracks().forEach(function(t){t.stop();}); PH.stream=null; } var v=$('selfie'); v.srcObject=null; v.classList.add('hidden'); }
-function endPhoto(){ stopPhotoCam(); $('victory').classList.remove('photo'); $('photoBar').classList.add('hidden'); $('vText').classList.remove('hidden'); }
+function endPhoto(){ stopPhotoCam(); $('victory').classList.remove('photo'); V.photo=false; if(V.renderer) vResize(); $('photoBar').classList.add('hidden'); $('photoHint').classList.add('hidden'); $('vText').classList.remove('hidden'); }
 function capturePhoto(){
  SFX.play('shutter'); var fl=$('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
  var W=window.innerWidth, H=window.innerHeight, k=Math.min(3,1600/Math.max(W,H)), c=document.createElement('canvas'); c.width=Math.round(W*k); c.height=Math.round(H*k); var x=c.getContext('2d');
  var v=$('selfie');
  if(PH.stream&&v.videoWidth){ var s=Math.max(c.width/v.videoWidth,c.height/v.videoHeight), dw=v.videoWidth*s, dh=v.videoHeight*s; x.save(); x.translate(c.width,0); x.scale(-1,1); x.drawImage(v,(c.width-dw)/2,(c.height-dh)/2,dw,dh); x.restore(); }
  else { var g=x.createLinearGradient(0,0,0,c.height); var bg=TH.photoBg||['#24597a','#0b1d2a']; g.addColorStop(0,bg[0]); g.addColorStop(1,bg[1]); x.fillStyle=g; x.fillRect(0,0,c.width,c.height); }
- V.renderer.render(V.cur.scene,V.camera); x.drawImage($('vCanvas'),0,0,c.width,c.height);
- var bh=c.height*0.2, gr=x.createLinearGradient(0,c.height-bh*1.4,0,c.height); gr.addColorStop(0,'rgba(5,14,22,0)'); gr.addColorStop(1,'rgba(5,14,22,.92)'); x.fillStyle=gr; x.fillRect(0,c.height-bh*1.4,c.width,bh*1.4);
+ var cv=$('vCanvas'), sh=Math.round(c.height*cv.clientHeight/H), sy=c.height-sh;
+ V.renderer.render(V.cur.scene,V.camera);
+ var tmp=document.createElement('canvas'); tmp.width=c.width; tmp.height=sh; var tx=tmp.getContext('2d'); tx.drawImage(cv,0,0,c.width,sh);
+ tx.globalCompositeOperation='destination-in'; var fade=tx.createLinearGradient(0,0,0,sh); fade.addColorStop(0,'rgba(0,0,0,0)'); fade.addColorStop(0.28,'rgba(0,0,0,1)'); fade.addColorStop(1,'rgba(0,0,0,1)'); tx.fillStyle=fade; tx.fillRect(0,0,c.width,sh);
+ x.drawImage(tmp,0,sy);
+ var bh=c.height*0.17, gr=x.createLinearGradient(0,0,0,bh*1.3); gr.addColorStop(0,'rgba(5,14,22,.88)'); gr.addColorStop(1,'rgba(5,14,22,0)'); x.fillStyle=gr; x.fillRect(0,0,c.width,bh*1.3);
  x.textAlign='center'; var u=c.width/100;
- x.fillStyle='#ffd77a'; x.font='bold '+(u*7.5)+'px Georgia, serif'; x.fillText(TH.victoryTitle,c.width/2,c.height-bh*0.6);
+ x.fillStyle='#ffd77a'; x.font='bold '+(u*7)+'px Georgia, serif'; x.fillText(TH.victoryTitle,c.width/2,bh*0.42);
  x.fillStyle='#ffffff'; x.font=(u*4)+'px -apple-system, Segoe UI, Roboto, sans-serif';
  var d=new Date(); var ds=d.toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'});
- x.fillText(S.team+' · '+TH.label+' · '+ds,c.width/2,c.height-bh*0.33);
- x.fillStyle='#b9cfdc'; x.font=(u*3.2)+'px -apple-system, Segoe UI, Roboto, sans-serif'; x.fillText('Chasse au trésor du chalet · L’Isle-aux-Coudres',c.width/2,c.height-bh*0.11);
+ x.fillText(S.team+' · '+TH.label+' · '+ds,c.width/2,bh*0.68);
+ x.fillStyle='#d9e6ee'; x.font=(u*3.2)+'px -apple-system, Segoe UI, Roboto, sans-serif'; x.fillText('Chasse au trésor du chalet · L’Isle-aux-Coudres',c.width/2,bh*0.9);
  c.toBlob(function(b){ PH.blob=b; if(PH.url) URL.revokeObjectURL(PH.url); PH.url=URL.createObjectURL(b); $('photoImg').src=PH.url; $('photoSave').href=PH.url;
   var f=new File([b],'souvenir-chalet.jpg',{type:'image/jpeg'}); $('photoShare').classList.toggle('hidden',!(navigator.canShare&&navigator.canShare({files:[f]})));
   $('photoView').classList.remove('hidden'); },'image/jpeg',0.9);
@@ -11963,6 +11989,7 @@ renderMute();
 $('muteBtn').addEventListener('click',function(){ SFX.toggle(); renderMute(); });
 document.addEventListener('pointerdown',function(){ SFX.unlock(); if(S) SFX.music(TH.mood); },{once:true});
 $('vPhoto').addEventListener('click',startPhoto);
+$('soundTipOk').addEventListener('click',function(){ try{ localStorage.setItem('chasseSoundTip','1'); }catch(e){} $('soundTip').classList.add('hidden'); SFX.unlock(); SFX.play('good'); });
 $('photoCancel').addEventListener('click',endPhoto);
 $('photoShot').addEventListener('click',capturePhoto);
 $('photoShare').addEventListener('click',sharePhoto);
