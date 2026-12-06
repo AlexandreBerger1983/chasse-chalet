@@ -234,7 +234,6 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
  <h3 id="sTitle"></h3>
  <p id="sText" style="margin:0"></p>
  <div id="sFact" class="fact hidden"></div>
- <a id="sVideo" class="btn secondary" target="_blank" rel="noopener">Voir la vidéo de cet endroit</a>
  <button id="sNext" class="primary"></button>
 </div></div>
 
@@ -11442,7 +11441,7 @@ function showSuccess(st){
  if(F){ $('sFact').innerHTML='<div><b>Le savais-tu ?</b> '+F.fact+'</div><div><b>À faire pendant ton séjour :</b> '+F.todo+'</div>'; $('sFact').classList.remove('hidden'); } else $('sFact').classList.add('hidden');
  $('sTitle').textContent=TH.successTitle(itemName(st));
  var n=S.found.length; $('sText').textContent=TH.successText(n);
- $('sVideo').href=st.url; $('sNext').textContent=n<9?'Continuer la chasse':TH.lastBtn;
+ $('sNext').textContent=n<9?'Continuer la chasse':TH.lastBtn;
  $('success').classList.remove('hidden');
 }
 $('sNext').addEventListener('click',function(){
