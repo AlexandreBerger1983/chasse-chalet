@@ -164,6 +164,24 @@ body.th-noel #victory{background:linear-gradient(180deg,#0f2a4a 0%,#1b4a6b 55%,#
 .slot.new>div{animation:slotNew 1.4s ease-out}
 @keyframes slotNew{0%{transform:scale(.3);filter:brightness(3) drop-shadow(0 0 18px #fff)}50%{transform:scale(1.25)}100%{transform:none}}
 .brand{text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#e8b64c;font-weight:700;margin:0 0 -8px}
+.hof{background:linear-gradient(180deg,#f8eed6,#ead7ab);color:#2b1a0c;border-radius:18px;padding:16px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-top:6px}
+.hof h3{text-align:center;font-size:19px;color:#5a3b12;margin-bottom:10px}
+.hofThemes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.hofThemes button{width:40px;height:40px;border-radius:50%;padding:0;background:transparent;opacity:.45;transition:opacity .2s,transform .2s}
+.hofThemes button svg{width:40px;height:40px}
+.hofThemes button.sel{opacity:1;transform:scale(1.12)}
+.hofLevels{display:flex;gap:6px;justify-content:center;margin:10px 0 8px}
+.hofLevels button{padding:6px 12px;border-radius:20px;background:#fffaf0;border:2px solid #d7bf8a;color:#5a3b12;font-size:13px;font-weight:600}
+.hofLevels button.sel{background:#e8b64c;border-color:#b8913b;color:#2b1a0c}
+.hofSub{text-align:center;font-size:13px;color:#7a5f36;margin:0 0 6px}
+#hofList{list-style:none;margin:0;padding:0}
+#hofList li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:8px;font-size:14.5px}
+#hofList li:nth-child(odd){background:rgba(255,255,255,.45)}
+#hofList li .r{font-family:Georgia,serif;font-weight:700;color:#8a5a14}
+#hofList li:nth-child(1) .r{color:#c99a1c} #hofList li .d{display:block;font-size:11.5px;color:#7a5f36}
+#hofList li .t{font-variant-numeric:tabular-nums;font-weight:700}
+#hofList li.muted{display:block;text-align:center;color:#7a5f36;font-style:italic;background:none}
+.ver{text-align:center;font-size:11.5px;color:#7f9aab;margin:0}
 .homeNote{text-align:center;font-size:13px;color:#b9cfdc;margin:-4px 0 0}
 .vText{z-index:2;max-height:64vh;overflow-y:auto;background:linear-gradient(0deg,rgba(5,14,22,.95) 0%,rgba(5,14,22,.8) 65%,rgba(5,14,22,0) 100%)!important;padding-top:40px!important}
 #vBoard{width:100%;max-width:420px;background:rgba(244,231,200,.95);color:#2b1a0c;border-radius:14px;padding:10px 14px;text-align:left}
@@ -271,6 +289,13 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
    <button class="level" data-level="avance"><b>Capitaine</b><span>Avancé · énigmes corsées</span></button>
   </div>
   <p class="homeNote">Avec son ! Désactive le mode silencieux de ton téléphone et monte le volume.</p>
+  <section class="hof">
+   <h3>Tableau d'honneur du Chalet Brio</h3>
+   <div id="hofThemes" class="hofThemes"></div>
+   <div id="hofLevels" class="hofLevels"></div>
+   <ol id="hofList"></ol>
+  </section>
+  <p class="ver">Chasse au trésor du Chalet Brio · version 1.9</p>
  </div>
 </div>
 
@@ -12382,6 +12407,35 @@ function capturePhoto(){
 }
 function sharePhoto(){ if(!PH.blob) return; var f=new File([PH.blob],'souvenir-chalet.jpg',{type:'image/jpeg'}); navigator.share({files:[f],title:TH.victoryTitle,text:'Chasse au trésor du Chalet Brio · L’Isle-aux-Coudres'}).catch(function(){}); }
 
+/* ----- tableau d'honneur (page d'accueil) ----- */
+var HOF={theme:null, level:'normal', cache:{}};
+function renderHof(){
+ if(!HOF.theme) HOF.theme=pickedTheme;
+ var tb=$('hofThemes'); tb.innerHTML='';
+ THEME_ORDER.forEach(function(k){ var b=document.createElement('button'); b.className=k===HOF.theme?'sel':''; b.setAttribute('aria-label',THEMES[k].label); b.innerHTML='<svg><use href="#'+THEMES[k].icon+'"/></svg>';
+  b.addEventListener('click',function(){ HOF.theme=k; renderHof(); }); tb.appendChild(b); });
+ var lb=$('hofLevels'); lb.innerHTML='';
+ [['debutant','Mousse'],['normal','Matelot'],['avance','Capitaine']].forEach(function(l){ var b=document.createElement('button'); b.textContent=l[1]; b.className=l[0]===HOF.level?'sel':'';
+  b.addEventListener('click',function(){ HOF.level=l[0]; renderHof(); }); lb.appendChild(b); });
+ var list=$('hofList'); var key=HOF.theme+'|'+HOF.level, c=HOF.cache[key];
+ function show(rows){
+  list.innerHTML='';
+  var sub=document.createElement('li'); sub.className='muted'; sub.textContent=THEMES[HOF.theme].label+' · niveau '+LEVEL_NAMES[HOF.level].replace(/ \(.*\)/,''); list.appendChild(sub);
+  if(rows===null){ var e=document.createElement('li'); e.className='muted'; e.textContent='Classement non disponible pour le moment (connexion ?).'; list.appendChild(e); return; }
+  if(!rows.length){ var e2=document.createElement('li'); e2.className='muted'; e2.textContent='Aucune équipe encore. Sois la première au tableau !'; list.appendChild(e2); return; }
+  rows.forEach(function(r,i){ var li=document.createElement('li');
+   var a=document.createElement('span'); a.className='r'; a.textContent=(i+1)+'.';
+   var b=document.createElement('span'); b.textContent=r.team; var d=document.createElement('span'); d.className='d'; d.textContent=new Date(r.created_at).toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'}); b.appendChild(d);
+   var t=document.createElement('span'); t.className='t'; t.textContent=fmtDur(r.duration_s);
+   li.appendChild(a); li.appendChild(b); li.appendChild(t); list.appendChild(li); });
+ }
+ if(c&&Date.now()-c.at<60000){ show(c.rows); return; }
+ list.innerHTML='<li class="muted">Chargement…</li>';
+ var q='/rest/v1/scores?select=team,duration_s,created_at&theme=eq.'+encodeURIComponent(HOF.theme)+'&level=eq.'+encodeURIComponent(HOF.level)+'&order=duration_s.asc,created_at.asc&limit=10';
+ sbFetch(q).then(function(r){ HOF.cache[key]={at:Date.now(),rows:r.data||[]}; if(HOF.theme+'|'+HOF.level===key) show(r.data||[]); })
+ .catch(function(){ if(HOF.theme+'|'+HOF.level===key) show(null); });
+}
+
 /* ----- branchements : son, photo ----- */
 var SPK_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 var SPK_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
@@ -12401,6 +12455,7 @@ $('photoAgain').addEventListener('click',function(){ $('photoView').classList.ad
 $('photoView').addEventListener('click',function(e){ if(e.target===this) this.classList.add('hidden'); });
 
 /* ----- démarrage ----- */
+var _renderHome=renderHome; renderHome=function(){ _renderHome(); HOF.theme=pickedTheme; renderHof(); };
 S=load();
 if(S&&S.found){ pickedTheme=THEMES[S.theme]?S.theme:DEFAULT_THEME; applyTheme(pickedTheme); renderHome(); if(S.found.length>=9) startVictory(); else { renderHub(); show('hub'); } }
 else renderHome();
