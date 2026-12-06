@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1d2a">
-<title>Chasse au trésor du chalet</title>
+<title>Chasse au trésor du Chalet Brio</title>
 <style>
 
 :root{--navy:#0b1d2a;--navy2:#12324a;--sea:#1b4f6e;--parch:#f4e7c8;--ink:#2b1a0c;--gold:#e8b64c;--gold2:#ffd77a;--red:#c8453a;--green:#3fa86b}
@@ -153,6 +153,17 @@ body.th-noel #victory{background:linear-gradient(180deg,#0f2a4a 0%,#1b4a6b 55%,#
 .tip button{flex:0 0 auto;background:#e8b64c;color:#2b1a0c;font-weight:700;border-radius:10px;padding:6px 12px;margin-left:auto;align-self:center}
 .warn{background:#fde9c8;border:2px solid #e0a03a;border-radius:12px;padding:10px 12px;font-size:14px;color:#5a3b12;line-height:1.4}
 .vNote{font-size:12.5px;color:#d9e6ee;margin:0}
+.screen.active{animation:scrIn .5s ease-out}
+@keyframes scrIn{from{opacity:0}}
+#sIcon>div{animation:iconPop .8s cubic-bezier(.2,1.7,.4,1)}
+@keyframes iconPop{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:none}}
+#sIcon{position:relative}
+#sIcon>div{position:relative;z-index:1}
+#sIcon::before{content:"";position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:repeating-conic-gradient(rgba(255,215,122,.55) 0 8deg,transparent 8deg 22deg);-webkit-mask-image:radial-gradient(circle,#000 25%,transparent 70%);mask-image:radial-gradient(circle,#000 25%,transparent 70%);animation:spinRays 6s linear infinite;pointer-events:none}
+@keyframes spinRays{to{transform:rotate(360deg)}}
+.slot.new>div{animation:slotNew 1.4s ease-out}
+@keyframes slotNew{0%{transform:scale(.3);filter:brightness(3) drop-shadow(0 0 18px #fff)}50%{transform:scale(1.25)}100%{transform:none}}
+.brand{text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#e8b64c;font-weight:700;margin:0 0 -8px}
 .homeNote{text-align:center;font-size:13px;color:#b9cfdc;margin:-4px 0 0}
 .vText{z-index:2;max-height:64vh;overflow-y:auto;background:linear-gradient(0deg,rgba(5,14,22,.95) 0%,rgba(5,14,22,.8) 65%,rgba(5,14,22,0) 100%)!important;padding-top:40px!important}
 #vBoard{width:100%;max-width:420px;background:rgba(244,231,200,.95);color:#2b1a0c;border-radius:14px;padding:10px 14px;text-align:left}
@@ -247,6 +258,7 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
 <div id="home" class="screen active sea-bg">
  <div class="wrap">
   <svg class="crest"><use id="crestUse" href="#i-phare"/></svg>
+  <p class="brand">Chalet Brio · L'Isle-aux-Coudres</p>
   <h1 id="homeTitle"></h1>
   <p class="lead" id="homeLead"></p>
   <p class="sectionLabel">Aventure</p>
@@ -10577,6 +10589,106 @@ function updateSparks(arr,t,alpha,rMul){
 }
 
 /* =====================================================================
+   EFFETS SPÉCIAUX : portail magique, tourbillon, explosion d'étincelles,
+   onde de choc, rayons de lumière, poussière lumineuse, feux d'artifice
+   ===================================================================== */
+var raysTex=null;
+function getRaysTex(){
+ if(raysTex) return raysTex;
+ var c=document.createElement('canvas'); c.width=c.height=256; var x=c.getContext('2d'); x.translate(128,128);
+ for(var i=0;i<18;i++){ x.save(); x.rotate(i/18*Math.PI*2+(i%2)*0.08); var w=i%2?5:9, L=i%3?100:124;
+  var g=x.createLinearGradient(0,0,0,-L); g.addColorStop(0,'rgba(255,255,255,.95)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g;
+  x.beginPath(); x.moveTo(-w,0); x.lineTo(0,-L); x.lineTo(w,0); x.closePath(); x.fill(); x.restore(); }
+ var rg=x.createRadialGradient(0,0,0,0,0,128); rg.addColorStop(0,'rgba(255,255,255,1)'); rg.addColorStop(0.15,'rgba(255,255,255,.6)'); rg.addColorStop(0.4,'rgba(255,255,255,0)');
+ x.fillStyle=rg; x.fillRect(-128,-128,256,256);
+ raysTex=new THREE.CanvasTexture(c); raysTex.colorSpace=THREE.SRGBColorSpace; return raysTex;
+}
+var FX={parts:[], pool:[], fxs:[]};
+function fxSprite(parent){ var s=FX.pool.pop(); if(!s) s=glowSprite(0xffffff,0.1,1); parent.add(s); s.visible=true; return s; }
+function fxSpawn(parent,o){
+ var s=fxSprite(parent); s.material.color.set(o.color); s.position.copy(o.pos); s.scale.setScalar(o.size); s.material.opacity=o.alpha||1; s.material.rotation=0;
+ FX.parts.push({s:s,parent:parent,v:o.vel?o.vel.clone():new THREE.Vector3(),g:o.g||0,life:o.life,age:0,size:o.size,grow:o.grow||0,drag:o.drag||0.97,a0:o.alpha||1,swirl:o.swirl||0,tw:o.twinkle||0});
+}
+function fxEffect(obj,life,update,parent){ parent.add(obj); FX.fxs.push({o:obj,parent:parent,life:life,age:0,update:update}); }
+function fxUpdate(dt){
+ FX.parts=FX.parts.filter(function(p){
+  p.age+=dt; var k=p.age/p.life; if(k>=1){ p.parent.remove(p.s); FX.pool.push(p.s); return false; }
+  p.v.multiplyScalar(Math.pow(p.drag,dt*60)); p.v.y-=p.g*dt;
+  if(p.swirl){ var x=p.s.position.x, z=p.s.position.z, a=p.swirl*dt; p.s.position.x=x*Math.cos(a)-z*Math.sin(a); p.s.position.z=x*Math.sin(a)+z*Math.cos(a); }
+  p.s.position.addScaledVector(p.v,dt);
+  var tw=p.tw?(0.6+0.4*Math.sin(p.age*p.tw)):1;
+  p.s.material.opacity=p.a0*(1-k*k)*tw; p.s.scale.setScalar(p.size*(1+p.grow*k));
+  return true; });
+ FX.fxs=FX.fxs.filter(function(f){ f.age+=dt; var k=f.age/f.life; if(k>=1){ f.parent.remove(f.o); return false; } f.update(k,f.o,dt); return true; });
+}
+function fxClear(){ FX.parts.forEach(function(p){ p.parent.remove(p.s); FX.pool.push(p.s); }); FX.parts=[]; FX.fxs.forEach(function(f){ f.parent.remove(f.o); }); FX.fxs=[]; }
+function mixCol(a,b,t){ return new THREE.Color(a).lerp(new THREE.Color(b),t); }
+
+/* Portail qui s'ouvre sur le code QR (dans le plan du code) */
+function fxPortal(anchor,color){
+ [0,0.18,0.36].forEach(function(delay,i){
+  var ring=new THREE.Mesh(new THREE.RingGeometry(0.3,0.34+i*0.02,64),new THREE.MeshBasicMaterial({color:mixCol(color,0xffffff,i*0.3),transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,toneMapped:false}));
+  ring.position.z=0.01;
+  fxEffect(ring,1.3,function(k,o){ var kk=clamp01((k*1.3-delay)/0.9); o.scale.setScalar(0.1+2.6*easeOutCubic(kk)); o.material.opacity=kk>0?(1-kk)*0.95:0; o.rotation.z+=0.03; },anchor);
+ });
+ var rays=new THREE.Sprite(new THREE.SpriteMaterial({map:getRaysTex(),color:mixCol(color,0xffffff,0.35),transparent:true,depthWrite:false,opacity:0}));
+ rays.position.z=0.05;
+ fxEffect(rays,1.6,function(k,o){ o.material.opacity=Math.sin(k*Math.PI)*0.95; o.scale.setScalar(0.3+2.4*easeOutCubic(k)); o.material.rotation+=0.02; },anchor);
+ var flash=glowSprite(0xffffff,0.2,0); flash.position.z=0.08;
+ fxEffect(flash,0.7,function(k,o){ o.material.opacity=k<0.2?k/0.2:(1-k)/0.8; o.scale.setScalar(0.3+2.2*k); },anchor);
+}
+/* Tourbillon d'étincelles qui monte autour de l'objet */
+function fxVortex(content,color,n){
+ for(var i=0;i<(n||3);i++){ var a=Math.random()*Math.PI*2, r=0.55+Math.random()*0.25;
+  fxSpawn(content,{color:mixCol(color,i%2?0xffffff:0xffd77a,Math.random()*0.5),pos:new THREE.Vector3(Math.cos(a)*r,0.05,Math.sin(a)*r),vel:new THREE.Vector3(0,0.9+Math.random()*0.8,0),size:0.08+Math.random()*0.08,life:1.1+Math.random()*0.5,drag:0.995,swirl:3.2,twinkle:18}); }
+}
+/* Explosion d'étincelles + onde de choc + jet d'étoiles vers le ciel */
+function fxBurst(content,color,y){
+ var c=new THREE.Vector3(0,y||0.9,0);
+ for(var i=0;i<80;i++){ var th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1), sp=1.4+Math.random()*1.8;
+  var col=[color,0xffd77a,0xffffff][i%3];
+  fxSpawn(content,{color:col,pos:c,vel:new THREE.Vector3(Math.sin(ph)*Math.cos(th)*sp,Math.cos(ph)*sp*0.8+0.6,Math.sin(ph)*Math.sin(th)*sp),g:1.8,size:0.05+Math.random()*0.07,life:0.9+Math.random()*0.8,drag:0.96,twinkle:22}); }
+ for(var j=0;j<24;j++){ fxSpawn(content,{color:j%2?0xffffff:color,pos:c.clone().add(new THREE.Vector3((Math.random()-.5)*0.3,0,(Math.random()-.5)*0.3)),vel:new THREE.Vector3((Math.random()-.5)*0.4,3+Math.random()*2.5,(Math.random()-.5)*0.4),size:0.07,life:1.0+Math.random()*0.5,drag:0.985,grow:-0.5}); }
+ var ring=new THREE.Mesh(new THREE.RingGeometry(0.45,0.52,64),new THREE.MeshBasicMaterial({color:mixCol(color,0xffffff,0.4),transparent:true,opacity:0.9,side:THREE.DoubleSide,depthWrite:false,toneMapped:false}));
+ ring.rotation.x=-Math.PI/2; ring.position.y=0.05;
+ fxEffect(ring,0.9,function(k,o){ o.scale.setScalar(0.3+3.2*easeOutCubic(k)); o.material.opacity=(1-k)*0.9; },content);
+ var rays=new THREE.Sprite(new THREE.SpriteMaterial({map:getRaysTex(),color:mixCol(color,0xffffff,0.5),transparent:true,depthWrite:false,opacity:0}));
+ rays.position.copy(c);
+ fxEffect(rays,1.2,function(k,o){ o.material.opacity=Math.sin(k*Math.PI); o.scale.setScalar(0.5+3*easeOutCubic(k)); o.material.rotation-=0.03; },content);
+}
+/* Poussière lumineuse qui flotte autour de l'objet en attendant la réponse */
+function fxMotes(content,color){
+ var a=Math.random()*Math.PI*2, r=0.3+Math.random()*0.7;
+ fxSpawn(content,{color:mixCol(color,0xfff3c0,0.6),pos:new THREE.Vector3(Math.cos(a)*r,0.1+Math.random()*1.2,Math.sin(a)*r),vel:new THREE.Vector3(0,0.12+Math.random()*0.12,0),size:0.05+Math.random()*0.05,life:2+Math.random(),drag:1,twinkle:6,alpha:0.9});
+}
+
+/* Feux d'artifice pour les scènes de victoire */
+function makeFireworks(scene,colors,opt){
+ opt=opt||{}; var rockets=[], parts=[], pool=[], rad=opt.rad||4.5, peak=(opt.peak||6.5)*0.78, grav=opt.g||2.2, y0=opt.y0||0.5, next=0.4, burstN=opt.n||60;
+ function sp(){ var s=pool.pop(); if(!s){ s=glowSprite(0xffffff,0.15,1); s.material.fog=false; scene.add(s); } s.visible=true; return s; }
+ function free(s){ s.visible=false; pool.push(s); }
+ function launch(){ var a=Math.random()*Math.PI*2, d=1.5+Math.random()*(rad-1.5);
+  rockets.push({s:sp(),x:Math.cos(a)*d,z:Math.sin(a)*d,y:y0,vy:opt.slow?2.2:6+Math.random()*2,top:peak*(0.75+Math.random()*0.35),col:new THREE.Color(colors[Math.floor(Math.random()*colors.length)])}); }
+ function explode(r){
+  var big=sp(); big.material.color.copy(r.col).lerp(new THREE.Color(0xffffff),0.5); big.position.set(r.x,r.y,r.z); parts.push({s:big,v:new THREE.Vector3(),life:0.5,age:0,size:3.2,big:true});
+  var two=Math.random()<0.35?new THREE.Color(colors[Math.floor(Math.random()*colors.length)]):null;
+  for(var i=0;i<burstN;i++){ var s=sp(), th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1), v=(opt.slow?1.2:2.6)+Math.random()*0.6;
+   s.material.color.copy(two&&i%2?two:r.col).lerp(new THREE.Color(0xffffff),Math.random()*0.3); s.position.set(r.x,r.y,r.z);
+   parts.push({s:s,v:new THREE.Vector3(Math.sin(ph)*Math.cos(th)*v,Math.cos(ph)*v,Math.sin(ph)*Math.sin(th)*v),life:1.3+Math.random()*0.7,age:0,size:0.3,tw:12+Math.random()*10}); }
+  free(r.s);
+ }
+ return function(t,dt){
+  next-=dt; if(next<=0){ launch(); if(Math.random()<0.3) launch(); next=(opt.every||0.75)+Math.random()*0.7; }
+  rockets=rockets.filter(function(r){ r.y+=r.vy*dt; r.vy-=grav*0.35*dt; r.s.position.set(r.x,r.y,r.z); r.s.material.color.set(0xfff0c8); r.s.scale.setScalar(0.22); r.s.material.opacity=1;
+   if(!opt.slow&&Math.random()<0.6){ var tr=sp(); tr.material.color.set(0xffd9a0); tr.position.set(r.x,r.y,r.z); parts.push({s:tr,v:new THREE.Vector3((Math.random()-.5)*0.2,-0.3,(Math.random()-.5)*0.2),life:0.5,age:0,size:0.1}); }
+   if(r.y>=r.top||r.vy<0.8){ explode(r); return false; } return true; });
+  parts=parts.filter(function(p){ p.age+=dt; var k=p.age/p.life; if(k>=1){ free(p.s); return false; }
+   if(!p.big){ p.v.multiplyScalar(Math.pow(0.975,dt*60)); p.v.y-=grav*0.45*dt; p.s.position.addScaledVector(p.v,dt); }
+   var tw=p.tw?(0.65+0.35*Math.sin(p.age*p.tw)):1; p.s.material.opacity=(p.big?(1-k):(1-k*k))*tw; p.s.scale.setScalar(p.big?p.size*(0.4+k):p.size*(1-0.4*k)); return true; });
+ };
+}
+
+/* =====================================================================
    THÈME : LES LANTERNES DU PHARE
    ===================================================================== */
 var brassMat=null, ironMat=null;
@@ -10624,22 +10736,22 @@ var THEME_PHARE = {
  key:'phare', label:'Lanternes du phare', icon:'i-phare', night:true,
  title:'Les lanternes<br>du phare',
  shortTitle:'Les lanternes du phare',
- lead:"Pendant la tempête, le gardien du phare a perdu ses 9 lanternes. Le phare est éteint et les bateaux ne voient plus la côte ! Trouve les signaux cachés dans le chalet et rallume chaque lanterne en résolvant les énigmes du gardien.",
+ lead:"Pendant la tempête, le gardien du phare a perdu ses 9 lanternes. Le phare est éteint et les bateaux ne voient plus la côte ! Trouve les signaux cachés dans le Chalet Brio et rallume chaque lanterne en résolvant les énigmes du gardien.",
  hero:{Hero:'Le gardien du phare', hero:'le gardien du phare', duHero:'du gardien'},
  items:['rouge','verte','bleue','violette','orangée','turquoise','rose','dorée','blanche'].map(function(c){ return 'Lanterne '+c; }),
  chartTitle:'Les lanternes du phare',
  slotClass:'lamp', bigClass:'lamp big',
- hubEmpty:"Les signaux du gardien sont cachés partout dans le chalet. Ouvre l'œil !",
+ hubEmpty:"Les signaux du gardien sont cachés partout dans le Chalet Brio. Ouvre l'œil !",
  hubProgress:function(n){ return n+' lanterne'+(n>1?'s':'')+' sur 9 rallumée'+(n>1?'s':'')+'. Il en reste '+(9-n)+' à trouver !'; },
  hubDone:'Toutes les lanternes brillent !',
  counter:'Lanternes',
- scanHint:'Vise un code QR caché dans le chalet',
- scanHintNext:'Vise un autre code QR caché dans le chalet',
+ scanHint:'Vise un code QR caché dans le Chalet Brio',
+ scanHintNext:'Vise un autre code QR caché dans le Chalet Brio',
  revealHint:'Une lanterne éteinte !',
  riddleBtn:"Résoudre l'énigme pour l'allumer",
  already:function(name){ return 'La '+lcFirst(name)+' brille déjà ici. Cherche ailleurs !'; },
  successTitle:function(name){ return name+' rallumée\u00a0!'; },
- successText:function(n){ return n<9 ? 'Tu as rallumé '+n+' lanterne'+(n>1?'s':'')+' sur 9. Les autres sont cachées ailleurs dans le chalet.' : 'C’était la dernière ! Le phare va pouvoir briller de nouveau…'; },
+ successText:function(n){ return n<9 ? 'Tu as rallumé '+n+' lanterne'+(n>1?'s':'')+' sur 9. Les autres sont cachées ailleurs dans le Chalet Brio.' : 'C’était la dernière ! Le phare va pouvoir briller de nouveau…'; },
  lastBtn:'Rallumer le phare',
  victoryTitle:'Le phare brille de nouveau\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 lanternes rallumées en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Les bateaux peuvent rentrer au port.'; },
@@ -10763,22 +10875,22 @@ var THEME_CAPITAINE = {
  key:'capitaine', label:'Trésor du Capitaine', icon:'i-capitaine', night:false,
  title:'Le trésor<br>du Capitaine',
  shortTitle:'Le trésor du Capitaine',
- lead:"Le vieux Capitaine a caché 9 gemmes dans le chalet. Trouve ses codes secrets, fais surgir les coffres et résous ses énigmes.",
+ lead:"Le vieux Capitaine a caché 9 gemmes dans le Chalet Brio. Trouve ses codes secrets, fais surgir les coffres et résous ses énigmes.",
  hero:{Hero:'Le Capitaine', hero:'le Capitaine', duHero:'du Capitaine'},
  items:['Rubis','Émeraude','Saphir','Améthyste','Topaze','Aigue-marine','Quartz rose','Citrine','Diamant'].map(function(n){ return 'Gemme '+n; }),
  chartTitle:'Les gemmes du Capitaine',
  slotClass:'gem', bigClass:'gemBig',
- hubEmpty:"Les codes secrets du Capitaine sont cachés partout dans le chalet. Ouvre l'œil !",
+ hubEmpty:"Les codes secrets du Capitaine sont cachés partout dans le Chalet Brio. Ouvre l'œil !",
  hubProgress:function(n){ return n+' gemme'+(n>1?'s':'')+' sur 9. Il en reste '+(9-n)+' à trouver !'; },
  hubDone:'Toutes les gemmes sont réunies !',
  counter:'Gemmes',
- scanHint:'Vise un code QR caché dans le chalet',
- scanHintNext:'Vise un autre code QR caché dans le chalet',
+ scanHint:'Vise un code QR caché dans le Chalet Brio',
+ scanHintNext:'Vise un autre code QR caché dans le Chalet Brio',
  revealHint:'Un coffre du Capitaine !',
  riddleBtn:"Résoudre l'énigme du coffre",
  already:function(name){ return 'Tu as déjà trouvé la '+lcFirst(name)+' ici. Cherche ailleurs !'; },
  successTitle:function(name){ return name+' récupérée\u00a0!'; },
- successText:function(n){ return n<9 ? 'Tu as '+n+' gemme'+(n>1?'s':'')+' sur 9. Le Capitaine a caché les autres ailleurs dans le chalet.' : 'C’était la dernière ! Le trésor du Capitaine t’attend…'; },
+ successText:function(n){ return n<9 ? 'Tu as '+n+' gemme'+(n>1?'s':'')+' sur 9. Le Capitaine a caché les autres ailleurs dans le Chalet Brio.' : 'C’était la dernière ! Le trésor du Capitaine t’attend…'; },
  lastBtn:'Ouvrir le grand trésor',
  victoryTitle:'Trésor retrouvé\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 gemmes réunies en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'.'; },
@@ -10898,18 +11010,18 @@ function addClouds(scene){
 var THEME_MOULINS = {
  key:'moulins', label:'Moulins enchantés', icon:'i-moulin', night:false,
  title:'Les moulins<br>enchantés', shortTitle:'Les moulins enchantés',
- lead:"Le meunier de l'île a perdu 9 engrenages magiques. Sans eux, les ailes du moulin ne tournent plus et il n'y a plus de farine pour le pain ! Trouve les engrenages cachés dans le chalet et remets le moulin en marche en résolvant les énigmes du meunier.",
+ lead:"Le meunier de l'île a perdu 9 engrenages magiques. Sans eux, les ailes du moulin ne tournent plus et il n'y a plus de farine pour le pain ! Trouve les engrenages cachés dans le Chalet Brio et remets le moulin en marche en résolvant les énigmes du meunier.",
  hero:{Hero:'Le meunier', hero:'le meunier', duHero:'du meunier'},
  items:['rouge','vert','bleu','violet','orange','turquoise','rose','doré','argenté'].map(function(c){ return 'Engrenage '+c; }),
  chartTitle:'Les engrenages du meunier', slotClass:'gear', bigClass:'gear big',
- hubEmpty:"Les engrenages du meunier sont cachés partout dans le chalet. Ouvre l'œil !",
+ hubEmpty:"Les engrenages du meunier sont cachés partout dans le Chalet Brio. Ouvre l'œil !",
  hubProgress:function(n){ return n+' engrenage'+(n>1?'s':'')+' sur 9 remis en place. Il en reste '+(9-n)+' à trouver !'; },
  hubDone:'Tous les engrenages sont en place !',
- counter:'Engrenages', scanHint:'Vise un code QR caché dans le chalet', scanHintNext:'Vise un autre code QR caché dans le chalet',
+ counter:'Engrenages', scanHint:'Vise un code QR caché dans le Chalet Brio', scanHintNext:'Vise un autre code QR caché dans le Chalet Brio',
  revealHint:'Un moulin en panne !', riddleBtn:"Résoudre l'énigme pour réparer le moulin",
  already:function(name){ return "L'"+lcFirst(name)+' est déjà en place ici. Cherche ailleurs !'; },
  successTitle:function(name){ return name+' en place\u00a0!'; },
- successText:function(n){ return n<9 ? 'Tu as remis '+n+' engrenage'+(n>1?'s':'')+' sur 9 en place. Les autres sont cachés ailleurs dans le chalet.' : 'C’était le dernier ! Le grand moulin va pouvoir tourner…'; },
+ successText:function(n){ return n<9 ? 'Tu as remis '+n+' engrenage'+(n>1?'s':'')+' sur 9 en place. Les autres sont cachés ailleurs dans le Chalet Brio.' : 'C’était le dernier ! Le grand moulin va pouvoir tourner…'; },
  lastBtn:'Faire tourner le grand moulin',
  victoryTitle:'Le moulin tourne de nouveau\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 engrenages réparés en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Il y aura du pain frais pour toute l’île.'; },
@@ -10969,18 +11081,18 @@ var THEME_MOULINS = {
 var THEME_BELUGA = {
  key:'beluga', label:'Mission béluga', icon:'i-beluga', night:false,
  title:'La mission<br>béluga', shortTitle:'La mission béluga',
- lead:"Une famille de bélugas du Saint-Laurent a perdu ses 9 perles magiques dans les courants du fleuve. Aide la biologiste à les retrouver : chaque perle est cachée dans un coquillage du chalet, et seule une bonne réponse peut l'ouvrir !",
+ lead:"Une famille de bélugas du Saint-Laurent a perdu ses 9 perles magiques dans les courants du fleuve. Aide la biologiste à les retrouver : chaque perle est cachée dans un coquillage du Chalet Brio, et seule une bonne réponse peut l'ouvrir !",
  hero:{Hero:'La biologiste', hero:'la biologiste', duHero:'de la biologiste'},
  items:['rouge','verte','bleue','violette','orangée','turquoise','rose','dorée','blanche'].map(function(c){ return 'Perle '+c; }),
  chartTitle:'Les perles des bélugas', slotClass:'pearl', bigClass:'pearl big',
- hubEmpty:"Les coquillages sont cachés partout dans le chalet. Ouvre l'œil !",
+ hubEmpty:"Les coquillages sont cachés partout dans le Chalet Brio. Ouvre l'œil !",
  hubProgress:function(n){ return n+' perle'+(n>1?'s':'')+' sur 9 retrouvée'+(n>1?'s':'')+'. Il en reste '+(9-n)+' à trouver !'; },
  hubDone:'Toutes les perles sont retrouvées !',
- counter:'Perles', scanHint:'Vise un code QR caché dans le chalet', scanHintNext:'Vise un autre code QR caché dans le chalet',
+ counter:'Perles', scanHint:'Vise un code QR caché dans le Chalet Brio', scanHintNext:'Vise un autre code QR caché dans le Chalet Brio',
  revealHint:'Un coquillage fermé !', riddleBtn:"Résoudre l'énigme pour ouvrir le coquillage",
  already:function(name){ return 'La '+lcFirst(name)+' a déjà été retrouvée ici. Cherche ailleurs !'; },
  successTitle:function(name){ return name+' retrouvée\u00a0!'; },
- successText:function(n){ return n<9 ? 'Tu as retrouvé '+n+' perle'+(n>1?'s':'')+' sur 9. Les autres coquillages sont cachés ailleurs dans le chalet.' : 'C’était la dernière ! Les bélugas t’attendent…'; },
+ successText:function(n){ return n<9 ? 'Tu as retrouvé '+n+' perle'+(n>1?'s':'')+' sur 9. Les autres coquillages sont cachés ailleurs dans le Chalet Brio.' : 'C’était la dernière ! Les bélugas t’attendent…'; },
  lastBtn:'Rendre les perles aux bélugas',
  victoryTitle:'Les bélugas sont sauvés\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 perles retrouvées en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. La famille béluga peut nager en paix.'; },
@@ -11145,16 +11257,16 @@ function buildMedal(i){
 var THEME_ISLE = {
  key:'isle', label:"Secrets de l'île", icon:'i-isle', night:false,
  title:"Les secrets de<br>L'Isle-aux-Coudres", shortTitle:"Les secrets de L'Isle-aux-Coudres",
- lead:"L'île cache 9 médaillons, un pour chaque grand chapitre de son histoire : Jacques Cartier, les moulins, les goélettes, les marsouins… Trouve-les dans le chalet, réponds aux questions et découvre ce que tu peux aller voir pendant ton séjour.",
+ lead:"L'île cache 9 médaillons, un pour chaque grand chapitre de son histoire : Jacques Cartier, les moulins, les goélettes, les marsouins… Trouve-les dans le Chalet Brio, réponds aux questions et découvre ce que tu peux aller voir pendant ton séjour.",
  hero:{Hero:"Le guide de l'île", hero:"le guide de l'île", duHero:"du guide"},
  items:['Médaillon de Jacques Cartier','Médaillon des coudriers','Médaillon du moulin à vent','Médaillon du moulin à eau','Médaillon des goélettes','Médaillon des marsouins','Médaillon des vergers','Médaillon du traversier',"Médaillon du tour de l'île"],
  short:['Cartier','Coudriers','Moulin à vent','Moulin à eau','Goélettes','Marsouins','Vergers','Traversier',"Tour de l'île"],
  chartTitle:"Les médaillons de l'île",
  iconHtml:function(st,on,big){ return '<div class="medal'+(on?' on':'')+(big?' big':'')+'"><img alt="" src="'+isleCanvas(st.idx,big?220:120,false).toDataURL()+'"></div>'; },
- hubEmpty:"Les médaillons de l'île sont cachés partout dans le chalet. Ouvre l'œil !",
+ hubEmpty:"Les médaillons de l'île sont cachés partout dans le Chalet Brio. Ouvre l'œil !",
  hubProgress:function(n){ return n+' médaillon'+(n>1?'s':'')+' sur 9. Il en reste '+(9-n)+' à trouver !'; },
  hubDone:"Tu connais maintenant tous les secrets de l'île !",
- counter:'Médaillons', scanHint:'Vise un code QR caché dans le chalet', scanHintNext:'Vise un autre code QR caché dans le chalet',
+ counter:'Médaillons', scanHint:'Vise un code QR caché dans le Chalet Brio', scanHintNext:'Vise un autre code QR caché dans le Chalet Brio',
  revealHint:'Un médaillon terni !', riddleBtn:'Répondre pour faire briller le médaillon',
  already:function(name){ return 'Tu as déjà le '+lcFirst(name)+'. Cherche ailleurs !'; },
  successTitle:function(name){ return name+' obtenu\u00a0!'; },
@@ -11336,18 +11448,18 @@ function flapBat(B,t,speed){ var a=Math.sin(t*(speed||18))*0.7; B.L.rotation.z=a
 var THEME_HALLOWEEN = {
  key:'halloween', label:'Nuit des citrouilles', icon:'i-halloween', night:true, mood:'spooky', photoBg:['#2a0f3d','#05030a'],
  title:'La nuit des<br>citrouilles', shortTitle:'La nuit des citrouilles',
- lead:"Un sorcier farceur a soufflé les bougies de 9 citrouilles magiques et les a cachées dans le chalet. Retrouve-les et résous ses énigmes pour les rallumer avant minuit !",
+ lead:"Un sorcier farceur a soufflé les bougies de 9 citrouilles magiques et les a cachées dans le Chalet Brio. Retrouve-les et résous ses énigmes pour les rallumer avant minuit !",
  hero:{Hero:'Le sorcier', hero:'le sorcier', duHero:'du sorcier'},
  items:['grimaçante','rieuse','endormie','farceuse','grognonne','timide','géante','dansante','magique'].map(function(a){ return 'Citrouille '+a; }),
  chartTitle:'Les citrouilles du sorcier', slotClass:'pumpkin', bigClass:'pumpkin big',
- hubEmpty:"Les citrouilles sont cachées partout dans le chalet. Ouvre l'œil !",
+ hubEmpty:"Les citrouilles sont cachées partout dans le Chalet Brio. Ouvre l'œil !",
  hubProgress:function(n){ return n+' citrouille'+(n>1?'s':'')+' sur 9 rallumée'+(n>1?'s':'')+'. Il en reste '+(9-n)+' à trouver !'; },
  hubDone:'Toutes les citrouilles brillent !',
- counter:'Citrouilles', scanHint:'Vise un code QR caché dans le chalet', scanHintNext:'Vise un autre code QR caché dans le chalet',
+ counter:'Citrouilles', scanHint:'Vise un code QR caché dans le Chalet Brio', scanHintNext:'Vise un autre code QR caché dans le Chalet Brio',
  revealHint:'Une citrouille éteinte… et des chauves-souris !', riddleBtn:"Résoudre l'énigme pour l'allumer",
  already:function(name){ return 'La '+lcFirst(name)+' brille déjà ici. Cherche ailleurs !'; },
  successTitle:function(name){ return name+' rallumée !'; },
- successText:function(n){ return n<9 ? 'Tu as rallumé '+n+' citrouille'+(n>1?'s':'')+' sur 9. Les autres sont cachées ailleurs dans le chalet.' : 'C’était la dernière ! Minuit approche…'; },
+ successText:function(n){ return n<9 ? 'Tu as rallumé '+n+' citrouille'+(n>1?'s':'')+' sur 9. Les autres sont cachées ailleurs dans le Chalet Brio.' : 'C’était la dernière ! Minuit approche…'; },
  lastBtn:'Rallumer toutes les citrouilles',
  victoryTitle:'Les citrouilles brillent\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 citrouilles rallumées en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Le sorcier s’avoue vaincu !'; },
@@ -11425,18 +11537,18 @@ function updateSnow(arr,t,dt,alpha){ arr.forEach(function(s){ var u=s.userData; 
 var THEME_NOEL = {
  key:'noel', label:'Cadeaux du lutin', icon:'i-noel', night:false, mood:'festive', photoBg:['#0f2a4a','#cfe3ef'],
  title:'Les cadeaux<br>du lutin', shortTitle:'Les cadeaux du lutin',
- lead:"Oh non ! Un lutin du père Noël a semé 9 cadeaux magiques dans le chalet. Retrouve-les et résous ses énigmes pour les ouvrir : le traîneau ne peut pas partir sans eux !",
+ lead:"Oh non ! Un lutin du père Noël a semé 9 cadeaux magiques dans le Chalet Brio. Retrouve-les et résous ses énigmes pour les ouvrir : le traîneau ne peut pas partir sans eux !",
  hero:{Hero:'Le lutin', hero:'le lutin', duHero:'du lutin'},
  items:['rouge','vert','bleu','violet','orange','turquoise','rose','doré','argenté'].map(function(c){ return 'Cadeau '+c; }),
  chartTitle:'Les cadeaux du lutin', slotClass:'gift', bigClass:'gift big',
- hubEmpty:"Les cadeaux du lutin sont cachés partout dans le chalet. Ouvre l'œil !",
+ hubEmpty:"Les cadeaux du lutin sont cachés partout dans le Chalet Brio. Ouvre l'œil !",
  hubProgress:function(n){ return n+' cadeau'+(n>1?'x':'')+' sur 9 retrouvé'+(n>1?'s':'')+'. Il en reste '+(9-n)+' à trouver !'; },
  hubDone:'Tous les cadeaux sont retrouvés !',
- counter:'Cadeaux', scanHint:'Vise un code QR caché dans le chalet', scanHintNext:'Vise un autre code QR caché dans le chalet',
+ counter:'Cadeaux', scanHint:'Vise un code QR caché dans le Chalet Brio', scanHintNext:'Vise un autre code QR caché dans le Chalet Brio',
  revealHint:'Un cadeau mystère !', riddleBtn:"Résoudre l'énigme pour l'ouvrir",
  already:function(name){ return 'Le '+lcFirst(name)+' a déjà été ouvert ici. Cherche ailleurs !'; },
  successTitle:function(name){ return name+' ouvert !'; },
- successText:function(n){ return n<9 ? 'Tu as retrouvé '+n+' cadeau'+(n>1?'x':'')+' sur 9. Les autres sont cachés ailleurs dans le chalet.' : 'C’était le dernier ! Le traîneau va pouvoir partir…'; },
+ successText:function(n){ return n<9 ? 'Tu as retrouvé '+n+' cadeau'+(n>1?'x':'')+' sur 9. Les autres sont cachés ailleurs dans le Chalet Brio.' : 'C’était le dernier ! Le traîneau va pouvoir partir…'; },
  lastBtn:'Charger le traîneau',
  victoryTitle:'Joyeux Noël\u00a0!',
  victorySub:function(team,mins,lvl){ return 'Bravo '+team+' ! Les 9 cadeaux retrouvés en '+mins+' minute'+(mins>1?'s':'')+' · niveau '+lvl+'. Le père Noël peut partir à l’heure !'; },
@@ -11574,7 +11686,7 @@ THEME_BELUGA.riddles={
   ["Qu'est-ce que le béluga aime manger ?", ["Des poissons","Des carottes","Des biscuits"], "On en trouve plein dans le fleuve."],
   ["2 bélugas nagent ensemble. 3 autres les rejoignent. Combien sont-ils ?", ["5","4","6"], "2 plus 3."],
   ["Quel animal de la mer a huit bras ?", ["La pieuvre","Le dauphin","Le homard"], "Elle peut lancer de l'encre."],
-  ["Où vit le béluga au Québec ?", ["Dans le fleuve Saint-Laurent","Dans la forêt","Dans un lac de montagne"], "Le chalet est sur une île de ce fleuve."],
+  ["Où vit le béluga au Québec ?", ["Dans le fleuve Saint-Laurent","Dans la forêt","Dans un lac de montagne"], "Le Chalet Brio est sur une île de ce fleuve."],
   ["Par où le béluga respire-t-il ?", ["Par un trou sur sa tête","Par ses nageoires","Par sa queue"], "Ce trou s'appelle l'évent."],
   ["Comment appelle-t-on le bébé d'une baleine ou d'un béluga ?", ["Un baleineau","Un chaton","Un poussin"], "Ça ressemble au mot « baleine »."],
   ["Le béluga est-il un poisson ?", ["Non, c'est un mammifère","Oui, c'est un poisson","Non, c'est un oiseau"], "Il boit le lait de sa maman, comme toi bébé."]
@@ -11719,6 +11831,14 @@ THEME_BELUGA.say=function(n){ return 'Bravo ! '+art(n)+' est retrouvée !'; };
 THEME_HALLOWEEN.say=function(n){ return 'Bravo ! '+art(n)+' est maintenant allumée !'; };
 THEME_NOEL.say=function(n){ return 'Bravo ! '+art(n)+' est maintenant ouvert !'; };
 THEME_CAPITAINE.say=function(n){ return 'Bravo ! Tu as récupéré la '+lcFirst(n)+' !'; };
+THEME_PHARE.burstY=0.55; THEME_CAPITAINE.burstY=1.3; THEME_ISLE.burstY=0.85; THEME_MOULINS.burstY=0.75; THEME_BELUGA.burstY=0.6; THEME_HALLOWEEN.burstY=0.4; THEME_NOEL.burstY=0.75;
+THEME_PHARE.fw={peak:8,rad:6};
+THEME_ISLE.fw={peak:7,rad:5.5};
+THEME_MOULINS.fw={peak:7.5,rad:5};
+THEME_BELUGA.fw={colors:['#bfe9ff','#ffd9ec','#d6ffe8','#fff3c0','#c9b8ff'],slow:true,g:0.35,peak:5,y0:0.6,every:0.9,n:40};
+THEME_HALLOWEEN.fw={colors:['#ff9a1f','#9b4dff','#7dff6a','#ffe07a'],peak:7,rad:5};
+THEME_NOEL.fw={colors:['#e8203a','#22c46e','#ffd23f','#ffffff','#7fc8ff'],peak:7,rad:5};
+THEME_CAPITAINE.fw={peak:6,rad:4};
 THEME_PHARE.mood='night'; THEME_PHARE.photoBg=['#1b3a63','#050a18'];
 THEME_ISLE.mood='day'; THEME_ISLE.photoBg=['#6fb6e0','#e3f2f8'];
 THEME_MOULINS.mood='day'; THEME_MOULINS.photoBg=['#f19a55','#a9cbe0'];
@@ -11780,10 +11900,11 @@ function renderHub(){
  $('chartTitle').textContent=TH.chartTitle;
  var g=$('gems'); g.innerHTML='';
  STATIONS.forEach(function(st){
-  var on=isFound(st), d=document.createElement('div'); d.className='slot'+(on?' on':'');
+  var on=isFound(st), d=document.createElement('div'); d.className='slot'+(on?' on':'')+(on&&S.lastFound===st.id?' new':'');
   d.innerHTML=slotIcon(st,on,false)+'<span>'+(on?(TH.short?TH.short[st.idx]:itemName(st).replace(/^\S+ /,'')):'?')+'</span>';
   g.appendChild(d);
  });
+ if(S.lastFound){ setTimeout(function(){ S.lastFound=null; save(); },50); }
  var tipSeen=false; try{ tipSeen=localStorage.getItem('chasseSoundTip')==='1'; }catch(e){}
  $('soundTip').classList.toggle('hidden',tipSeen);
  var n=S.found.length;
@@ -11795,7 +11916,7 @@ var taps=0, tapT=0;
 $('hubTitle').addEventListener('click',function(){
  taps++; clearTimeout(tapT); tapT=setTimeout(function(){taps=0;},1500);
  if(taps>=5){ taps=0; var p=prompt('NIP propriétaire :'); if(p===ADMIN_PIN){ ownerStats().then(function(st){
-  var msg=(st?('Parties commencées au chalet : '+st.plays+'\nParties terminées : '+st.finished+'\n\n'):'Statistiques non disponibles (pas de connexion ?).\n\n')+'Réinitialiser la partie sur cet appareil ?';
+  var msg=(st?('Parties commencées au Chalet Brio : '+st.plays+'\nParties terminées : '+st.finished+'\n\n'):'Statistiques non disponibles (pas de connexion ?).\n\n')+'Réinitialiser la partie sur cet appareil ?';
   if(confirm(msg)){ clearState(); renderHome(); show('home'); toast('Jeu réinitialisé'); } }); } }
 });
 
@@ -11901,11 +12022,12 @@ function openCamera(){
 function stopScan(){ AR.running=false; if(AR.stream){ AR.stream.getTracks().forEach(function(t){t.stop();}); AR.stream=null; } video.srcObject=null; }
 $('btnBack').addEventListener('click',function(){ stopScan(); renderHub(); show('hub'); });
 
-function clearItem(){ if(AR.item){ AR.content.remove(AR.item.group); AR.item=null; } AR.anchor.visible=false; }
+function clearItem(){ if(AR.item){ AR.content.remove(AR.item.group); AR.item=null; } fxClear(); AR.anchor.visible=false; }
 function beginReveal(st){
  clearItem();
  AR.station=st; AR.mode='reveal'; AR.revealStart=performance.now();
  AR.item=TH.buildItem(st.color,st); AR.content.add(AR.item.group);
+ fxClear(); fxPortal(AR.anchor,st.color);
  if(AR.demo){ AR.anchor.position.set(0,-0.45,-5.6); AR.anchor.quaternion.setFromEuler(new THREE.Euler(0.32,0,0)); AR.hasPose=true; }
  $('reticle').style.opacity=0; $('hudHint').textContent=TH.revealHint; SFX.play('reveal');
  if(navigator.vibrate) navigator.vibrate(60);
@@ -11953,6 +12075,8 @@ function loop(now){
  if(it&&AR.mode!=='search'){
   var t=(now-AR.revealStart)/1000;
   it.reveal(t,dt);
+  if(AR.mode==='reveal'&&t<1.4) fxVortex(AR.content,AR.station.color,3);
+  if((AR.mode==='ready'||AR.mode==='riddle')&&Math.random()<dt*9) fxMotes(AR.content,AR.station.color);
   if(AR.mode==='reveal'&&t>it.revealDur){ AR.mode='ready'; $('hudHint').classList.add('hidden'); $('btnRiddle').classList.remove('hidden'); }
   if(AR.mode==='collect'){
    var c=clamp01((now-AR.collectStart)/it.collectDur); it.collect(c,dt,t);
@@ -11961,6 +12085,7 @@ function loop(now){
  }
  if(!AR.demo&&AR.mode==='ready'&&now-AR.lastSeen>2500){ $('hudHint').classList.remove('hidden'); $('hudHint').textContent='Garde le code QR dans l’écran'; }
  else if(AR.mode==='ready') $('hudHint').classList.add('hidden');
+ fxUpdate(dt);
  AR.renderer.render(AR.scene,AR.camera);
 }
 
@@ -12001,6 +12126,7 @@ function collect(){
  if(S.found.length>=9&&!S.end) S.end=Date.now();
  save(); setHud();
  AR.mode='collect'; AR.collectStart=performance.now(); AR.collectDone=false; SFX.play('collect');
+ fxBurst(AR.content,st.color,TH.burstY||0.8); S.lastFound=st.id; save();
  if(navigator.vibrate) navigator.vibrate([30,60,120]);
 }
 function showSuccess(st){
@@ -12033,19 +12159,20 @@ function startVictory(){
   V.camera=new THREE.PerspectiveCamera(45,1,0.05,200); V.env=makeEnv(V.renderer);
   window.addEventListener('resize',vResize);
  }
- if(!V.scenes[TH.key]){ var sc=new THREE.Scene(); sc.environment=V.env; addLights(sc,TH.night); V.scenes[TH.key]={scene:sc, ctl:TH.buildVictory(sc)}; }
+ if(!V.scenes[TH.key]){ var sc=new THREE.Scene(); sc.environment=V.env; addLights(sc,TH.night); var fo=TH.fw||{}; V.scenes[TH.key]={scene:sc, ctl:TH.buildVictory(sc), fw:makeFireworks(sc,fo.colors||COLORS,fo)}; }
  V.cur=V.scenes[TH.key];
  vResize(); V.running=true; V.t0=performance.now(); V.last=V.t0; requestAnimationFrame(vLoop);
- SFX.play('victory'); renderBoard();
+ SFX.play('victory'); renderBoard(); var fl=$('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
  if(!SFX.isMuted()) setTimeout(function(){ speak([TH.victoryTitle,'Bravo '+S.team+' ! Vous avez réussi !'],'victory'); },1400);
 }
 function vResize(){ var cv=$('vCanvas'), w=cv.clientWidth||window.innerWidth, h=cv.clientHeight||window.innerHeight; V.renderer.setSize(w,h,false); V.camera.aspect=w/h; V.camera.fov=w<h?60:(V.photo?38:45); V.camera.updateProjectionMatrix(); }
 function vLoop(now){
  if(!V.running) return; requestAnimationFrame(vLoop);
  var t=(now-V.t0)/1000, dt=Math.min(.05,(now-V.last)/1000); V.last=now;
- var c=V.cur.ctl, a=t*0.22;
- V.camera.position.set(Math.sin(a)*c.camDist, c.camHeight, Math.cos(a)*c.camDist); V.camera.lookAt(c.target);
- c.update(t,dt); V.renderer.render(V.cur.scene,V.camera);
+ var c=V.cur.ctl, intro=easeOutCubic(clamp01(t/3.2)), a=t*0.22+(1-intro)*1.4, dist=c.camDist*(0.42+0.58*intro), hgt=c.target.y+0.2+(c.camHeight-c.target.y-0.2)*intro;
+ // travelling d'ouverture : la caméra part tout près et s'envole autour de la scène
+ V.camera.position.set(Math.sin(a)*dist, hgt, Math.cos(a)*dist); V.camera.lookAt(c.target);
+ c.update(t,dt); if(V.cur.fw&&t>1.2) V.cur.fw(t,dt); V.renderer.render(V.cur.scene,V.camera);
 }
 $('vReplay').addEventListener('click',function(){
  if(!confirm('Commencer une nouvelle partie ? La progression sera effacée.')) return;
@@ -12248,12 +12375,12 @@ function capturePhoto(){
  x.fillStyle='#ffffff'; x.font=(u*4)+'px -apple-system, Segoe UI, Roboto, sans-serif';
  var d=new Date(); var ds=d.toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'});
  x.fillText(S.team+' · '+TH.label+' · '+ds,c.width/2,bh*0.68);
- x.fillStyle='#d9e6ee'; x.font=(u*3.2)+'px -apple-system, Segoe UI, Roboto, sans-serif'; x.fillText('Chasse au trésor du chalet · L’Isle-aux-Coudres',c.width/2,bh*0.9);
+ x.fillStyle='#d9e6ee'; x.font=(u*3.2)+'px -apple-system, Segoe UI, Roboto, sans-serif'; x.fillText('Chasse au trésor du Chalet Brio · L’Isle-aux-Coudres',c.width/2,bh*0.9);
  c.toBlob(function(b){ PH.blob=b; if(PH.url) URL.revokeObjectURL(PH.url); PH.url=URL.createObjectURL(b); $('photoImg').src=PH.url; $('photoSave').href=PH.url;
   var f=new File([b],'souvenir-chalet.jpg',{type:'image/jpeg'}); $('photoShare').classList.toggle('hidden',!(navigator.canShare&&navigator.canShare({files:[f]})));
   $('photoView').classList.remove('hidden'); },'image/jpeg',0.9);
 }
-function sharePhoto(){ if(!PH.blob) return; var f=new File([PH.blob],'souvenir-chalet.jpg',{type:'image/jpeg'}); navigator.share({files:[f],title:TH.victoryTitle,text:'Chasse au trésor du chalet · L’Isle-aux-Coudres'}).catch(function(){}); }
+function sharePhoto(){ if(!PH.blob) return; var f=new File([PH.blob],'souvenir-chalet.jpg',{type:'image/jpeg'}); navigator.share({files:[f],title:TH.victoryTitle,text:'Chasse au trésor du Chalet Brio · L’Isle-aux-Coudres'}).catch(function(){}); }
 
 /* ----- branchements : son, photo ----- */
 var SPK_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
@@ -12265,7 +12392,7 @@ document.addEventListener('pointerdown',function(){ SFX.unlock(); if(S) SFX.musi
 $('vPhoto').addEventListener('click',startPhoto);
 $('btnVoice').addEventListener('click',function(){ $('voiceHelp').classList.remove('hidden'); });
 $('voiceClose').addEventListener('click',function(){ stopSpeak(); $('voiceHelp').classList.add('hidden'); });
-$('voiceTest').addEventListener('click',function(){ pickVoice(); speak(['Bonjour ! Je suis la narratrice de la chasse au trésor.','Bonne aventure au chalet !'],'cheer'); });
+$('voiceTest').addEventListener('click',function(){ pickVoice(); speak(['Bonjour ! Je suis la narratrice de la chasse au trésor.','Bonne aventure au Chalet Brio !'],'cheer'); });
 $('soundTipOk').addEventListener('click',function(){ try{ localStorage.setItem('chasseSoundTip','1'); }catch(e){} $('soundTip').classList.add('hidden'); SFX.unlock(); SFX.play('good'); });
 $('photoCancel').addEventListener('click',endPhoto);
 $('photoShot').addEventListener('click',capturePhoto);
