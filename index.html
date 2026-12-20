@@ -317,7 +317,7 @@ body.night .sea-bg,body.night #victory{background:radial-gradient(120% 80% at 50
    <div id="hofModes" class="hofLevels"></div>
    <ol id="hofList"></ol>
   </section>
-  <p class="ver">Chasse au trésor du Chalet Brio · version 1.14</p>
+  <p class="ver">Chasse au trésor du Chalet Brio · version 1.15</p>
  </div>
 </div>
 
@@ -12171,7 +12171,7 @@ function renderHub(){
  var n=S.found.length;
  $('hubMsg').textContent = n===0 ? TH.hubEmpty : (n<9 ? TH.hubProgress(n) : TH.hubDone);
 }
-$('btnScan').addEventListener('click',function(){ startScan(false); });
+$('btnScan').addEventListener('click',function(){ askMotion(); startScan(false); });
 $('btnDemo').addEventListener('click',function(){ startScan(true); });
 var taps=0, tapT=0;
 $('hubTitle').addEventListener('click',function(){
@@ -12286,12 +12286,56 @@ $('btnBack').addEventListener('click',function(){ stopScan(); renderHub(); show(
 function clearItem(){ if(AR.item){ AR.content.remove(AR.item.group); AR.item=null; } fxClear(); AR.anchor.visible=false; }
 function beginReveal(st){
  clearItem();
- AR.station=st; AR.mode='reveal'; AR.revealStart=performance.now();
+ AR.station=st; AR.mode='reveal'; AR.revealStart=performance.now(); AR.flat=false;
  AR.item=TH.buildItem(st.color,st); AR.content.add(AR.item.group);
  fxClear(); fxPortal(AR.anchor,st.color);
  if(AR.demo){ AR.anchor.position.set(0,-0.45,-5.6); AR.anchor.quaternion.setFromEuler(new THREE.Euler(0.32,0,0)); AR.hasPose=true; }
  $('reticle').style.opacity=0; $('hudHint').textContent=TH.revealHint; SFX.play('reveal');
  if(navigator.vibrate) navigator.vibrate(60);
+}
+/* ----- l'objet reste debout, peu importe comment le code QR est collé (v1.15) -----
+   Avant, l'objet suivait l'orientation du code : un code collé de côté, à l'envers ou posé
+   à plat sur une table faisait apparaître l'objet couché ou à l'envers. On garde la position
+   du code, mais le « haut » vient du capteur d'inclinaison de l'iPad (ou du haut de l'écran). */
+var GRAV={up:null, t:0, asked:false};
+function gravOn(e){
+ if(e.beta==null||e.gamma==null) return;
+ var b=e.beta*Math.PI/180, g=e.gamma*Math.PI/180;
+ var dx=-Math.cos(b)*Math.sin(g), dy=Math.sin(b), dz=Math.cos(b)*Math.cos(g); // haut du monde, repère de l'appareil
+ var ang=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);
+ var a=ang*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
+ if(!GRAV.up) GRAV.up=new THREE.Vector3();
+ GRAV.up.set(dx*c-dy*s, dx*s+dy*c, dz).normalize(); GRAV.t=performance.now(); // repère de l'écran (portrait ou paysage)
+}
+function askMotion(){ // doit être appelé pendant un toucher (exigence d'iOS)
+ if(GRAV.asked) return; GRAV.asked=true;
+ try{
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+   DeviceOrientationEvent.requestPermission().then(function(r){ if(r==='granted') window.addEventListener('deviceorientation',gravOn); else GRAV.asked=false; }).catch(function(){ GRAV.asked=false; });
+  } else if(window.DeviceOrientationEvent) window.addEventListener('deviceorientation',gravOn);
+ }catch(e){}
+}
+var _un=new THREE.Vector3(), _uu=new THREE.Vector3(), _ux=new THREE.Vector3(), _uz=new THREE.Vector3(), _uc=new THREE.Vector3(), _um=new THREE.Matrix4();
+function uprightPose(pos,quat){
+ _un.set(0,0,1).applyQuaternion(quat);                 // normale du code (sort du code vers la personne)
+ _uc.copy(pos).negate().normalize();                    // direction vers l'iPad
+ if(_un.dot(_uc)<0) _un.negate();
+ if(GRAV.up&&performance.now()-GRAV.t<2000) _uu.copy(GRAV.up);
+ else { _uu.set(0,1,0); if(_un.y>0.4) _uu.copy(_un); }  // sans capteur : haut de l'écran; code vu d'en haut = posé à plat
+ var d=_un.dot(_uu);
+ AR.flat = AR.flat ? Math.abs(d)>0.55 : Math.abs(d)>0.75; // un peu d'hystérésis pour ne pas basculer sans arrêt
+ if(!AR.flat){
+  // code sur un mur, un meuble ou un appareil : l'objet se tient debout devant, sans suivre la rotation du code
+  _uz.copy(_un); _uu.addScaledVector(_uz,-d).normalize();
+  _ux.crossVectors(_uu,_uz); _um.makeBasis(_ux,_uu,_uz); quat.setFromRotationMatrix(_um);
+ } else {
+  // code posé à plat (table, comptoir) : l'objet se tient debout sur le code et regarde l'iPad
+  _uz.copy(_uc).addScaledVector(_uu,-_uc.dot(_uu));
+  if(_uz.lengthSq()<0.09){ _uz.set(0,-1,0).addScaledVector(_uu,_uu.y); }
+  _uz.normalize(); _ux.crossVectors(_uu,_uz); _um.makeBasis(_ux,_uu,_uz); quat.setFromRotationMatrix(_um);
+  // AR.content est décalé de (0,-0.45,0.36) : on compense pour que la base de l'objet soit sur le code
+  pos.addScaledVector(_uu,0.45).addScaledVector(_uz,-0.36);
+ }
 }
 function handleDetection(r){
  if(!r) return;
@@ -12304,6 +12348,7 @@ function handleDetection(r){
  if(AR.mode!=='search' && st && AR.station && st.id===AR.station.id && !AR.demo){
   var p=new THREE.Vector3(), q=new THREE.Quaternion();
   if(poseFromCorners(r.pts,AR.vw,AR.vh,AR.f,p,q)){
+   uprightPose(p,q);
    if(!AR.hasPose){ AR.anchor.position.copy(p); AR.anchor.quaternion.copy(q); AR.hasPose=true; }
    AR.tPos.copy(p); AR.tQuat.copy(q); AR.lastSeen=now;
   }
